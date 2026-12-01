@@ -81,12 +81,13 @@ Upload is multipart `POST /cgi/iux_set.cgi` with `tmenu=app`, `smenu=apply`,
 content type `application/octet-stream`). The multipart body is rebuilt for an
 explicit session-expiry retry. No configuration-restore branch is exposed.
 
-C200E 1.092 returned HTTP 200 with an empty body for a 0.25-second silent
-upload on 2026-12-01. The APK caller checks session expiry but does not require
-an `ok` response for this operation. The client accepts empty or `ok` bodies
-only after HTTP 200; settings require `ok`, and PTZ also accepts the validated
-coordinate acknowledgement described above. Upload completion is not
-proof that the speaker played the audio.
+Each part must put `Content-Disposition` first. Text fields omit `Content-Type`;
+the file part includes it after disposition. The firmware reads field names
+from the first header line instead of handling arbitrary MIME header order.
+The default aiohttp FormData order was silently ignored with an empty HTTP 200.
+After matching the app's framing, both C200 and C200E 1.092 returned `ok`.
+The client now requires that acknowledgement and rejects empty responses.
+Acknowledgement alone still does not prove audible speaker playback.
 
 This is recorded-message playback, not evidence of continuous full-duplex
 talkback. Evidence: APK `VoiceRecordingThread`, DEX field initialization and
