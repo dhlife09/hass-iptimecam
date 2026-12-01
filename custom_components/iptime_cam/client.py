@@ -227,7 +227,7 @@ class CameraClient:
         if direction != "center":
             form["Direction"] = direction
         body = await self._request("POST", "/cgi/iux_set.cgi", data_factory=lambda: form.copy())
-        self._check_ok(body)
+        self._check_ptz_ok(body)
 
     async def ptz_position(self) -> dict[str, int]:
         """Return raw camera coordinates; do not apply UI mirror/flip transforms."""
@@ -250,7 +250,23 @@ class CameraClient:
             form = {"tmenu": "camera", "smenu": "camera_setup", "service_name": "ApplyPTZ",
                     "Run": "manual", "Xpoint": str(x), "Ypoint": str(y)}
             body = await self._request("POST", "/cgi/iux_set.cgi", data_factory=lambda: form.copy(), timeout=25)
-            self._check_ok(body)
+            self._check_ptz_ok(body)
+
+    @staticmethod
+    def _check_ptz_ok(body: str) -> None:
+        # C200 1.092 acknowledges movement with actual motor coordinates.
+        # These can differ slightly from the requested coordinates.
+        value = body.strip().lower()
+        if value == "ok":
+            return
+        if match := re.fullmatch(r"([0-9]{1,3}):([0-9]{1,2}):ok", value):
+            try:
+                validate_position(int(match[1]), int(match[2]))
+            except ValueError:
+                pass
+            else:
+                return
+        raise CameraError("Camera did not confirm PTZ movement")
 
     @staticmethod
     def _check_ok(body: str) -> None:

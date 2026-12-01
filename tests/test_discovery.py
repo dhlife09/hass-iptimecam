@@ -122,7 +122,7 @@ def test_bridge_rejects_public_dynamic_or_credential_urls(url):
         discovery.bridge_endpoint(url)
 
 
-def test_bridge_endpoint_accepts_tailnet_base():
+def test_bridge_endpoint_accepts_shared_address_space_base():
     assert discovery.bridge_endpoint("http://100.64.0.10:29702") == "http://100.64.0.10:29702/discover"
 
 

@@ -142,8 +142,10 @@ async def test_expired_session_refreshes_exactly_once(camera_server):
     assert state["logins"] == 3
 
 
-async def test_ptz_and_unsupported_no_write(camera_server):
+@pytest.mark.parametrize("response_body", ["ok", "173:23:ok\n"])
+async def test_ptz_and_unsupported_no_write(camera_server, response_body):
     client, state, _ = camera_server
+    state["post_body"] = response_body
     await client.ptz("left")
     assert state["writes"][-1] == {"tmenu": "camera", "smenu": "camera_setup",
                                    "service_name": "ApplyPTZ", "Run": "start", "Direction": "left"}
@@ -159,8 +161,10 @@ async def test_ptz_and_unsupported_no_write(camera_server):
         await client.ptz("stop")  # No guessed stop request.
 
 
-async def test_coordinate_move_uses_raw_position_and_reauth(camera_server):
+@pytest.mark.parametrize("response_body", ["ok", "173:23:ok"])
+async def test_coordinate_move_uses_raw_position_and_reauth(camera_server, response_body):
     client, state, _ = camera_server
+    state["post_body"] = response_body
     assert await client.ptz_position() == {"x": 2, "y": 3}
     state["expired"] = 1
     await client.move_to(173, 22)
@@ -172,6 +176,14 @@ async def test_coordinate_move_uses_raw_position_and_reauth(camera_server):
     with pytest.raises(CameraError):
         await client.move_to(0, 0)
     assert len(state["writes"]) == 1
+
+
+@pytest.mark.parametrize("body", ["used:fail", "173:23:fail", "356:23:ok", "173:91:ok", "-1:0:ok", "ok:extra", ""])
+async def test_coordinate_move_rejects_invalid_ack(camera_server, body):
+    client, state, _ = camera_server
+    state["post_body"] = body
+    with pytest.raises(CameraError):
+        await client.move_to(173, 22)
 
 
 @pytest.mark.parametrize("x,y", [(-1, 0), (356, 0), (0, -1), (0, 91), (True, 0), (1.5, 0), ("1", 0)])
