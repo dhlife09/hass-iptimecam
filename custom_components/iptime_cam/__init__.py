@@ -1,4 +1,5 @@
 """ipTIME local camera integration."""
+import hashlib
 from pathlib import Path
 
 import voluptuous as vol
@@ -19,10 +20,13 @@ async def async_setup(hass, config):
     from .audio import CameraAudioView
 
     hass.data.setdefault(DOMAIN, {})
+    card_path = Path(__file__).parent / "frontend" / "iptime-camera-card.js"
+    card_bytes = await hass.async_add_executor_job(card_path.read_bytes)
+    card_version = hashlib.sha256(card_bytes).hexdigest()[:16]
     await hass.http.async_register_static_paths([
-        StaticPathConfig(CARD_URL, str(Path(__file__).parent / "frontend" / "iptime-camera-card.js"), False)
+        StaticPathConfig(CARD_URL, str(card_path), False)
     ])
-    add_extra_js_url(hass, CARD_URL)
+    add_extra_js_url(hass, f"{CARD_URL}?v={card_version}")
     audio_view = CameraAudioView(hass)
     hass.data[f"{DOMAIN}_audio"] = audio_view
     hass.http.register_view(audio_view)

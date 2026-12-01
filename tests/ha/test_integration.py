@@ -1,6 +1,7 @@
 """HA config flow and entity lifecycle using mocked camera I/O, not hardware."""
 from unittest.mock import AsyncMock, patch
 from types import SimpleNamespace
+import hashlib
 import shlex
 import pytest
 
@@ -31,6 +32,21 @@ async def test_manual_flow(hass):
         result = await hass.config_entries.flow.async_configure(result["flow_id"], DATA)
         assert result["type"] == FlowResultType.CREATE_ENTRY
         assert result["result"].unique_id == INFO["mac"]
+
+
+async def test_frontend_registers_a_versioned_loadable_card(hass, hass_client):
+    from homeassistant.components.frontend import DATA_EXTRA_MODULE_URL
+    from custom_components.iptime_cam.const import CARD_URL
+
+    assert await async_setup_component(hass, DOMAIN, {})
+    urls = [url for url in hass.data[DATA_EXTRA_MODULE_URL].urls if url.startswith(CARD_URL)]
+    assert len(urls) == 1
+    http = await hass_client()
+    response = await http.get(urls[0])
+    assert response.status == 200
+    script = await response.read()
+    assert b'customElements.define("iptime-camera-card"' in script
+    assert urls[0] == f"{CARD_URL}?v={hashlib.sha256(script).hexdigest()[:16]}"
 
 
 async def test_manual_form_http_serialization_and_host_validation(hass, hass_client):
