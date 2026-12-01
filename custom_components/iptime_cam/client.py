@@ -226,7 +226,8 @@ class CameraClient:
                 "Run": "center" if direction == "center" else "start"}
         if direction != "center":
             form["Direction"] = direction
-        body = await self._request("POST", "/cgi/iux_set.cgi", data_factory=lambda: form.copy())
+        body = await self._request("POST", "/cgi/iux_set.cgi", data_factory=lambda: form.copy(),
+                                   timeout=35 if direction == "center" else 15)
         self._check_ptz_ok(body)
 
     async def ptz_position(self) -> dict[str, int]:
