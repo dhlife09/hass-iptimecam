@@ -6,17 +6,19 @@ from homeassistant.exceptions import HomeAssistantError
 from .client import CameraError
 from .entity import IpTimeEntity
 
+NIGHT_VISION_MODES = ("auto", "day", "night", "sched")
+
 
 async def async_setup_entry(hass, entry, async_add_entities):
     coordinator = entry.runtime_data
-    if coordinator.data["settings"].get("night_vision") in NightVision._attr_options:
+    if coordinator.data["settings"].get("night_vision") in NIGHT_VISION_MODES:
         async_add_entities([NightVision(coordinator)])
 
 
 class NightVision(IpTimeEntity, SelectEntity):
     _attr_entity_category = EntityCategory.CONFIG
     _attr_name = "Night vision"
-    _attr_options = ["auto", "day", "night", "sched"]
+    _attr_options = list(NIGHT_VISION_MODES)
 
     def __init__(self, coordinator):
         super().__init__(coordinator, "night_vision")

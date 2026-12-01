@@ -71,14 +71,15 @@ async def test_auth_failure(hass):
         assert result["errors"] == {"base": "invalid_auth"}
 
 
-async def test_entities_and_unload(hass):
+@pytest.mark.parametrize("has_ptz", [True, False])
+async def test_entities_and_unload(hass, has_ptz):
     entry = MockConfigEntry(domain=DOMAIN, title="Test camera", unique_id=INFO["mac"], data=DATA)
     entry.add_to_hass(hass)
     with patch("custom_components.iptime_cam.CameraClient") as factory:
         client = factory.return_value
         client.authenticate = AsyncMock()
         client.info = AsyncMock(return_value=INFO)
-        client.ptz_supported = AsyncMock(return_value=True)
+        client.ptz_supported = AsyncMock(return_value=has_ptz)
         client.settings = AsyncMock(return_value={"speaker_volume": 5, "microphone_volume": 4, "night_vision": "auto"})
         client.ptz = AsyncMock()
         client.set_settings = AsyncMock()
@@ -86,11 +87,20 @@ async def test_entities_and_unload(hass):
         assert await hass.config_entries.async_setup(entry.entry_id)
         await hass.async_block_till_done()
         assert len(hass.states.async_all("camera")) == 1
-        assert len(hass.states.async_all("button")) == 5
+        assert len(hass.states.async_all("button")) == (5 if has_ptz else 0)
         assert len(hass.states.async_all("number")) == 2
-        buttons = hass.states.async_all("button")
-        await hass.services.async_call("button", "press", {"entity_id": buttons[0].entity_id}, blocking=True)
-        client.ptz.assert_awaited_once()
+        selectors = hass.states.async_all("select")
+        assert len(selectors) == 1
+        assert selectors[0].state == "auto"
+        assert selectors[0].attributes["options"] == ["auto", "day", "night", "sched"]
+        await hass.services.async_call("select", "select_option", {
+            "entity_id": selectors[0].entity_id, "option": "night"
+        }, blocking=True)
+        client.set_settings.assert_awaited_once_with({"night_vision": "night"})
+        if has_ptz:
+            buttons = hass.states.async_all("button")
+            await hass.services.async_call("button", "press", {"entity_id": buttons[0].entity_id}, blocking=True)
+            client.ptz.assert_awaited_once()
         assert await hass.config_entries.async_unload(entry.entry_id)
         assert entry.entry_id not in hass.data[DOMAIN]
 
