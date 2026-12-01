@@ -51,6 +51,11 @@ read timeout for this move. Read the raw `PTZ.Cur_x/Cur_y` values when saving a
 position; do not reapply the app UI's mirror/flip transformation. App UI slot
 limits do not represent a device-side preset limit.
 
+C200 1.092 also returns `X:Y:ok` for a successful move. The client accepts
+this format only with valid integer coordinates, as well as literal `ok`.
+Live coordinate readback differed from the requested point by one unit, so
+command acceptance does not imply exact motor positioning.
+
 Read: `tmenu=player&smenu=live&act=ptz`. A `PTZ` object with `Cur_x/Cur_y`
 indicates support; `none` indicates unsupported. Malformed data is an error.
 
@@ -78,7 +83,8 @@ explicit session-expiry retry. No configuration-restore branch is exposed.
 C200E 1.092 returned HTTP 200 with an empty body for a 0.25-second silent
 upload on 2026-12-01. The APK caller checks session expiry but does not require
 an `ok` response for this operation. The client accepts empty or `ok` bodies
-only after HTTP 200; settings/PTZ still require `ok`. Upload completion is not
+only after HTTP 200; settings require `ok`, and PTZ also accepts the validated
+coordinate acknowledgement described above. Upload completion is not
 proof that the speaker played the audio.
 
 This is recorded-message playback, not evidence of continuous full-duplex
