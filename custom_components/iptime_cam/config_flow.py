@@ -25,7 +25,8 @@ def host_value(value):
 def connection_schema(defaults=None):
     defaults = defaults or {}
     return vol.Schema({
-        vol.Required("host", default=defaults.get("host", "")): host_value,
+        # Keep the UI schema serializable; async_step_manual validates hosts.
+        vol.Required("host", default=defaults.get("host", "")): str,
         vol.Required("http_port", default=defaults.get("http_port", 80)): vol.All(vol.Coerce(int), vol.Range(min=1, max=65535)),
         vol.Required("username", default=defaults.get("username", "")): str,
         vol.Required("password"): selector.TextSelector(selector.TextSelectorConfig(type=selector.TextSelectorType.PASSWORD)),

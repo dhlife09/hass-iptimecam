@@ -8,6 +8,7 @@ pytest.importorskip("homeassistant")
 
 from homeassistant import config_entries
 from homeassistant.data_entry_flow import FlowResultType
+from homeassistant.setup import async_setup_component
 try:
     from pytest_homeassistant.common import MockConfigEntry
 except ModuleNotFoundError:
@@ -30,6 +31,34 @@ async def test_manual_flow(hass):
         result = await hass.config_entries.flow.async_configure(result["flow_id"], DATA)
         assert result["type"] == FlowResultType.CREATE_ENTRY
         assert result["result"].unique_id == INFO["mac"]
+
+
+async def test_manual_form_http_serialization_and_host_validation(hass, hass_client):
+    """Exercise the frontend's actual JSON boundary, not just Python flow calls."""
+    assert await async_setup_component(hass, "config", {})
+    http = await hass_client()
+    with patch("custom_components.iptime_cam.config_flow.CameraClient") as factory, patch(
+        "custom_components.iptime_cam.async_setup_entry", return_value=True
+    ):
+        factory.return_value.authenticate = AsyncMock()
+        factory.return_value.info = AsyncMock(return_value=INFO)
+        response = await http.post("/api/config/config_entries/flow", json={"handler": DOMAIN})
+        assert response.status == 200
+        menu = await response.json()
+        endpoint = f"/api/config/config_entries/flow/{menu['flow_id']}"
+        response = await http.post(endpoint, json={"next_step_id": "manual"})
+        assert response.status == 200
+        form = await response.json()
+        assert form["type"] == "form"
+        assert {field["name"] for field in form["data_schema"]} == set(DATA)
+        response = await http.post(endpoint, json={**DATA, "host": "http://192.0.2.20:80/"})
+        assert response.status == 200
+        assert (await response.json())["errors"] == {"base": "invalid_host"}
+        factory.assert_not_called()
+        response = await http.post(endpoint, json=DATA)
+        assert response.status == 200
+        assert (await response.json())["type"] == "create_entry"
+        factory.return_value.authenticate.assert_awaited_once()
 
 
 async def test_auth_failure(hass):
