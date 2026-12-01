@@ -4,12 +4,15 @@ import re
 
 import voluptuous as vol
 from homeassistant import config_entries
+from homeassistant.core import callback
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers import selector
 
 from .client import CameraClient, CameraError, AuthenticationError, CaptchaRequired
 from .const import DOMAIN
 from .discovery import DiscoveryBridgeError, bridge_endpoint, discover, discover_via_bridge
+from .onboarding import build_payload, qr_svg
+from .qr import DATA_QR, async_setup_qr, qr_request_owner
 
 
 def host_value(value):
@@ -36,7 +39,67 @@ def connection_schema(defaults=None):
     })
 
 
-class IpTimeConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
+class QRFlowMixin:
+    """Native QR form shared by initial setup and existing-camera options."""
+
+    @callback
+    def _clear_qr(self):
+        self._qr_generation = getattr(self, "_qr_generation", 0) + 1
+        if token := getattr(self, "_qr_token", None):
+            if store := self.hass.data.get(DATA_QR):
+                store.revoke(token)
+        self._qr_token = None
+        self._qr_url = None
+        self._qr_key = None
+
+    @callback
+    def async_remove(self):
+        self._clear_qr()
+        super().async_remove()
+
+    async def async_step_qr(self, user_input=None):
+        self._clear_qr()
+        errors = {}
+        if user_input is not None:
+            if (owner := qr_request_owner()) is None:
+                return self.async_abort(reason="qr_requires_ui")
+            try:
+                generation = self._qr_generation
+                payload, key = build_payload(**user_input)
+                svg = await self.hass.async_add_executor_job(qr_svg, payload)
+                if generation != self._qr_generation:
+                    return self.async_abort(reason="qr_done")
+                store = await async_setup_qr(self.hass)
+                self._qr_token, self._qr_url = store.create(svg, *owner)
+            except ValueError:
+                errors["base"] = "invalid_qr"
+            else:
+                self._qr_key = key
+                return await self.async_step_qr_show()
+        return self.async_show_form(step_id="qr", data_schema=vol.Schema({
+            vol.Required("ssid"): str,
+            vol.Required("wifi_password"): selector.TextSelector(
+                selector.TextSelectorConfig(type=selector.TextSelectorType.PASSWORD)),
+            vol.Required("username"): str,
+            vol.Required("password"): selector.TextSelector(
+                selector.TextSelectorConfig(type=selector.TextSelectorType.PASSWORD)),
+        }), errors=errors)
+
+    async def async_step_qr_show(self, user_input=None):
+        if user_input is not None:
+            self._clear_qr()
+            return self.async_abort(reason="qr_done")
+        store = self.hass.data.get(DATA_QR)
+        if store is None or getattr(self, "_qr_token", None) not in store.images:
+            self._clear_qr()
+            return self.async_abort(reason="qr_expired")
+        return self.async_show_form(step_id="qr_show", data_schema=vol.Schema({}),
+                                   description_placeholders={"qr_url": self._qr_url,
+                                                             "matching_key": self._qr_key},
+                                   last_step=True)
+
+
+class IpTimeConfigFlow(QRFlowMixin, config_entries.ConfigFlow, domain=DOMAIN):
     VERSION = 1
 
     def __init__(self):
@@ -46,12 +109,16 @@ class IpTimeConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         self._bridge_url = ""
 
     async def async_step_user(self, user_input=None):
-        return self.async_show_menu(step_id="user", menu_options=["discover", "bridge", "manual", "setup_tools"])
+        return self.async_show_menu(step_id="user", menu_options=["discover", "bridge", "manual", "qr"])
 
     async def async_step_setup_tools(self, user_input=None):
-        await self.async_set_unique_id("local_setup_tools")
-        self._abort_if_unique_id_configured()
-        return self.async_create_entry(title="ipTIME local setup tools", data={"kind": "setup_tools"})
+        # Compatibility for a setup menu already open during an upgrade.
+        return await self.async_step_qr(user_input)
+
+    @staticmethod
+    @callback
+    def async_get_options_flow(config_entry):
+        return IpTimeOptionsFlow()
 
     async def async_step_discover(self, user_input=None):
         errors = {}
@@ -65,7 +132,7 @@ class IpTimeConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         return await self.async_step_select_camera()
 
     async def async_step_bridge(self, user_input=None):
-        """Search the camera LAN via a private authenticated Pi-side helper."""
+        """Search the camera LAN via an authenticated discovery helper."""
         errors = {}
         if user_input is not None:
             self._discovered = []
@@ -151,3 +218,18 @@ class IpTimeConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         self._editing = self._get_reconfigure_entry()
         self._defaults = dict(self._editing.data)
         return await self.async_step_manual(user_input)
+
+
+class IpTimeOptionsFlow(QRFlowMixin, config_entries.OptionsFlow):
+    """Camera management and optical provisioning inside HA Settings."""
+
+    async def async_step_init(self, user_input=None):
+        coordinator = self.hass.data.get(DOMAIN, {}).get(self.config_entry.entry_id)
+        menus = ["qr"]
+        if getattr(coordinator, "has_ptz", False) or self.config_entry.options.get("presets"):
+            menus.insert(0, "presets")
+        return self.async_show_menu(step_id="init", menu_options=menus)
+
+    async def async_step_presets(self, user_input=None):
+        from .presets_flow import async_step_presets
+        return await async_step_presets(self, user_input)

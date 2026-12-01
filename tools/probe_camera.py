@@ -61,7 +61,7 @@ def request(host, port, path, token=None, form=None):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("host", help="Camera or Tailscale proxy host")
+    parser.add_argument("host", help="Camera or proxy host")
     parser.add_argument("--port", type=int, default=80, help="HTTP control port")
     args = parser.parse_args()
     if not 1 <= args.port <= 65535 or any(c in args.host for c in "/@?#\r\n"):

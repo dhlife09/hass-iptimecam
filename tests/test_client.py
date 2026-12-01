@@ -159,6 +159,30 @@ async def test_ptz_and_unsupported_no_write(camera_server):
         await client.ptz("stop")  # No guessed stop request.
 
 
+async def test_coordinate_move_uses_raw_position_and_reauth(camera_server):
+    client, state, _ = camera_server
+    assert await client.ptz_position() == {"x": 2, "y": 3}
+    state["expired"] = 1
+    await client.move_to(173, 22)
+    assert state["writes"] == [{"tmenu": "camera", "smenu": "camera_setup",
+                                "service_name": "ApplyPTZ", "Run": "manual",
+                                "Xpoint": "173", "Ypoint": "22"}]
+    assert state["logins"] == 2
+    state["ptz"] = "none"
+    with pytest.raises(CameraError):
+        await client.move_to(0, 0)
+    assert len(state["writes"]) == 1
+
+
+@pytest.mark.parametrize("x,y", [(-1, 0), (356, 0), (0, -1), (0, 91), (True, 0), (1.5, 0), ("1", 0)])
+async def test_invalid_coordinates_are_rejected_before_network(camera_server, x, y):
+    client, state, _ = camera_server
+    with pytest.raises(ValueError):
+        await client.move_to(x, y)
+    assert state["logins"] == 0
+    assert state["writes"] == []
+
+
 @pytest.mark.parametrize("response_body", ["ok", ""])
 async def test_voice_multipart_can_be_recreated_after_reauth(camera_server, response_body):
     client, state, _ = camera_server

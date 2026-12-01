@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Optional stdlib LAN discovery bridge. Run on the camera-side Pi, not HA."""
+"""Optional stdlib LAN discovery bridge. Run on the camera-side host, not HA."""
 
 from __future__ import annotations
 
@@ -22,14 +22,14 @@ _SPEC.loader.exec_module(_DISCOVERY)
 
 
 def private_listener(value: str) -> str:
-    """Only an explicit loopback, RFC1918, or Tailscale IPv4 listener is allowed."""
+    """Only an explicit loopback, RFC1918, or shared-address-space IPv4 listener is allowed."""
     try:
         address = ipaddress.IPv4Address(value)
     except ipaddress.AddressValueError:
         raise argparse.ArgumentTypeError("Listen address must be an IPv4 address") from None
     networks = ("127.0.0.0/8", "10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16", "100.64.0.0/10")
     if not any(address in ipaddress.IPv4Network(network) for network in networks):
-        raise argparse.ArgumentTypeError("Listen on an explicit private or Tailscale address")
+        raise argparse.ArgumentTypeError("Listen on an explicit private or shared-address-space address")
     return str(address)
 
 

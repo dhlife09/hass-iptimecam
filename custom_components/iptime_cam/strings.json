@@ -7,13 +7,13 @@
         "menu_options": {
           "discover": "Search this LAN",
           "manual": "Enter camera / proxy address",
-          "setup_tools": "Enable QR setup tools (new camera)",
-          "bridge": "Search a remote LAN via Pi"
+          "bridge": "Search through a remote network helper",
+          "qr": "Connect a new camera with QR"
         }
       },
       "manual": {
         "title": "Local camera connection",
-        "description": "Use camera credentials. For a Tailscale proxy enter separate HTTP and RTSP ports.",
+        "description": "Enter camera credentials and an address reachable from HA. HTTP and RTSP endpoints can be configured separately.",
         "data": {
           "host": "Camera or proxy host",
           "http_port": "HTTP port",
@@ -33,7 +33,7 @@
       },
       "bridge": {
         "title": "Remote LAN discovery",
-        "description": "Use a private/Tailscale IPv4 URL and the discovery helper token. The token is used for this search only.",
+        "description": "Enter the private IPv4 URL and token of a helper on the camera network. It returns discovery results only; the token is used for this search.",
         "data": {
           "bridge_url": "Bridge URL",
           "bridge_token": "Bridge token"
@@ -41,10 +41,24 @@
       },
       "select_camera": {
         "title": "Select a camera",
-        "description": "Remote LAN addresses may not be reachable from HA. On the next screen, replace the address and ports with your Tailscale proxy endpoints if needed.",
+        "description": "Use camera addresses and ports reachable from HA on the next screen. Keep discovered endpoints when they are already reachable.",
         "data": {
           "camera": "Camera"
         }
+      },
+      "qr": {
+        "title": "Connect a new camera to Wi-Fi",
+        "description": "Create a code for a camera already waiting for optical setup. Enter its 2.4 GHz Wi-Fi network and new administrator account. This does not reset or change an existing camera.",
+        "data": {
+          "ssid": "Wi-Fi name",
+          "wifi_password": "Wi-Fi password",
+          "username": "New camera username",
+          "password": "New camera password"
+        }
+      },
+      "qr_show": {
+        "title": "Show this QR to the camera",
+        "description": "![Camera connection QR]({qr_url})\n\nMatching key: **{matching_key}**\n\nShow the code to a camera waiting for setup. It expires after 5 minutes and is deleted when you finish or close this flow. Then discover or manually register the camera."
       }
     },
     "error": {
@@ -54,12 +68,77 @@
       "invalid_host": "Enter a host or IP, without scheme, path or port.",
       "no_devices": "No ipTIME cameras found. Retry, or use manual entry.",
       "discovery_failed": "LAN discovery is unavailable.",
-      "invalid_bridge": "Enter a private or Tailscale IPv4 bridge URL and token.",
-      "invalid_selection": "Select a camera from the results."
+      "invalid_bridge": "Enter a private IPv4 helper URL and token.",
+      "invalid_selection": "Select a camera from the results.",
+      "invalid_qr": "Check the SSID, credentials, permitted characters and payload length."
     },
     "abort": {
-      "already_configured": "This camera or setup tool is already configured.",
-      "wrong_device": "This is a different camera."
+      "already_configured": "This camera is already configured.",
+      "wrong_device": "This is a different camera.",
+      "qr_requires_ui": "Open setup as an authenticated HA administrator.",
+      "qr_done": "QR removed. Discover or manually register the connected camera.",
+      "qr_expired": "This QR expired. Generate a new one."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "ipTIME camera settings",
+        "menu_options": {
+          "presets": "Manage presets",
+          "qr": "Connect a new camera with QR"
+        }
+      },
+      "qr": {
+        "title": "Connect a new camera to Wi-Fi",
+        "description": "Create a code for a camera already waiting for optical setup. Enter its 2.4 GHz Wi-Fi network and new administrator account. This does not reset or change an existing camera.",
+        "data": {
+          "ssid": "Wi-Fi name",
+          "wifi_password": "Wi-Fi password",
+          "username": "New camera username",
+          "password": "New camera password"
+        }
+      },
+      "qr_show": {
+        "title": "Show this QR to the camera",
+        "description": "![Camera connection QR]({qr_url})\n\nMatching key: **{matching_key}**\n\nShow the code to a camera waiting for setup. It expires after 5 minutes and is deleted when you finish or close this flow. Then discover or manually register the camera."
+      },
+      "presets": {
+        "title": "Camera presets",
+        "description": "Save named positions in HA. Capture current position uses the camera position instead of entered X/Y. Deletion removes only the selected preset.",
+        "data": {
+          "action": "Action",
+          "preset_id": "Existing preset",
+          "name": "Name",
+          "capture_current": "Capture current position",
+          "x": "X (0–355)",
+          "y": "Y (0–90)",
+          "confirm": "Delete the selected preset"
+        }
+      }
+    },
+    "error": {
+      "invalid_qr": "Check the SSID, credentials, permitted characters and payload length.",
+      "preset_required": "Select the preset to edit or delete.",
+      "invalid_selection": "Choose an action from the list.",
+      "cannot_connect": "Could not read the camera position.",
+      "invalid_preset": "Check the name and coordinates. Up to 32 presets are supported."
+    },
+    "abort": {
+      "qr_requires_ui": "Open setup as an authenticated HA administrator.",
+      "qr_done": "QR removed. Discover or manually register the connected camera.",
+      "qr_expired": "This QR expired. Generate a new one.",
+      "ptz_unavailable": "A loaded PTZ camera is required.",
+      "preset_missing": "The preset no longer exists."
+    }
+  },
+  "selector": {
+    "preset_action": {
+      "options": {
+        "add": "Add",
+        "edit": "Edit",
+        "delete": "Delete"
+      }
     }
   }
 }

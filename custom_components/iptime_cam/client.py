@@ -68,6 +68,11 @@ def _port(value: int) -> int:
     return value
 
 
+def validate_position(x: int, y: int) -> None:
+    if type(x) is not int or type(y) is not int or not 0 <= x <= 355 or not 0 <= y <= 90:
+        raise ValueError("Camera coordinates must be integers: X 0..355, Y 0..90")
+
+
 class CameraClient:
     """One camera's credentials and cookie, sharing only the HTTP connection pool."""
 
@@ -86,10 +91,11 @@ class CameraClient:
         self._token: str | None = None
         self._auth_lock = asyncio.Lock()
         self._settings_lock = asyncio.Lock()
+        self._ptz_lock = asyncio.Lock()
         self._base = URL.build(scheme="http", host=self.host, port=self.http_port)
 
     async def _exchange(self, method: str, path: str, *, params=None, data=None,
-                        token: str | None = None) -> tuple[int, str]:
+                        token: str | None = None, timeout: float = 15) -> tuple[int, str]:
         url = self._base.with_path(path)
         headers = {"Referer": str(url), "Cookie": f"efm_session_id={token}" if token else ""}
         try:
@@ -100,7 +106,7 @@ class CameraClient:
             async with aiohttp.ClientSession(
                 connector=self._session.connector, connector_owner=False,
                 cookie_jar=aiohttp.DummyCookieJar(),
-                timeout=aiohttp.ClientTimeout(total=15, connect=10), trust_env=False,
+                timeout=aiohttp.ClientTimeout(total=timeout, connect=10), trust_env=False,
             ) as isolated:
                 async with isolated.request(method, url, params=params, data=data,
                                             headers=headers, allow_redirects=False) as response:
@@ -153,7 +159,7 @@ class CameraClient:
             raise AuthenticationError("Camera rejected the supplied credentials")
         self._token = token
 
-    async def _request(self, method: str, path: str, *, params=None, data_factory=None) -> str:
+    async def _request(self, method: str, path: str, *, params=None, data_factory=None, timeout=15) -> str:
         if self._token is None:
             async with self._auth_lock:
                 if self._token is None:
@@ -161,7 +167,7 @@ class CameraClient:
         for attempt in range(2):
             token = self._token
             status, body = await self._exchange(method, path, params=params,
-                data=data_factory() if data_factory else None, token=token)
+                data=data_factory() if data_factory else None, token=token, timeout=timeout)
             expired = "//session_timeout" in body or status in (401, 403)
             if expired:
                 if attempt:
@@ -222,6 +228,29 @@ class CameraClient:
             form["Direction"] = direction
         body = await self._request("POST", "/cgi/iux_set.cgi", data_factory=lambda: form.copy())
         self._check_ok(body)
+
+    async def ptz_position(self) -> dict[str, int]:
+        """Return raw camera coordinates; do not apply UI mirror/flip transforms."""
+        raw = await self._get(tmenu="player", smenu="live", act="ptz")
+        try:
+            ptz = raw["PTZ"]
+            if not isinstance(ptz, dict):
+                raise ValueError
+            x, y = (int(ptz[key]) for key in ("Cur_x", "Cur_y"))
+            validate_position(x, y)
+        except (KeyError, TypeError, ValueError):
+            raise CameraError("Camera position is unavailable") from None
+        return {"x": x, "y": y}
+
+    async def move_to(self, x: int, y: int) -> None:
+        """Apply the app's manual-coordinate command, not a camera preset slot."""
+        validate_position(x, y)
+        async with self._ptz_lock:
+            await self.ptz_position()
+            form = {"tmenu": "camera", "smenu": "camera_setup", "service_name": "ApplyPTZ",
+                    "Run": "manual", "Xpoint": str(x), "Ypoint": str(y)}
+            body = await self._request("POST", "/cgi/iux_set.cgi", data_factory=lambda: form.copy(), timeout=25)
+            self._check_ok(body)
 
     @staticmethod
     def _check_ok(body: str) -> None:

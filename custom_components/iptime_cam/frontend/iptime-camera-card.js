@@ -71,7 +71,6 @@ export class IptimeCameraCard extends (globalThis.HTMLElement || class {}) {
     super();
     this.attachShadow({ mode: "open" });
     this._entries = [];
-    this._tab = "camera";
     this._generation = 0;
     this._cameraGeneration = 0;
     this._listenGeneration = 0;
@@ -104,8 +103,6 @@ export class IptimeCameraCard extends (globalThis.HTMLElement || class {}) {
   disconnectedCallback() {
     window.removeEventListener("pagehide", this._onPageHide);
     this._cancelRecording();
-    this._clearQR();
-    this._clearPasswords();
   }
 
   getCardSize() { return 8; }
@@ -141,15 +138,10 @@ export class IptimeCameraCard extends (globalThis.HTMLElement || class {}) {
   _render() {
     ++this._cameraGeneration;
     this._cancelRecording();
-    this._clearQR();
     this._cameraCard = null;
     this.shadowRoot.innerHTML = `<style>${STYLE}</style><ha-card>
       <header><h2></h2><button id="refresh" aria-label="카메라 목록 새로고침">새로고침</button></header>
-      <nav role="tablist" aria-label="카메라 기능">
-        <button id="camera-tab" role="tab" aria-controls="camera-panel" aria-selected="true">카메라</button>
-        <button id="setup-tab" role="tab" aria-controls="setup-panel" aria-selected="false">Wi-Fi 연결</button>
-      </nav>
-      <section id="camera-panel" role="tabpanel" aria-labelledby="camera-tab" class="body">
+      <section id="camera-panel" class="body">
         <label>카메라<select id="camera-select" aria-label="카메라 선택"></select></label>
         <div id="stream"></div>
         <div class="actions"><button id="listen">현장 소리 듣기</button></div>
@@ -166,30 +158,10 @@ export class IptimeCameraCard extends (globalThis.HTMLElement || class {}) {
         <div class="actions"><button id="record">마이크 녹음</button><button id="send-voice" class="primary" disabled>음성 보내기</button><button id="discard" disabled>녹음 지우기</button></div>
         <p id="voice-hint" class="hint">최대 10초 녹음한 뒤 카메라 스피커로 보냅니다.</p>
       </section>
-      <section id="setup-panel" role="tabpanel" aria-labelledby="setup-tab" class="body" hidden>
-        <p>QR 연결 대기 상태의 카메라에 아래 QR을 보여주세요. 이미 연결된 카메라의 Wi-Fi를 바꾸는 기능은 아닙니다.</p>
-        <form id="qr-form" autocomplete="off">
-          <label>Wi-Fi 이름 (2.4 GHz)<input name="ssid" required maxlength="32" autocomplete="off"></label>
-          <label>Wi-Fi 비밀번호<input name="wifi_password" type="password" required autocomplete="new-password"></label>
-          <label>카메라 관리자 계정<input name="username" required autocomplete="off"></label>
-          <label>카메라 관리자 비밀번호<input name="password" type="password" required autocomplete="new-password"></label>
-          <button id="make-qr" class="primary" type="submit">연결 QR 만들기</button>
-        </form>
-        <div id="qr-result" hidden><img id="qr-image" class="qr" alt="카메라 Wi-Fi 연결용 QR"><label>연결 확인 키<input id="qr-key" readonly></label><button id="clear-qr">QR 지우기</button></div>
-        <p class="hint">입력한 비밀번호는 카드 설정이나 브라우저 저장소에 저장하지 않습니다. QR에도 연결 정보가 들어 있으니 사용 후 지워주세요.</p>
-        <details><summary>원격 네트워크의 브리지로 검색</summary>
-          <label>브리지 주소<input id="bridge-url" type="url" placeholder="http://100.x.x.x:포트" autocomplete="off"></label>
-          <label>브리지 토큰<input id="bridge-token" type="password" autocomplete="new-password"></label>
-          <p class="hint">같은 네트워크에서 검색할 때는 비워두세요. 원격 검색에는 별도로 설치한 검색 브리지가 필요합니다.</p>
-        </details>
-        <div class="actions"><button id="discover">카메라 찾기</button></div>
-        <pre id="discovery" aria-live="polite"></pre>
-      </section>
       <div id="status" class="status" role="status" aria-live="polite"></div>
     </ha-card>`;
     this.shadowRoot.querySelector("h2").textContent = this._config.title || "ipTIME 카메라";
     this._el("refresh").onclick = () => { this._loaded = false; this._loadEntries(); };
-    for (const tab of ["camera", "setup"]) this._el(`${tab}-tab`).onclick = () => this._setTab(tab);
     this._el("camera-select").onchange = (event) => {
       this._cancelRecording(); this._selected = event.target.value; this._showCamera();
     };
@@ -198,11 +170,7 @@ export class IptimeCameraCard extends (globalThis.HTMLElement || class {}) {
     this._el("listen").onclick = () => this._listening || this._listenBusy ? this._stopListening() : this._startListening();
     this._el("send-voice").onclick = () => this._sendVoice();
     this._el("discard").onclick = () => { this._voice = null; this._updateVoice(); this._status("녹음을 지웠습니다."); };
-    this._el("qr-form").onsubmit = (event) => { event.preventDefault(); this._makeQR(); };
-    this._el("clear-qr").onclick = () => this._clearQR();
-    this._el("discover").onclick = () => this._discover();
     this._fillEntries();
-    this._setTab(this._tab);
   }
 
   _fillEntries() {
@@ -217,15 +185,6 @@ export class IptimeCameraCard extends (globalThis.HTMLElement || class {}) {
     select.disabled = this._entries.length < 2;
     this._updateVoice();
     this._updatePTZ();
-  }
-
-  _setTab(tab) {
-    if (this._tab !== tab) { this._cancelRecording(); this._clearQR(); this._clearPasswords(); }
-    this._tab = tab;
-    for (const name of ["camera", "setup"]) {
-      this._el(`${name}-panel`).hidden = name !== tab;
-      this._el(`${name}-tab`).setAttribute("aria-selected", String(name === tab));
-    }
   }
 
   async _showCamera() {
@@ -411,56 +370,11 @@ export class IptimeCameraCard extends (globalThis.HTMLElement || class {}) {
     } finally { if (generation === this._listenGeneration) this._listenBusy = false; }
   }
 
-  _clearPasswords() {
-    const form = this._el("qr-form");
-    if (form) for (const input of form.querySelectorAll('input[type="password"]')) input.value = "";
-    if (this._el("bridge-token")) this._el("bridge-token").value = "";
-  }
-  _clearQR() {
-    if (this._qrUrl) URL.revokeObjectURL(this._qrUrl);
-    this._qrUrl = null;
-    if (this._el("qr-result")) this._el("qr-result").hidden = true;
-    this._el("qr-image")?.removeAttribute("src");
-    if (this._el("qr-key")) this._el("qr-key").value = "";
-  }
-  async _makeQR() {
-    const form = this._el("qr-form");
-    if (!form.reportValidity() || this._qrBusy) return;
-    this._qrBusy = true; this._el("make-qr").disabled = true;
-    const generation = this._generation;
-    this._clearQR();
-    try {
-      const values = Object.fromEntries(new FormData(form));
-      const result = await this._hass.callWS({ type: "iptime_cam/qr", ...values });
-      if (generation !== this._generation || !this.isConnected || this._tab !== "setup") return;
-      this._qrUrl = URL.createObjectURL(new Blob([result.svg], { type: "image/svg+xml" }));
-      this._el("qr-image").src = this._qrUrl; this._el("qr-key").value = String(result.key || "");
-      this._el("qr-result").hidden = false;
-      this._status("카메라에 QR을 보여준 뒤 연결 안내음을 기다려주세요.");
-    } catch (error) { this._status(`QR 생성 실패: ${error.message || "입력값을 확인하세요."}`); }
-    finally { this._clearPasswords(); this._qrBusy = false; this._el("make-qr").disabled = false; }
-  }
-  async _discover() {
-    const bridgeURL = this._el("bridge-url");
-    if (!bridgeURL.reportValidity()) return;
-    const button = this._el("discover"); button.disabled = true;
-    this._el("discovery").textContent = "카메라를 찾는 중입니다…";
-    try {
-      const request = { type: "iptime_cam/discover" };
-      if (bridgeURL.value.trim()) {
-        request.bridge_url = bridgeURL.value.trim();
-        request.bridge_token = this._el("bridge-token").value;
-      }
-      const result = await this._hass.callWS(request);
-      const items = Array.isArray(result) ? result : result.devices || [];
-      this._el("discovery").textContent = items.length ? items.map((item) => [item.name || item.model || "카메라", item.host || item.ip || item.address, item.http_port || item.port, item.serial].filter(Boolean).join(" · ")).join("\n") : "발견된 카메라가 없습니다. Tailscale 프록시 너머의 카메라는 브리지로 검색하거나 주소로 직접 추가하세요.";
-    } catch (error) { this._el("discovery").textContent = `검색 실패: ${error.message || "네트워크 연결을 확인하세요."}`; }
-    finally { this._el("bridge-token").value = ""; button.disabled = false; }
-  }
+
 }
 
 if (globalThis.customElements && !customElements.get("iptime-camera-card")) {
   customElements.define("iptime-camera-card", IptimeCameraCard);
   window.customCards = window.customCards || [];
-  window.customCards.push({ type: "iptime-camera-card", name: "ipTIME 카메라", description: "실시간 영상, 방향 조절, 음성 보내기와 Wi-Fi 연결 QR" });
+  window.customCards.push({ type: "iptime-camera-card", name: "ipTIME 카메라", description: "실시간 영상, 방향 조절과 음성 보내기" });
 }

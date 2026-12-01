@@ -11,7 +11,7 @@ Do not save the generated QR to a public dashboard or include it in diagnostics.
 
 The integration does not automatically reset cameras. QR provisioning requires
 the camera to be in its existing setup mode, and someone to display the code
-in front of its lens. Tailscale cannot perform that physical step.
+in front of its lens. Network connectivity alone cannot perform that physical step.
 
 After provisioning, the app searches `239.255.255.250:3702` with WS-Discovery.
 The random QR key matches a value returned in the camera's discovery response.
@@ -30,8 +30,8 @@ and `default_admin` (0, 1, or `None` if not advertised).
 
 TCP port proxies do not forward WS-Discovery multicast. Either
 enter a known camera address manually, or run the optional helper on a host on the camera LAN.
-This helper only searches; it cannot change camera settings. No router public
-port forwarding or Tailscale Funnel is needed.
+This helper only searches; it cannot change camera settings. It does not proxy video or control traffic. HA still needs a route or proxy
+to the camera endpoints selected during registration.
 
 Copy this repository to the helper host. Create a private bearer-token file locally:
 
@@ -51,7 +51,7 @@ python3 tools/discovery_bridge.py \
   --token-file ~/.config/iptime-cam/discovery-token
 ```
 
-`--listen` must be an explicit private or Tailscale IPv4 address; `0.0.0.0`
+`--listen` must be an explicit private or shared-address-space IPv4 address; `0.0.0.0`
 and public addresses are refused. `--interface` selects the camera-facing
 network interface on the helper host. The process
 requires no root privileges and stops with Ctrl+C. Automatic service installation
@@ -71,11 +71,11 @@ Authorization: Bearer <token from the private file>
 
 Use the private URL and token in HA. The Python helper API is
 `await discover_via_bridge(session, bridge_url, token)` with
-an aiohttp session. It accepts literal private/Tailscale IPv4 addresses,
+an aiohttp session. It accepts literal private or shared-address-space IPv4 addresses,
 rejects redirects, and validates a bounded response. HTTPS certificate validation
 is normal when an HTTPS endpoint is used; this standalone helper itself serves
-HTTP over the encrypted tailnet connection. Tailscale access rules should allow
-only the intended HA peer to reach the helper.
+HTTP. Use a trusted private connection or place it behind an HTTPS reverse
+proxy, and restrict access to the intended HA peer.
 
 The returned host is the camera's LAN address. A remote HA still needs the
 existing reachable HTTP/RTSP proxy addresses or a separately configured subnet

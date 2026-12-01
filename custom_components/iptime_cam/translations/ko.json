@@ -6,14 +6,14 @@
         "title": "ipTIME 카메라 로컬 연결",
         "menu_options": {
           "discover": "현재 LAN에서 카메라 검색",
-          "bridge": "Pi 도우미로 원격 LAN 검색",
+          "bridge": "원격 네트워크 검색 도우미",
           "manual": "카메라 또는 프록시 주소 직접 입력",
-          "setup_tools": "신규 카메라 QR 설정 도구 추가"
+          "qr": "신규 카메라 QR 연결"
         }
       },
       "manual": {
         "title": "카메라 연결 정보",
-        "description": "카메라 관리자 계정을 입력하세요. Tailscale 프록시를 쓰면 HTTP와 RTSP의 중계 포트를 각각 입력합니다.",
+        "description": "카메라 관리자 계정과 HA에서 접근할 수 있는 주소를 입력하세요. HTTP와 RTSP의 주소·포트는 각각 지정할 수 있습니다.",
         "data": {
           "host": "카메라 또는 프록시 호스트",
           "http_port": "HTTP 포트",
@@ -27,17 +27,38 @@
       "discover": {
         "title": "같은 LAN의 카메라 검색",
         "description": "HA가 연결된 LAN에서 검색합니다. 다른 LAN의 카메라는 원격 검색 또는 수동 등록을 사용하세요.",
-        "data": {"camera": "카메라"}
+        "data": {
+          "camera": "카메라"
+        }
       },
       "bridge": {
         "title": "원격 LAN 카메라 검색",
-        "description": "검색 도우미를 실행한 서버의 사설/Tailscale IPv4 URL과 토큰을 입력하세요. 토큰은 이번 검색에만 사용합니다.",
-        "data": {"bridge_url": "검색 도우미 URL", "bridge_token": "검색 토큰"}
+        "description": "카메라가 있는 네트워크에서 실행한 검색 도우미의 사설 IPv4 URL과 토큰을 입력하세요. 도우미는 검색 결과만 전달하며, 토큰은 이번 검색에만 사용합니다.",
+        "data": {
+          "bridge_url": "검색 도우미 URL",
+          "bridge_token": "검색 토큰"
+        }
       },
       "select_camera": {
         "title": "검색된 카메라 선택",
-        "description": "원격 LAN 주소에 직접 접근할 수 없다면 다음 화면에서 Tailscale 프록시의 주소와 포트로 바꿔주세요.",
-        "data": {"camera": "카메라"}
+        "description": "다음 화면에 HA에서 접근할 수 있는 카메라 주소와 포트를 입력하세요. 검색된 주소가 이미 접근 가능하면 그대로 사용합니다.",
+        "data": {
+          "camera": "카메라"
+        }
+      },
+      "qr": {
+        "title": "신규 카메라 Wi-Fi 연결",
+        "description": "QR 연결 대기 중인 카메라에 보여줄 코드를 만듭니다. 2.4 GHz Wi-Fi와 새 카메라 관리자 계정을 입력하세요. 기존 카메라를 초기화하거나 설정을 변경하지 않습니다.",
+        "data": {
+          "ssid": "Wi-Fi 이름",
+          "wifi_password": "Wi-Fi 비밀번호",
+          "username": "새 카메라 관리자 계정",
+          "password": "새 카메라 비밀번호"
+        }
+      },
+      "qr_show": {
+        "title": "카메라에 QR을 보여주세요",
+        "description": "![카메라 연결 QR]({qr_url})\n\n연결 확인 키: **{matching_key}**\n\n초기 설정 대기 중인 카메라 렌즈에 보여주세요. QR은 5분 후 만료되며 완료하거나 창을 닫으면 삭제됩니다. 연결 후 카메라를 검색하거나 주소로 등록하세요."
       }
     },
     "error": {
@@ -47,12 +68,77 @@
       "invalid_host": "URL이나 포트가 아닌 IP 또는 호스트 이름을 입력하세요.",
       "no_devices": "카메라가 검색되지 않았습니다. 다시 시도하거나 수동 등록을 사용하세요.",
       "discovery_failed": "카메라 검색에 실패했습니다. 네트워크와 검색 도우미 연결을 확인하세요.",
-      "invalid_bridge": "사설/Tailscale IPv4 검색 도우미 URL과 토큰을 입력하세요.",
-      "invalid_selection": "검색 결과에 있는 카메라를 선택하세요."
+      "invalid_bridge": "사설 IPv4 검색 도우미 URL과 토큰을 입력하세요.",
+      "invalid_selection": "검색 결과에 있는 카메라를 선택하세요.",
+      "invalid_qr": "SSID·비밀번호·계정의 길이와 사용할 수 있는 문자를 확인하세요."
     },
     "abort": {
-      "already_configured": "이미 등록된 카메라 또는 설정 도구입니다.",
-      "wrong_device": "기존에 등록된 카메라와 다른 기기입니다."
+      "already_configured": "이미 등록된 카메라입니다.",
+      "wrong_device": "기존에 등록된 카메라와 다른 기기입니다.",
+      "qr_requires_ui": "로그인한 HA 관리자 계정으로 설정 화면을 열어주세요.",
+      "qr_done": "QR을 삭제했습니다. 연결된 카메라를 검색하거나 주소로 등록하세요.",
+      "qr_expired": "QR이 만료됐습니다. 새 코드를 만들어 주세요."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "ipTIME 카메라 설정",
+        "menu_options": {
+          "presets": "프리셋 관리",
+          "qr": "신규 카메라 QR 연결"
+        }
+      },
+      "qr": {
+        "title": "신규 카메라 Wi-Fi 연결",
+        "description": "QR 연결 대기 중인 카메라에 보여줄 코드를 만듭니다. 2.4 GHz Wi-Fi와 새 카메라 관리자 계정을 입력하세요. 기존 카메라를 초기화하거나 설정을 변경하지 않습니다.",
+        "data": {
+          "ssid": "Wi-Fi 이름",
+          "wifi_password": "Wi-Fi 비밀번호",
+          "username": "새 카메라 관리자 계정",
+          "password": "새 카메라 비밀번호"
+        }
+      },
+      "qr_show": {
+        "title": "카메라에 QR을 보여주세요",
+        "description": "![카메라 연결 QR]({qr_url})\n\n연결 확인 키: **{matching_key}**\n\n초기 설정 대기 중인 카메라 렌즈에 보여주세요. QR은 5분 후 만료되며 완료하거나 창을 닫으면 삭제됩니다. 연결 후 카메라를 검색하거나 주소로 등록하세요."
+      },
+      "presets": {
+        "title": "카메라 프리셋 관리",
+        "description": "프리셋 이름과 좌표를 HA에 저장합니다. 현재 위치 저장을 켜면 입력한 X·Y 대신 카메라의 현재 위치를 사용합니다. 삭제는 선택한 프리셋만 제거합니다.",
+        "data": {
+          "action": "작업",
+          "preset_id": "기존 프리셋",
+          "name": "이름",
+          "capture_current": "현재 위치 저장",
+          "x": "X 좌표 (0–355)",
+          "y": "Y 좌표 (0–90)",
+          "confirm": "선택한 프리셋 삭제"
+        }
+      }
+    },
+    "error": {
+      "invalid_qr": "SSID·비밀번호·계정의 길이와 사용할 수 있는 문자를 확인하세요.",
+      "preset_required": "수정하거나 삭제할 프리셋을 선택하세요.",
+      "invalid_selection": "목록에서 작업을 선택하세요.",
+      "cannot_connect": "카메라 현재 위치를 읽지 못했습니다.",
+      "invalid_preset": "이름·좌표를 확인하세요. 최대 32개까지 저장할 수 있습니다."
+    },
+    "abort": {
+      "qr_requires_ui": "로그인한 HA 관리자 계정으로 설정 화면을 열어주세요.",
+      "qr_done": "QR을 삭제했습니다. 연결된 카메라를 검색하거나 주소로 등록하세요.",
+      "qr_expired": "QR이 만료됐습니다. 새 코드를 만들어 주세요.",
+      "ptz_unavailable": "PTZ 카메라에 연결된 상태에서 사용할 수 있습니다.",
+      "preset_missing": "프리셋이 더 이상 존재하지 않습니다."
+    }
+  },
+  "selector": {
+    "preset_action": {
+      "options": {
+        "add": "추가",
+        "edit": "수정",
+        "delete": "삭제"
+      }
     }
   }
 }

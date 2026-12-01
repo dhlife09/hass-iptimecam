@@ -16,3 +16,63 @@ ptz:
             - up
             - down
             - center
+
+move_to_preset:
+  name: Move to preset
+  description: Move to a named coordinate preset saved in Home Assistant.
+  fields:
+    entry_id:
+      required: true
+      selector:
+        text:
+    preset_id:
+      required: true
+      selector:
+        text:
+
+save_preset:
+  name: Save preset
+  description: Save coordinates or the current camera position. An existing preset ID updates that preset.
+  fields:
+    entry_id:
+      required: true
+      selector:
+        text:
+    name:
+      required: true
+      selector:
+        text:
+    preset_id:
+      selector:
+        text:
+    capture_current:
+      default: false
+      selector:
+        boolean:
+    x:
+      selector:
+        number:
+          min: 0
+          max: 355
+          step: 1
+          mode: box
+    y:
+      selector:
+        number:
+          min: 0
+          max: 90
+          step: 1
+          mode: box
+
+delete_preset:
+  name: Delete preset
+  description: Remove a preset from Home Assistant without moving the camera.
+  fields:
+    entry_id:
+      required: true
+      selector:
+        text:
+    preset_id:
+      required: true
+      selector:
+        text:

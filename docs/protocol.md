@@ -37,11 +37,19 @@ because a persistent serial field has not been verified. MAC should be preferred
 for device identity. The QR matching number is not a persistent serial number.
 
 The client uses the explicitly configured RTSP host/port, not a LAN address
-advertised by the camera. This supports Tailscale TCP proxies. Main and substream
+advertised by the camera. HTTP and RTSP endpoints may be configured independently. Main and substream
 paths are `stream_ch00_0` and `stream_ch00_1`. Username/password components are
 percent-encoded. An RTSP URL contains credentials and must not be logged.
 
 ## PTZ
+
+Named presets are stored by HA, not discovered as camera slots. The app itself
+stores raw `x/y` points in per-camera Android preferences. A coordinate move uses
+`tmenu=camera`, `smenu=camera_setup`, `service_name=ApplyPTZ`, `Run=manual`,
+`Xpoint` and `Ypoint`. The app validates X 0..355 and Y 0..90 and uses a 25-second
+read timeout for this move. Read the raw `PTZ.Cur_x/Cur_y` values when saving a
+position; do not reapply the app UI's mirror/flip transformation. App UI slot
+limits do not represent a device-side preset limit.
 
 Read: `tmenu=player&smenu=live&act=ptz`. A `PTZ` object with `Cur_x/Cur_y`
 indicates support; `none` indicates unsupported. Malformed data is an error.

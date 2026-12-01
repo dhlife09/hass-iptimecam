@@ -45,7 +45,7 @@ def bridge_endpoint(url: str) -> str:
         if parsed.port is not None and not 1 <= parsed.port <= 65535:
             raise ValueError
     except (ValueError, TypeError, AttributeError):
-        raise ValueError("Bridge URL must use an explicit private or Tailscale IPv4 address") from None
+        raise ValueError("Bridge URL must use an explicit private or shared-address-space IPv4 address") from None
     return urlunsplit((parsed.scheme, parsed.netloc, "/discover", "", ""))
 
 
@@ -203,7 +203,7 @@ def build_probe() -> bytes:
 async def discover(timeout: float = 5, interface: str = "0.0.0.0") -> list[dict]:
     """Discover cameras on one local IPv4 interface, bounded to at most 30s.
 
-    Tailscale does not relay this multicast. Run on the camera LAN or use the
+    TCP proxies do not relay this multicast. Run on the camera LAN or use the
     optional authenticated discovery bridge. Errors propagate to the caller.
     """
     if isinstance(timeout, bool) or not isinstance(timeout, (int, float)) or not math.isfinite(timeout) or not 0 < timeout <= 30:
