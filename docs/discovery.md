@@ -1,5 +1,19 @@
 # Local discovery and QR provisioning
 
+## Home Assistant setup screens
+
+Open Settings → Devices & services → Add integration → ipTIME Camera Local.
+Choose local discovery when HA is on the camera LAN, the remote network helper
+when discovery must run elsewhere, or manual entry when the address is known.
+The helper returns device metadata only; it is not a video or control proxy.
+The user supplies whatever routing or connectivity their deployment needs.
+
+Choose **Connect a new camera with QR** to enter the Wi-Fi and new camera
+credentials and show the code inside the native setup dialog. The same flow is
+available from an existing camera's integration options. It creates no dummy
+camera entry. The authenticated, owner-bound image is kept only in memory and
+is removed on completion, cancellation, or after five minutes.
+
 The APK generates a QR code which the camera lens reads. Its five UTF-8 lines
 contain Wi-Fi SSID, Wi-Fi password, the new camera username and password, and a
 four-digit matching key. Wired provisioning uses two empty first lines. The

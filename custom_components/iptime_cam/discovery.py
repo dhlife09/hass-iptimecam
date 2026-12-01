@@ -53,7 +53,7 @@ async def discover_via_bridge(session, url: str, token: str) -> list[dict]:
     """Use an aiohttp ClientSession to query the optional camera-LAN bridge.
 
     Redirects are rejected and HTTPS certificate validation stays enabled.
-    Only private/tailnet IP literals are accepted; no DNS resolution is needed.
+    Only private or shared-address-space IP literals are accepted; no DNS resolution is needed.
     """
     endpoint = bridge_endpoint(url)
     if (not isinstance(token, str) or not 32 <= len(token) <= 256
