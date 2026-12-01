@@ -16,7 +16,8 @@ from .const import DOMAIN
 
 def ffmpeg_arguments(binary, source):
     return [binary, "-nostdin", "-hide_banner", "-loglevel", "error",
-            "-rtsp_transport", "tcp", "-i", source, "-vn", "-map", "0:a:0",
+            "-rtsp_transport", "tcp", "-allowed_media_types", "audio",
+            "-i", source, "-vn", "-map", "0:a:0",
             "-ac", "1", "-ar", "44100", "-c:a", "libmp3lame", "-b:a", "64k",
             "-f", "mp3", "-flush_packets", "1", "pipe:1"]
 
