@@ -1,0 +1,7 @@
+pytest-homeassistant==2026.11.3
+ha-ffmpeg==3.2.2
+PyTurboJPEG==1.8.3
+av==19.0.0
+numpy==2.3.2
+home-assistant-frontend==20261028.8
+segno==1.6.6

@@ -1,0 +1,58 @@
+{
+  "title": "ipTIME Camera Local",
+  "config": {
+    "step": {
+      "user": {
+        "title": "ipTIME 카메라 로컬 연결",
+        "menu_options": {
+          "discover": "현재 LAN에서 카메라 검색",
+          "bridge": "Pi 도우미로 원격 LAN 검색",
+          "manual": "카메라 또는 프록시 주소 직접 입력",
+          "setup_tools": "신규 카메라 QR 설정 도구 추가"
+        }
+      },
+      "manual": {
+        "title": "카메라 연결 정보",
+        "description": "카메라 관리자 계정을 입력하세요. Tailscale 프록시를 쓰면 HTTP와 RTSP의 중계 포트를 각각 입력합니다.",
+        "data": {
+          "host": "카메라 또는 프록시 호스트",
+          "http_port": "HTTP 포트",
+          "username": "카메라 계정",
+          "password": "카메라 비밀번호",
+          "rtsp_host": "RTSP 호스트 (빈칸이면 같은 호스트)",
+          "rtsp_port": "RTSP 포트",
+          "stream": "스트림 (0: 주 스트림, 1: 보조 스트림)"
+        }
+      },
+      "discover": {
+        "title": "같은 LAN의 카메라 검색",
+        "description": "HA가 연결된 LAN에서 검색합니다. 다른 LAN의 카메라는 원격 검색 또는 수동 등록을 사용하세요.",
+        "data": {"camera": "카메라"}
+      },
+      "bridge": {
+        "title": "원격 LAN 카메라 검색",
+        "description": "검색 도우미를 실행한 서버의 사설/Tailscale IPv4 URL과 토큰을 입력하세요. 토큰은 이번 검색에만 사용합니다.",
+        "data": {"bridge_url": "검색 도우미 URL", "bridge_token": "검색 토큰"}
+      },
+      "select_camera": {
+        "title": "검색된 카메라 선택",
+        "description": "원격 LAN 주소에 직접 접근할 수 없다면 다음 화면에서 Tailscale 프록시의 주소와 포트로 바꿔주세요.",
+        "data": {"camera": "카메라"}
+      }
+    },
+    "error": {
+      "cannot_connect": "카메라에 연결하지 못했습니다. 주소와 중계 포트를 확인하세요.",
+      "invalid_auth": "카메라 계정 또는 비밀번호를 확인하세요.",
+      "captcha_required": "카메라에 CAPTCHA가 설정되어 있습니다. 카메라 웹 관리 화면에서 로그인 및 CAPTCHA 설정을 확인하세요.",
+      "invalid_host": "URL이나 포트가 아닌 IP 또는 호스트 이름을 입력하세요.",
+      "no_devices": "카메라가 검색되지 않았습니다. 다시 시도하거나 수동 등록을 사용하세요.",
+      "discovery_failed": "카메라 검색에 실패했습니다. 네트워크와 검색 도우미 연결을 확인하세요.",
+      "invalid_bridge": "사설/Tailscale IPv4 검색 도우미 URL과 토큰을 입력하세요.",
+      "invalid_selection": "검색 결과에 있는 카메라를 선택하세요."
+    },
+    "abort": {
+      "already_configured": "이미 등록된 카메라 또는 설정 도구입니다.",
+      "wrong_device": "기존에 등록된 카메라와 다른 기기입니다."
+    }
+  }
+}

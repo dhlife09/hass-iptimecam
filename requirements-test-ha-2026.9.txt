@@ -1,0 +1,8 @@
+# Last matching legacy test plugin for this Home Assistant version.
+pytest-homeassistant-custom-component==0.13.367
+ha-ffmpeg==3.2.2
+PyTurboJPEG==1.8.3
+av==17.0.1
+numpy==2.3.2
+home-assistant-frontend==20260826.7
+segno==1.6.6

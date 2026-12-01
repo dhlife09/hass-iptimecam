@@ -1,0 +1,118 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+
+// Load the browser module without requiring a repo-wide Node package configuration.
+const source = await readFile(new URL("../custom_components/iptime_cam/frontend/iptime-camera-card.js", import.meta.url), "utf8");
+const { encodePcm16, bytesToBase64, MAX_VOICE_SECONDS, VOICE_RATE, IptimeCameraCard } = await import(`data:text/javascript;base64,${Buffer.from(source).toString("base64")}`);
+
+test("PCM is signed 16-bit little-endian with no WAV header", () => {
+  const bytes = encodePcm16(new Float32Array([-1, -0.5, 0, 0.5, 1]));
+  assert.deepEqual([...bytes], [0, 128, 0, 192, 0, 0, 0, 64, 255, 127]);
+  assert.equal(bytes.length, 10);
+});
+
+test("invalid and clipped input cannot overflow PCM samples", () => {
+  const bytes = encodePcm16(new Float32Array([-2, 2, NaN, Infinity]));
+  const view = new DataView(bytes.buffer);
+  assert.deepEqual([0, 2, 4, 6].map((offset) => view.getInt16(offset, true)), [-32768, 32767, 0, 0]);
+});
+
+test("payload capped to ten seconds at the camera's verified sample rate", () => {
+  assert.equal(VOICE_RATE, 8000);
+  assert.equal(MAX_VOICE_SECONDS, 10);
+  assert.equal(encodePcm16(new Float32Array(100_000)).length, 160_000);
+  assert.equal(encodePcm16(new Float32Array()).length, 0);
+});
+
+test("full-size binary payload survives base64 without call-stack overflow", () => {
+  const bytes = Uint8Array.from({ length: 160_000 }, (_, i) => i % 256);
+  assert.deepEqual(Buffer.from(bytesToBase64(bytes), "base64"), Buffer.from(bytes));
+});
+
+test("audio teardown stops microphone tracks, disconnects nodes and closes context", async () => {
+  const card = Object.create(IptimeCameraCard.prototype);
+  let stopped = 0, disconnected = 0, closed = 0;
+  card._source = { disconnect() { disconnected++; } };
+  card._capture = { disconnect() { disconnected++; }, port: { onmessage() {} } };
+  card._mute = { disconnect() { disconnected++; } };
+  card._mediaStream = { getTracks: () => [{ stop() { stopped++; } }] };
+  card._audioContext = { state: "running", async close() { closed++; } };
+  await card._releaseAudio();
+  assert.equal(stopped, 1);
+  assert.equal(disconnected, 3);
+  assert.equal(closed, 1);
+  assert.equal(card._mediaStream, null);
+  assert.equal(card._audioContext, null);
+  await card._releaseAudio(); // Repeated cleanup remains safe.
+  assert.equal(stopped, 1);
+});
+
+test("leaving the card while permission is pending stops the late microphone stream", async () => {
+  const oldWindow = globalThis.window;
+  const oldNavigator = Object.getOwnPropertyDescriptor(globalThis, "navigator");
+  let resolvePermission;
+  const permission = new Promise((resolve) => { resolvePermission = resolve; });
+  let stopped = 0, createdContext = 0;
+  globalThis.window = { isSecureContext: true, AudioWorkletNode: class {}, AudioContext: class { constructor() { createdContext++; } } };
+  Object.defineProperty(globalThis, "navigator", { configurable: true, value: { mediaDevices: { getUserMedia: () => permission } } });
+  try {
+    const card = Object.create(IptimeCameraCard.prototype);
+    Object.assign(card, { _generation: 0, isConnected: true, _entry: () => ({}), _updateVoice() {}, _status() {}, _el: () => null });
+    const start = card._startRecording();
+    card._cancelRecording();
+    card.isConnected = false;
+    resolvePermission({ getTracks: () => [{ stop() { stopped++; } }] });
+    await start;
+    assert.equal(stopped, 1);
+    assert.equal(createdContext, 0);
+    assert.equal(card._voice, null);
+    assert.equal(card._recording, false);
+  } finally {
+    globalThis.window = oldWindow;
+    if (oldNavigator) Object.defineProperty(globalThis, "navigator", oldNavigator);
+    else delete globalThis.navigator;
+  }
+});
+
+test("initial camera render uses a finite generation and attaches HA live card", async () => {
+  const oldWindow = globalThis.window;
+  const attached = [];
+  const container = { replaceChildren() {}, append(card) { attached.push(card); } };
+  IptimeCameraCard.prototype.attachShadow = function () { this.shadowRoot = {}; };
+  globalThis.window = { loadCardHelpers: async () => ({ createCardElement: (config) => ({ config }) }) };
+  try {
+    const card = new IptimeCameraCard();
+    assert.equal(card._cameraGeneration, 0);
+    Object.assign(card, { _selected: "entry", _config: {}, _entry: () => ({ camera_entity: "camera.fixture" }),
+      _el: () => container, _updatePTZ() {}, _updateVoice() {}, isConnected: true, _hass: {} });
+    await card._showCamera();
+    assert.equal(attached.length, 1);
+    assert.equal(attached[0].config.camera_view, "live");
+    assert.equal(attached[0].config.entity, "camera.fixture");
+    assert.equal(attached[0].hass, card._hass);
+  } finally {
+    delete IptimeCameraCard.prototype.attachShadow;
+    globalThis.window = oldWindow;
+  }
+});
+
+test("cancelled signed audio request never opens a late listening stream", async () => {
+  let resolveSign;
+  const sign = new Promise((resolve) => { resolveSign = resolve; });
+  let playCalls = 0, loadCalls = 0;
+  const audio = { pause() {}, removeAttribute() {}, load() { loadCalls++; }, play() { playCalls++; } };
+  const button = { textContent: "" };
+  const card = Object.create(IptimeCameraCard.prototype);
+  Object.assign(card, { _listenGeneration: 0, _selected: "entry", isConnected: true,
+    _entry: () => ({}), _hass: { callWS: () => sign }, _status() {},
+    _el: (id) => id === "listen-audio" ? audio : button });
+  const start = card._startListening();
+  card._stopListening();
+  resolveSign({ path: "/api/iptime_cam/audio/entry?authSig=fixture" });
+  await start;
+  assert.equal(playCalls, 0);
+  assert.equal(loadCalls, 1);
+  assert.equal(audio.src, undefined);
+  assert.equal(card._listening, false);
+});

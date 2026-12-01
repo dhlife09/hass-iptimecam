@@ -1,0 +1,18 @@
+ptz:
+  name: Move camera
+  description: Send a discrete direction or center command to a PTZ-capable camera.
+  fields:
+    entry_id:
+      required: true
+      selector:
+        text:
+    direction:
+      required: true
+      selector:
+        select:
+          options:
+            - left
+            - right
+            - up
+            - down
+            - center

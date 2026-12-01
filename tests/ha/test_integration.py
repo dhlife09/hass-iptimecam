@@ -1,0 +1,76 @@
+"""HA config flow and entity lifecycle using mocked camera I/O, not hardware."""
+from unittest.mock import AsyncMock, patch
+from types import SimpleNamespace
+import shlex
+import pytest
+
+pytest.importorskip("homeassistant")
+
+from homeassistant import config_entries
+from homeassistant.data_entry_flow import FlowResultType
+try:
+    from pytest_homeassistant.common import MockConfigEntry
+except ModuleNotFoundError:
+    from pytest_homeassistant_custom_component.common import MockConfigEntry
+
+from custom_components.iptime_cam.const import DOMAIN
+
+DATA = {"host": "192.0.2.20", "http_port": 80, "username": "owner", "password": "fixture-password", "rtsp_host": "192.0.2.20", "rtsp_port": 554, "stream": 0}
+INFO = {"model": "C200", "name": "Test camera", "firmware": "1.094", "mac": "00:11:22:33:44:55"}
+
+
+async def test_manual_flow(hass):
+    with patch("custom_components.iptime_cam.config_flow.CameraClient") as factory, patch("custom_components.iptime_cam.async_setup_entry", return_value=True):
+        factory.return_value.authenticate = AsyncMock()
+        factory.return_value.info = AsyncMock(return_value=INFO)
+        result = await hass.config_entries.flow.async_init(DOMAIN, context={"source": config_entries.SOURCE_USER})
+        assert result["type"] == FlowResultType.MENU
+        result = await hass.config_entries.flow.async_configure(result["flow_id"], {"next_step_id": "manual"})
+        assert result["type"] == FlowResultType.FORM
+        result = await hass.config_entries.flow.async_configure(result["flow_id"], DATA)
+        assert result["type"] == FlowResultType.CREATE_ENTRY
+        assert result["result"].unique_id == INFO["mac"]
+
+
+async def test_auth_failure(hass):
+    from custom_components.iptime_cam.client import AuthenticationError
+    with patch("custom_components.iptime_cam.config_flow.CameraClient") as factory:
+        factory.return_value.authenticate = AsyncMock(side_effect=AuthenticationError("fixture"))
+        result = await hass.config_entries.flow.async_init(DOMAIN, context={"source": config_entries.SOURCE_USER})
+        result = await hass.config_entries.flow.async_configure(result["flow_id"], {"next_step_id": "manual"})
+        result = await hass.config_entries.flow.async_configure(result["flow_id"], DATA)
+        assert result["errors"] == {"base": "invalid_auth"}
+
+
+async def test_entities_and_unload(hass):
+    entry = MockConfigEntry(domain=DOMAIN, title="Test camera", unique_id=INFO["mac"], data=DATA)
+    entry.add_to_hass(hass)
+    with patch("custom_components.iptime_cam.CameraClient") as factory:
+        client = factory.return_value
+        client.authenticate = AsyncMock()
+        client.info = AsyncMock(return_value=INFO)
+        client.ptz_supported = AsyncMock(return_value=True)
+        client.settings = AsyncMock(return_value={"speaker_volume": 5, "microphone_volume": 4, "night_vision": "auto"})
+        client.ptz = AsyncMock()
+        client.set_settings = AsyncMock()
+        client.stream_url.return_value = "rtsp://192.0.2.20:554/stream_ch00_0"
+        assert await hass.config_entries.async_setup(entry.entry_id)
+        await hass.async_block_till_done()
+        assert len(hass.states.async_all("camera")) == 1
+        assert len(hass.states.async_all("button")) == 5
+        assert len(hass.states.async_all("number")) == 2
+        buttons = hass.states.async_all("button")
+        await hass.services.async_call("button", "press", {"entity_id": buttons[0].entity_id}, blocking=True)
+        client.ptz.assert_awaited_once()
+        assert await hass.config_entries.async_unload(entry.entry_id)
+        assert entry.entry_id not in hass.data[DOMAIN]
+
+
+async def test_snapshot_uses_tcp_for_proxy(hass):
+    from custom_components.iptime_cam.camera import IpTimeCamera
+    source = "rtsp://owner:encoded%20password@192.0.2.3:18500/stream_ch00_0"
+    camera = SimpleNamespace(hass=hass, coordinator=SimpleNamespace(client=SimpleNamespace(stream_url=lambda: source)))
+    with patch("custom_components.iptime_cam.camera.async_get_image", new_callable=AsyncMock, return_value=b"jpeg") as image:
+        assert await IpTimeCamera.async_camera_image(camera, 320, 180) == b"jpeg"
+        args = image.call_args.args
+        assert shlex.split(args[1]) == ["-rtsp_transport", "tcp", "-i", source]

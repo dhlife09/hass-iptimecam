@@ -1,0 +1,65 @@
+{
+  "title": "ipTIME Camera Local",
+  "config": {
+    "step": {
+      "user": {
+        "title": "ipTIME Camera Local",
+        "menu_options": {
+          "discover": "Search this LAN",
+          "manual": "Enter camera / proxy address",
+          "setup_tools": "Enable QR setup tools (new camera)",
+          "bridge": "Search a remote LAN via Pi"
+        }
+      },
+      "manual": {
+        "title": "Local camera connection",
+        "description": "Use camera credentials. For a Tailscale proxy enter separate HTTP and RTSP ports.",
+        "data": {
+          "host": "Camera or proxy host",
+          "http_port": "HTTP port",
+          "username": "Camera username",
+          "password": "Camera password",
+          "rtsp_host": "RTSP host (blank = same host)",
+          "rtsp_port": "RTSP port",
+          "stream": "Stream (0 main, 1 sub)"
+        }
+      },
+      "discover": {
+        "title": "Search local network",
+        "description": "Multicast search runs on the HA LAN. For a remote LAN use the discovery bridge or manual entry.",
+        "data": {
+          "camera": "Camera"
+        }
+      },
+      "bridge": {
+        "title": "Remote LAN discovery",
+        "description": "Use a private/Tailscale IPv4 URL and the discovery helper token. The token is used for this search only.",
+        "data": {
+          "bridge_url": "Bridge URL",
+          "bridge_token": "Bridge token"
+        }
+      },
+      "select_camera": {
+        "title": "Select a camera",
+        "description": "Remote LAN addresses may not be reachable from HA. On the next screen, replace the address and ports with your Tailscale proxy endpoints if needed.",
+        "data": {
+          "camera": "Camera"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Cannot connect to camera. Check its address and proxy ports.",
+      "invalid_auth": "Camera login failed.",
+      "captcha_required": "Camera requires CAPTCHA. Complete it in the camera web page before trying again.",
+      "invalid_host": "Enter a host or IP, without scheme, path or port.",
+      "no_devices": "No ipTIME cameras found. Retry, or use manual entry.",
+      "discovery_failed": "LAN discovery is unavailable.",
+      "invalid_bridge": "Enter a private or Tailscale IPv4 bridge URL and token.",
+      "invalid_selection": "Select a camera from the results."
+    },
+    "abort": {
+      "already_configured": "This camera or setup tool is already configured.",
+      "wrong_device": "This is a different camera."
+    }
+  }
+}

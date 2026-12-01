@@ -1,0 +1,35 @@
+"""RTSP camera through Home Assistant stream, without a cloud relay."""
+import shlex
+from homeassistant.components.camera import Camera, CameraEntityFeature
+from homeassistant.components.ffmpeg import async_get_image
+
+from .entity import IpTimeEntity
+
+
+async def async_setup_entry(hass, entry, async_add_entities):
+    async_add_entities([IpTimeCamera(entry.runtime_data)])
+
+
+class IpTimeCamera(IpTimeEntity, Camera):
+    _attr_supported_features = CameraEntityFeature.STREAM
+    _attr_name = None
+    _attr_frontend_stream_type = "hls"
+
+    def __init__(self, coordinator):
+        Camera.__init__(self)
+        IpTimeEntity.__init__(self, coordinator, "camera")
+        self.stream_options = {"rtsp_transport": "tcp"}
+
+    async def async_added_to_hass(self):
+        await super().async_added_to_hass()
+        self.coordinator.camera_entity = self.entity_id
+
+    async def stream_source(self):
+        return self.coordinator.client.stream_url()
+
+    async def async_camera_image(self, width=None, height=None):
+        return await async_get_image(
+            self.hass,
+            f"-rtsp_transport tcp -i {shlex.quote(self.coordinator.client.stream_url())}",
+            width=width, height=height,
+        )

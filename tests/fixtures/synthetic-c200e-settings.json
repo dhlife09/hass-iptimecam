@@ -1,0 +1,39 @@
+{
+  "STREAM": {
+    "MainBitrate": "768",
+    "MainFrame": "10",
+    "MainResolution": "3",
+    "SubBitrate": "256",
+    "SubFrame": "10",
+    "SubResolution": "11"
+  },
+  "OSD": {
+    "DateLoc": "tl",
+    "DateShow": "1",
+    "TitleLoc": "tl",
+    "TitleShow": "0"
+  },
+  "IR": {
+    "EHour": "0",
+    "EMin": "0",
+    "SHour": "0",
+    "SMin": "0",
+    "Sens": "normal",
+    "Vision": "auto"
+  },
+  "VOLUME": {
+    "involume": "0",
+    "outvolume": "80"
+  },
+  "VIDEOMODE": {
+    "mode": "normal"
+  },
+  "VIDEOATTRIBUTE": {
+    "brightness": "60",
+    "contrast": "50",
+    "dehaze": "0",
+    "saturation": "50",
+    "sharpness": "50"
+  },
+  "PTZ": "none"
+}

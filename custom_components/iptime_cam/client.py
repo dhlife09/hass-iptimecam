@@ -1,0 +1,297 @@
+"""Local CGI client reconstructed from ipTIME CAM 1.78 and firmware 1.094.
+
+No cloud discovery, DDNS registration, UPnP, or firmware modification is used.
+"""
+from __future__ import annotations
+
+import asyncio
+import ipaddress
+import json
+import re
+from typing import Any
+from urllib.parse import quote
+
+import aiohttp
+from yarl import URL
+
+
+class CameraError(Exception):
+    """Camera transport or protocol failure; messages contain no payloads."""
+
+
+class AuthenticationError(CameraError):
+    """Camera rejected authentication."""
+
+
+class CaptchaRequired(AuthenticationError):
+    """Camera requires interactive CAPTCHA authentication."""
+
+
+MAX_RESPONSE_BYTES = 1024 * 1024
+MAX_VOICE_BYTES = 160000  # 10 seconds, 8000 Hz, mono signed PCM16LE.
+VOLUME_LEVELS = (0, 55, 60, 65, 70, 75, 80, 85, 90, 95, 100)
+_FORM_FIELDS = {
+    **{k: ("STREAM", k) for k in (
+        "MainResolution", "MainBitrate", "MainFrame", "SubResolution", "SubBitrate", "SubFrame")},
+    **{k: ("OSD", k) for k in ("DateLoc", "DateShow", "TitleLoc", "TitleShow")},
+    "Vision": ("IR", "Vision"), "IRSens": ("IR", "Sens"),
+    "shour": ("IR", "SHour"), "smin": ("IR", "SMin"),
+    "ehour": ("IR", "EHour"), "emin": ("IR", "EMin"),
+    "outvolume": ("VOLUME", "outvolume"), "involume": ("VOLUME", "involume"),
+    "video_mode": ("VIDEOMODE", "mode"),
+    **{k: ("VIDEOATTRIBUTE", k) for k in (
+        "brightness", "contrast", "saturation", "sharpness", "dehaze")},
+}
+
+
+def _host(value: str) -> str:
+    value = value.strip()
+    if value.startswith("[") and value.endswith("]"):
+        value = value[1:-1]
+    if not value or any(c in value for c in "/\\@?#\r\n\t "):
+        raise ValueError("Host must be a hostname or IP address, without URL or port")
+    if ":" in value:
+        try:
+            ipaddress.IPv6Address(value)
+        except ValueError:
+            raise ValueError("Host must not include a port") from None
+    try:
+        URL.build(scheme="http", host=value)
+    except ValueError as err:
+        raise ValueError("Invalid camera host") from err
+    return value
+
+
+def _port(value: int) -> int:
+    if isinstance(value, bool) or not isinstance(value, int) or not 1 <= value <= 65535:
+        raise ValueError("Invalid camera port")
+    return value
+
+
+class CameraClient:
+    """One camera's credentials and cookie, sharing only the HTTP connection pool."""
+
+    def __init__(self, session: aiohttp.ClientSession, host: str, username: str,
+                 password: str, http_port: int = 80, rtsp_host: str | None = None,
+                 rtsp_port: int = 554, stream: int = 0) -> None:
+        self._session = session
+        self.host = _host(host)
+        self.http_port = _port(http_port)
+        self.rtsp_host = _host(rtsp_host or host)
+        self.rtsp_port = _port(rtsp_port)
+        if stream not in (0, 1) or isinstance(stream, bool):
+            raise ValueError("Stream must be 0 or 1")
+        self.stream = stream
+        self._username, self._password = username, password
+        self._token: str | None = None
+        self._auth_lock = asyncio.Lock()
+        self._settings_lock = asyncio.Lock()
+        self._base = URL.build(scheme="http", host=self.host, port=self.http_port)
+
+    async def _exchange(self, method: str, path: str, *, params=None, data=None,
+                        token: str | None = None) -> tuple[int, str]:
+        url = self._base.with_path(path)
+        headers = {"Referer": str(url), "Cookie": f"efm_session_id={token}" if token else ""}
+        try:
+            if self._session.closed or self._session.connector is None:
+                raise CameraError("HTTP session is closed")
+            # A shared session's CookieJar can override an explicit Cookie header.
+            # Isolate it without making a new connection pool or owning HA's pool.
+            async with aiohttp.ClientSession(
+                connector=self._session.connector, connector_owner=False,
+                cookie_jar=aiohttp.DummyCookieJar(),
+                timeout=aiohttp.ClientTimeout(total=15, connect=10), trust_env=False,
+            ) as isolated:
+                async with isolated.request(method, url, params=params, data=data,
+                                            headers=headers, allow_redirects=False) as response:
+                    body = bytearray()
+                    async for chunk in response.content.iter_chunked(16384):
+                        body.extend(chunk)
+                        if len(body) > MAX_RESPONSE_BYTES:
+                            raise CameraError("Camera response exceeds size limit")
+                    return response.status, body.decode("utf-8", errors="replace").strip()
+        except (aiohttp.ClientError, TimeoutError):
+            raise CameraError("Camera connection failed") from None
+
+    @staticmethod
+    def _json(text: str) -> dict[str, Any]:
+        try:
+            obj = json.loads(text)
+        except (ValueError, TypeError):
+            raise CameraError("Camera returned invalid JSON") from None
+        if not isinstance(obj, dict):
+            raise CameraError("Camera returned an unexpected JSON shape")
+        return obj
+
+    async def authenticate(self) -> None:
+        """Log in once; never attempt to bypass a camera CAPTCHA requirement."""
+        async with self._auth_lock:
+            await self._login()
+
+    async def _login(self) -> None:
+        self._token = None
+        status, body = await self._exchange("GET", "/cgi/iux_get.cgi",
+                                           params={"tmenu": "base", "smenu": "main"})
+        if status != 200:
+            raise AuthenticationError("Camera authentication check failed")
+        preflight = self._json(body)
+        session = preflight.get("SESSION")
+        if not isinstance(session, dict) or "use_captcha" not in session:
+            raise AuthenticationError("Camera authentication response is unsupported")
+        if str(session["use_captcha"]) == "1":
+            raise CaptchaRequired("Camera requires CAPTCHA in its local interface")
+        if str(session["use_captcha"]) != "0":
+            raise AuthenticationError("Camera authentication response is unsupported")
+        status, token = await self._exchange("POST", "/login_handler.cgi", data={
+            "act": "session_id", "captcha_on": "0",
+            "username": self._username, "passwd": self._password,
+        })
+        if "captcha" in token.lower():
+            raise CaptchaRequired("Camera requires CAPTCHA in its local interface")
+        if (status != 200 or token.lower() in {"fail", "error", "false", "none", "null"}
+                or not re.fullmatch(r"[A-Za-z0-9._~+/-]{1,512}={0,2}", token)):
+            raise AuthenticationError("Camera rejected the supplied credentials")
+        self._token = token
+
+    async def _request(self, method: str, path: str, *, params=None, data_factory=None) -> str:
+        if self._token is None:
+            async with self._auth_lock:
+                if self._token is None:
+                    await self._login()
+        for attempt in range(2):
+            token = self._token
+            status, body = await self._exchange(method, path, params=params,
+                data=data_factory() if data_factory else None, token=token)
+            expired = "//session_timeout" in body or status in (401, 403)
+            if expired:
+                if attempt:
+                    self._token = None
+                    raise AuthenticationError("Camera session could not be renewed")
+                async with self._auth_lock:
+                    if self._token == token:
+                        await self._login()
+                continue
+            if status != 200:
+                raise CameraError(f"Camera returned HTTP {status}")
+            return body
+        raise AuthenticationError("Camera session could not be renewed")
+
+    async def _get(self, **params: str) -> dict[str, Any]:
+        return self._json(await self._request("GET", "/cgi/iux_get.cgi", params=params))
+
+    async def info(self) -> dict[str, Any]:
+        raw = await self._get(tmenu="app", smenu="apply", act="caminfo")
+        net = raw.get("NETINFO")
+        if not isinstance(net, dict) or "HostName" not in net:
+            raise CameraError("Camera information response is unsupported")
+        # Web UI establishes these fields in the base information response.
+        base = await self._get(tmenu="base", smenu="main")
+        camera = base.get("CAMINFO", raw.get("CAMINFO", {}))
+        if not isinstance(camera, dict):
+            raise CameraError("Camera model information is unsupported")
+        macs = raw.get("HWMAC", base.get("HWMAC", {}))
+        if not isinstance(macs, dict):
+            macs = {}
+        mac = next((str(macs[key]) for key in ("eth", "wlan")
+                    if macs.get(key) and str(macs[key]).lower() != "none"), None)
+        return {"model": camera.get("Model"), "name": net["HostName"],
+                "firmware": camera.get("Firmware"), "serial": None, "mac": mac,
+                "raw": raw}
+
+    async def ptz_supported(self) -> bool:
+        body = await self._request("GET", "/cgi/iux_get.cgi",
+                                  params={"tmenu": "player", "smenu": "live", "act": "ptz"})
+        if body.strip().lower() == "none":
+            return False
+        obj = self._json(body)
+        ptz = obj.get("PTZ")
+        if ptz == "none":
+            return False
+        if isinstance(ptz, dict) and all(k in ptz for k in ("Cur_x", "Cur_y")):
+            return True
+        raise CameraError("Camera PTZ response is unsupported")
+
+    async def ptz(self, direction: str) -> None:
+        if direction not in {"left", "right", "up", "down", "center"}:
+            raise ValueError("Unsupported PTZ direction")
+        if not await self.ptz_supported():
+            raise CameraError("Camera does not support PTZ")
+        form = {"tmenu": "camera", "smenu": "camera_setup", "service_name": "ApplyPTZ",
+                "Run": "center" if direction == "center" else "start"}
+        if direction != "center":
+            form["Direction"] = direction
+        body = await self._request("POST", "/cgi/iux_set.cgi", data_factory=lambda: form.copy())
+        self._check_ok(body)
+
+    @staticmethod
+    def _check_ok(body: str) -> None:
+        if body.strip().lower() != "ok":
+            raise CameraError("Camera did not confirm the operation")
+
+    async def send_voice(self, pcm: bytes) -> None:
+        """Upload 8000 Hz mono signed PCM16LE bytes, without a WAV header."""
+        if not isinstance(pcm, bytes) or not pcm or len(pcm) % 2 or len(pcm) > MAX_VOICE_BYTES:
+            raise ValueError("Invalid PCM length")
+        if pcm.startswith(b"RIFF"):
+            raise ValueError("Voice upload requires raw PCM, not a WAV file")
+        def form():
+            data = aiohttp.FormData()
+            for key, val in {"tmenu": "app", "smenu": "apply", "service_name": "ApplyPlayVoice"}.items():
+                data.add_field(key, val)
+            data.add_field("VoiceFile", pcm, filename="VoiceFile", content_type="application/octet-stream")
+            return data
+        body = await self._request("POST", "/cgi/iux_set.cgi", data_factory=form)
+        # C200E 1.092 returns an empty HTTP 200 for ApplyPlayVoice. The app
+        # does not require an "ok" body here. This confirms upload, not playback.
+        if body.strip():
+            self._check_ok(body)
+
+    async def settings(self) -> dict[str, Any]:
+        raw = await self._get(tmenu="camera", smenu="camera_setup", act="config")
+        volume, ir = raw.get("VOLUME", {}), raw.get("IR", {})
+        def level(key):
+            try:
+                return VOLUME_LEVELS.index(int(volume[key]))
+            except (KeyError, TypeError, ValueError):
+                return None
+        return {"speaker_volume": level("outvolume"), "microphone_volume": level("involume"),
+                "night_vision": ir.get("Vision") if isinstance(ir, dict) else None, "raw": raw}
+
+    async def set_settings(self, updates: dict[str, Any]) -> None:
+        """Merge a complete observed form; refuse partial/incompatible schemas."""
+        if not updates or set(updates) - {"speaker_volume", "microphone_volume", "night_vision"}:
+            raise ValueError("Unsupported camera settings")
+        for key, value in updates.items():
+            if key.endswith("volume"):
+                if isinstance(value, bool) or not isinstance(value, int) or not 0 <= value <= 10:
+                    raise ValueError("Volume must be a level from 0 to 10")
+            elif value not in {"auto", "day", "night", "sched"}:
+                raise ValueError("Unsupported night vision mode")
+        async with self._settings_lock:
+            raw = (await self.settings())["raw"]
+            form = {"tmenu": "camera", "smenu": "camera_setup", "service_name": "apply"}
+            for field, (section, key) in _FORM_FIELDS.items():
+                value = raw.get(section, {}).get(key) if isinstance(raw.get(section), dict) else None
+                if value is None or isinstance(value, (dict, list)):
+                    raise CameraError("Incomplete camera settings; refusing partial update")
+                if field in {"DateShow", "TitleShow"}:
+                    if str(value) not in {"0", "1"}:
+                        raise CameraError("Unsupported OSD setting; refusing partial update")
+                    value = "on" if str(value) == "1" else "off"
+                form[field] = str(value)
+            ptz = raw.get("PTZ")
+            if isinstance(ptz, dict) and "Startpoint" in ptz:
+                form["Startpoint"] = str(ptz["Startpoint"])
+            elif ptz != "none":
+                raise CameraError("Unknown PTZ settings; refusing partial update")
+            for key, value in updates.items():
+                if key == "night_vision":
+                    form["Vision"] = value
+                else:
+                    form["outvolume" if key == "speaker_volume" else "involume"] = str(VOLUME_LEVELS[value])
+            self._check_ok(await self._request("POST", "/cgi/iux_set.cgi", data_factory=lambda: form.copy()))
+
+    def stream_url(self) -> str:
+        host = f"[{self.rtsp_host}]" if ":" in self.rtsp_host else self.rtsp_host
+        credentials = f"{quote(self._username, safe='')}:{quote(self._password, safe='')}@"
+        return f"rtsp://{credentials}{host}:{self.rtsp_port}/stream_ch00_{self.stream}"

@@ -1,0 +1,124 @@
+# Local protocol implementation
+
+This client is reconstructed from ipTIME CAM 1.78 and official C200/C200E
+firmware 1.094. Its automated tests use a synthetic HTTP server; they do not
+claim physical-camera acceptance. Neither the APK nor firmware is redistributed.
+
+## Authentication and transport
+
+`GET /cgi/iux_get.cgi?tmenu=base&smenu=main` supplies
+`SESSION.use_captcha`. If CAPTCHA is required, the client raises
+`CaptchaRequired`; it does not automate or bypass the challenge.
+
+`POST /login_handler.cgi` sends URL-encoded `act=session_id`, `captcha_on=0`,
+`username`, and `passwd`. The returned token is attached to subsequent requests
+as `Cookie: efm_session_id=<token>`. A response containing `//session_timeout`
+or HTTP 401/403 causes one reauthentication and one retry. Network failures and
+ambiguous operation failures are not automatically replayed.
+
+Each camera keeps its own token. Request sessions use `DummyCookieJar` and share
+the supplied aiohttp session's connection pool without taking ownership of it.
+This prevents the shared session's cookie jar from overwriting a camera token.
+Redirects are not followed, environment HTTP proxies are not used, and response
+bodies are limited to 1 MiB. Errors omit credentials, tokens and response bodies.
+
+Evidence: REA `iptimeCamConnection.Login`, `getNeedCaptcha`, `getQuery`,
+`sessionRefresh`, and `sendViaHttpURLConnection`; firmware web `base/js/nav.js`.
+The APK also contains a legacy Basic-auth branch, not implemented here because
+the session-cookie path is the selected 1.094 workflow.
+
+## Information and stream endpoint
+
+The app requests `tmenu=app&smenu=apply&act=caminfo`. Its onboarding parser uses
+`NETINFO.HostName`, `RTSPPort`, and `RTSPURL0`. Firmware base metadata declares
+`CAMINFO.Model` and `CAMINFO.Firmware`; network information declares
+`HWMAC.eth/wlan`. `info()` normalizes name/model/firmware/MAC, with `serial=None`
+because a persistent serial field has not been verified. MAC should be preferred
+for device identity. The QR matching number is not a persistent serial number.
+
+The client uses the explicitly configured RTSP host/port, not a LAN address
+advertised by the camera. This supports Tailscale TCP proxies. Main and substream
+paths are `stream_ch00_0` and `stream_ch00_1`. Username/password components are
+percent-encoded. An RTSP URL contains credentials and must not be logged.
+
+## PTZ
+
+Read: `tmenu=player&smenu=live&act=ptz`. A `PTZ` object with `Cur_x/Cur_y`
+indicates support; `none` indicates unsupported. Malformed data is an error.
+
+Write: `POST /cgi/iux_set.cgi`, `tmenu=camera`, `smenu=camera_setup`,
+`service_name=ApplyPTZ`, `Run=start`, and `Direction=left/right/up/down`.
+Center uses `Run=center` without a direction. The client checks support before
+writing. No invented `Run=stop`, continuous-motion, or calibration command is
+exposed. Physical motion and stopping behavior still need device validation.
+
+Evidence: REA `requestPTZControl` / `requestPTZ_position`, and firmware
+`usr/www/base/js/nav.js` (the `cstop` mouseup block is commented out).
+
+## Voice
+
+The app records mono 8000 Hz signed PCM16LE and uploads raw bytes without a WAV
+header. The client accepts even, nonempty buffers of at most 160,000 bytes
+(10 seconds). These checks cannot prove the semantic audio format of arbitrary
+input bytes; conversion is the caller's responsibility.
+
+Upload is multipart `POST /cgi/iux_set.cgi` with `tmenu=app`, `smenu=apply`,
+`service_name=ApplyPlayVoice`, and binary field `VoiceFile` (filename `VoiceFile`,
+content type `application/octet-stream`). The multipart body is rebuilt for an
+explicit session-expiry retry. No configuration-restore branch is exposed.
+
+C200E 1.092 returned HTTP 200 with an empty body for a 0.25-second silent
+upload on 2026-12-01. The APK caller checks session expiry but does not require
+an `ok` response for this operation. The client accepts empty or `ok` bodies
+only after HTTP 200; settings/PTZ still require `ok`. Upload completion is not
+proof that the speaker played the audio.
+
+This is recorded-message playback, not evidence of continuous full-duplex
+talkback. Evidence: APK `VoiceRecordingThread`, DEX field initialization and
+`iptimeCamConnection.send_file` true branch.
+
+### Listening audio codec
+
+Both shipped firmware images set `codec_audio=pcm_mulaw`,
+`codec_sample_rate=8000`, and `codec_channels=1` for both profiles in
+`etc/conf/peacock.json` (lines 17 and 26). These static G.711 mu-law values do
+not establish the running device's codec. On 2026-12-01, C200E 1.092 emitted
+**AAC, 8000 Hz, mono** over RTSP/TCP when its microphone level was temporarily
+set to 1. At level 0 it advertised only H.264 video. Real FFmpeg decoded a
+video frame and converted the AAC track to MP3 in memory. The microphone was
+restored to 0 after 6.58 seconds and all settings matched the baseline.
+
+HA's HLS path supports AAC/MP3. For a device that emits G.711, the card's
+separate FFmpeg-to-MP3 listening path provides conversion. No selectable audio
+encoder was found in the shipped web settings. None of these paths require
+the vendor cloud or go2rtc. C200's current audio codec and end-to-end HA browser
+playback still need live checks.
+
+## Settings updates
+
+Read: `tmenu=camera&smenu=camera_setup&act=config`. Public settings are:
+
+| Client key | Device field | Values |
+| --- | --- | --- |
+| `speaker_volume` | `VOLUME.outvolume` | UI level 0..10 → 0,55,60,…,100 |
+| `microphone_volume` | `VOLUME.involume` | Same mapping |
+| `night_vision` | `IR.Vision` | `auto`, `day`, `night`, `sched` |
+
+The firmware's general `service_name=apply` sends a full form. The client first
+reads and reconstructs all fields used by the shipped web form, then merges the
+requested change. It preserves main/substream settings, OSD positions/toggles,
+IR sensitivity/schedule, PTZ start position when present, volumes, video mode,
+and picture attributes. Missing/unknown fields cause a refusal before POST;
+they are never replaced with guessed defaults. A per-camera lock serializes
+this client's read/modify/write operations. Changes made by other clients
+between the read and write cannot be made atomic by this protocol.
+
+`IRSens` comes from `IR.Sens` (`C_IR_Sens` in the shipped HTML), and schedule
+fields come from `SHour/SMin/EHour/EMin`. OSD `DateShow/TitleShow` 0/1 becomes
+form values `off/on`. Settings form fields and enums are evidenced in
+`camera/camera_setup/js/main.js`, its HTML, and `lang/kr.js`, identical between
+the two firmware images. These setters remain unverified on physical cameras.
+
+Only literal `ok` confirms a mutation. An unrecognized success format raises
+an error rather than claiming success. Real-device response fixtures can extend
+the parser after validation.
