@@ -281,16 +281,28 @@ class CameraClient:
         if pcm.startswith(b"RIFF"):
             raise ValueError("Voice upload requires raw PCM, not a WAV file")
         def form():
-            data = aiohttp.FormData()
+            # The camera parses the first header line of each multipart part
+            # for its name. FormData puts Content-Type before disposition and
+            # is silently ignored by this firmware, despite HTTP 200.
+            data = aiohttp.MultipartWriter("form-data")
             for key, val in {"tmenu": "app", "smenu": "apply", "service_name": "ApplyPlayVoice"}.items():
-                data.add_field(key, val)
-            data.add_field("VoiceFile", pcm, filename="VoiceFile", content_type="application/octet-stream")
+                part = aiohttp.payload.BytesPayload(val.encode("ascii"), headers={
+                    "Content-Disposition": f'form-data; name="{key}"',
+                })
+                part.headers.pop("Content-Type", None)
+                data.append_payload(part)
+            voice_part = aiohttp.payload.BytesPayload(pcm)
+            voice_part.headers.clear()
+            voice_part.headers.update({
+                "Content-Disposition": 'form-data; name="VoiceFile"; filename="VoiceFile"',
+                "Content-Type": "application/octet-stream",
+            })
+            data.append_payload(voice_part)
             return data
         body = await self._request("POST", "/cgi/iux_set.cgi", data_factory=form)
-        # C200E 1.092 returns an empty HTTP 200 for ApplyPlayVoice. The app
-        # does not require an "ok" body here. This confirms upload, not playback.
-        if body.strip():
-            self._check_ok(body)
+        # Both models return "ok" for the app-compatible multipart format.
+        # Empty HTTP 200 can mean the firmware ignored malformed form fields.
+        self._check_ok(body)
 
     async def settings(self) -> dict[str, Any]:
         raw = await self._get(tmenu="camera", smenu="camera_setup", act="config")

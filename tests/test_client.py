@@ -1,5 +1,7 @@
 """Protocol tests against a synthetic local HTTP server, not real cameras."""
 import copy
+from email.parser import BytesParser
+from email.policy import default
 import json
 from pathlib import Path
 
@@ -76,10 +78,21 @@ async def camera_server():
             state["expired"] -= 1
             return web.Response(text="//session_timeout")
         if request.content_type == "multipart/form-data":
-            reader = await request.multipart()
-            fields = {}
-            async for part in reader:
-                fields[part.name] = bytes(await part.read())
+            # Real camera firmware reads the field name from the FIRST header
+            # line. aiohttp's normal parser alone accepts incompatible ordering.
+            raw = await request.read()
+            boundary = request.headers["Content-Type"].split("boundary=", 1)[1].encode()
+            chunks = raw.split(b"--" + boundary)[1:-1]
+            assert len(chunks) == 4
+            for chunk in chunks:
+                headers = chunk.lstrip(b"\r\n").split(b"\r\n\r\n", 1)[0]
+                assert headers.split(b"\r\n", 1)[0].startswith(b"Content-Disposition: form-data; name=")
+                if b'name="VoiceFile"' not in headers:
+                    assert b"Content-Type:" not in headers
+            message = BytesParser(policy=default).parsebytes(
+                b"Content-Type: " + request.headers["Content-Type"].encode() + b"\r\n\r\n" + raw)
+            fields = {part.get_param("name", header="content-disposition"): part.get_payload(decode=True)
+                      for part in message.iter_parts()}
             state["voice"].append(fields)
         else:
             state["writes"].append(dict(await request.post()))
@@ -195,10 +208,8 @@ async def test_invalid_coordinates_are_rejected_before_network(camera_server, x,
     assert state["writes"] == []
 
 
-@pytest.mark.parametrize("response_body", ["ok", ""])
-async def test_voice_multipart_can_be_recreated_after_reauth(camera_server, response_body):
+async def test_voice_multipart_can_be_recreated_after_reauth(camera_server):
     client, state, _ = camera_server
-    state["post_body"] = response_body
     await client.authenticate()
     state["expired"] = 1
     pcm = b"\x00\x01" * 400
@@ -208,7 +219,7 @@ async def test_voice_multipart_can_be_recreated_after_reauth(camera_server, resp
     assert state["logins"] == 2
 
 
-@pytest.mark.parametrize("status,body", [(200, "fail"), (200, "<html>login</html>"), (500, "")])
+@pytest.mark.parametrize("status,body", [(200, ""), (200, "fail"), (200, "<html>login</html>"), (500, "")])
 async def test_voice_rejects_error_responses(camera_server, status, body):
     client, state, _ = camera_server
     state.update(post_status=status, post_body=body)
@@ -216,7 +227,7 @@ async def test_voice_rejects_error_responses(camera_server, status, body):
         await client.send_voice(bytes(4000))
 
 
-async def test_empty_ack_is_voice_only(camera_server):
+async def test_empty_ack_is_not_a_settings_or_ptz_success(camera_server):
     client, state, _ = camera_server
     state["post_body"] = ""
     with pytest.raises(CameraError):
