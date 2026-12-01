@@ -116,3 +116,84 @@ test("cancelled signed audio request never opens a late listening stream", async
   assert.equal(audio.src, undefined);
   assert.equal(card._listening, false);
 });
+
+const cameras = [
+  { entry_id: "first", camera_entity: "camera.first", title: "First", ptz: true },
+  { entry_id: "second", camera_entity: "camera.second", title: "Second", ptz: true },
+];
+
+async function withCameraList(config, run) {
+  const oldWindow = globalThis.window;
+  const attached = [], requests = [];
+  const container = { replaceChildren() { attached.length = 0; }, append(card) { attached.push(card); } };
+  const audio = { play: async () => {}, pause() {}, removeAttribute() {}, load() {} };
+  const button = {};
+  globalThis.window = { loadCardHelpers: async () => ({ createCardElement: (config) => ({ config }) }) };
+  const card = Object.create(IptimeCameraCard.prototype);
+  Object.assign(card, {
+    _config: config, _selected: config.entry_id || "", _entries: [], _cameraGeneration: 0,
+    _listenGeneration: 0, isConnected: true, _fillEntries() {}, _updatePTZ() {}, _updateVoice() {},
+    _cancelRecording() { this._voice = null; this.cancelled = (this.cancelled || 0) + 1; },
+    _status(text) { this.status = text; },
+    _el: (id) => id === "stream" ? container : id === "listen-audio" ? audio : button,
+    _hass: { async callWS(request) {
+      requests.push(request);
+      if (request.type === "iptime_cam/list") return { entries: cameras };
+      if (request.type === "auth/sign_path") return { path: request.path };
+      return {};
+    } },
+  });
+  try { await run({ card, attached, requests, audio }); }
+  finally { globalThis.window = oldWindow; }
+}
+
+test("a pinned entity keeps video, PTZ, listening and voice on the same second camera", async () => {
+  await withCameraList({ entity: "camera.second" }, async ({ card, attached, requests }) => {
+    await card._loadEntries();
+    assert.equal(card._selected, "second");
+    assert.deepEqual(card._entries.map((e) => e.entry_id), ["second"]);
+    assert.equal(attached[0].config.entity, "camera.second");
+    await card._ptz("left");
+    await card._startListening();
+    card._voice = new Uint8Array(4);
+    await card._sendVoice();
+    assert.equal(requests.find((r) => r.type === "iptime_cam/ptz").entry_id, "second");
+    assert.equal(requests.find((r) => r.type === "auth/sign_path").path, "/api/iptime_cam/audio/second");
+    assert.equal(requests.find((r) => r.type === "iptime_cam/voice").entry_id, "second");
+  });
+});
+
+test("missing or contradictory pinned cameras never fall back to another device", async () => {
+  for (const config of [{ entity: "camera.missing" }, { entry_id: "missing" },
+    { entity: "camera.first", entry_id: "second" }]) {
+    await withCameraList(config, async ({ card, attached, requests }) => {
+      await card._loadEntries();
+      assert.equal(card._selected, "");
+      assert.equal(attached.length, 0);
+      assert.equal(card._entry(), undefined);
+      await card._ptz("left");
+      card._voice = new Uint8Array(4);
+      await card._sendVoice();
+      await card._startListening();
+      assert.deepEqual(requests.map((r) => r.type), ["iptime_cam/list"]);
+    });
+  }
+});
+
+test("an unpinned card preserves selection on refresh and clears voice if it must change", async () => {
+  await withCameraList({}, async ({ card, attached }) => {
+    card._selected = "second";
+    card._voice = new Uint8Array(4);
+    await card._loadEntries();
+    assert.equal(card._selected, "second");
+    assert.equal(card._entries.length, 2);
+    assert.equal(card.cancelled, undefined);
+    assert.equal(attached[0].config.entity, "camera.second");
+    card._selected = "removed";
+    await card._loadEntries();
+    assert.equal(card._selected, "first");
+    assert.equal(card._voice, null);
+    assert.equal(card.cancelled, 1);
+    assert.equal(attached[0].config.entity, "camera.first");
+  });
+});

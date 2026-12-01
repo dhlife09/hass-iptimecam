@@ -8,6 +8,7 @@ pytest.importorskip("homeassistant")
 
 from homeassistant import config_entries
 from homeassistant.data_entry_flow import FlowResultType
+from homeassistant.setup import async_setup_component
 try:
     from pytest_homeassistant.common import MockConfigEntry
 except ModuleNotFoundError:
@@ -69,3 +70,47 @@ async def test_duplicate_endpoint_aborts_before_camera_login(hass):
         assert result["type"] == FlowResultType.ABORT
         assert result["reason"] == "already_configured"
         factory.assert_not_called()
+
+
+@pytest.mark.parametrize("search", ["discover", "bridge"])
+async def test_discovery_http_forms_select_a_camera_and_register(hass, hass_client, search):
+    """The UI must serialize every discovery form, including the selected defaults."""
+    assert await async_setup_component(hass, "config", {})
+    http = await hass_client()
+    with patch("custom_components.iptime_cam.config_flow.discover", new=AsyncMock(return_value=[DEVICE])), patch(
+        "custom_components.iptime_cam.config_flow.discover_via_bridge", new=AsyncMock(return_value=[DEVICE])
+    ), patch("custom_components.iptime_cam.config_flow.CameraClient") as factory, patch(
+        "custom_components.iptime_cam.async_setup_entry", return_value=True
+    ):
+        factory.return_value.authenticate = AsyncMock()
+        factory.return_value.info = AsyncMock(return_value=INFO)
+        response = await http.post("/api/config/config_entries/flow", json={"handler": DOMAIN})
+        assert response.status == 200
+        flow = await response.json()
+        endpoint = f"/api/config/config_entries/flow/{flow['flow_id']}"
+        response = await http.post(endpoint, json={"next_step_id": search})
+        assert response.status == 200
+        form = await response.json()
+        if search == "bridge":
+            assert form["step_id"] == "bridge"
+            assert {field["name"] for field in form["data_schema"]} == set(BRIDGE_DATA)
+            response = await http.post(endpoint, json=BRIDGE_DATA)
+            assert response.status == 200
+            form = await response.json()
+        assert form["step_id"] == "select_camera"
+        assert form["data_schema"][0]["name"] == "camera"
+        response = await http.post(endpoint, json={"camera": "0"})
+        assert response.status == 200
+        form = await response.json()
+        assert form["step_id"] == "manual"
+        defaults = {field["name"]: field.get("default") for field in form["data_schema"]}
+        assert defaults["host"] == DEVICE["host"]
+        assert defaults["http_port"] == DEVICE["http_port"]
+        assert defaults["rtsp_host"] == DEVICE["host"]
+        assert BRIDGE_DATA["bridge_token"] not in repr(form)
+        response = await http.post(endpoint, json=CAMERA_DATA)
+        assert response.status == 200
+        assert (await response.json())["type"] == "create_entry"
+        entry = next(entry for entry in hass.config_entries.async_entries(DOMAIN))
+        assert entry.data == CAMERA_DATA
+        factory.return_value.authenticate.assert_awaited_once()

@@ -82,6 +82,8 @@ export class IptimeCameraCard extends (globalThis.HTMLElement || class {}) {
   setConfig(config) {
     if (!config || typeof config !== "object") throw new Error("카드 설정이 필요합니다.");
     this._config = { ...config };
+    this._entries = [];
+    this._loaded = false;
     this._selected = config.entry_id || "";
     this._render();
     this._loadEntries();
@@ -117,12 +119,19 @@ export class IptimeCameraCard extends (globalThis.HTMLElement || class {}) {
     this._loading = true;
     try {
       const result = await this._hass.callWS({ type: "iptime_cam/list" });
-      this._entries = result.entries || [];
+      this._entries = (result.entries || []).filter((entry) =>
+        (!this._config.entry_id || entry.entry_id === this._config.entry_id) &&
+        (!this._config.entity || entry.camera_entity === this._config.entity));
       this._loaded = true;
-      if (!this._selected && this._entries.length) this._selected = this._entries[0].entry_id;
+      const selected = this._entry()?.entry_id || this._entries[0]?.entry_id || "";
+      if (selected !== this._selected) this._cancelRecording();
+      this._selected = selected;
       this._fillEntries();
       await this._showCamera();
-      if (!this._entries.length) this._status("먼저 설정 → 기기 및 서비스에서 ipTIME 카메라를 추가하세요.");
+      if (!this._entries.length) this._status(this._config.entity || this._config.entry_id
+        ? "설정한 카메라를 찾을 수 없습니다. 카드의 entity 또는 entry_id를 확인하세요."
+        : "먼저 설정 → 기기 및 서비스에서 ipTIME 카메라를 추가하세요.");
+      else this._status("");
     } catch (error) {
       this._loaded = true; // Explicit refresh retries, rather than every HA state update.
       this._status(`카메라 목록을 불러오지 못했습니다. ${error.message || "통합 설치 상태를 확인하세요."}`);
@@ -205,6 +214,7 @@ export class IptimeCameraCard extends (globalThis.HTMLElement || class {}) {
       option.value = item.entry_id; option.textContent = item.title; select.append(option);
     }
     select.value = this._selected;
+    select.disabled = this._entries.length < 2;
     this._updateVoice();
     this._updatePTZ();
   }
@@ -221,7 +231,7 @@ export class IptimeCameraCard extends (globalThis.HTMLElement || class {}) {
   async _showCamera() {
     const cameraGeneration = ++this._cameraGeneration;
     const entry = this._selected;
-    const entity = this._config.entity || this._entry()?.camera_entity;
+    const entity = this._entry()?.camera_entity;
     const container = this._el("stream");
     container.replaceChildren(); this._cameraCard = null;
     this._updatePTZ(); this._updateVoice();
