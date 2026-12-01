@@ -174,6 +174,37 @@ async def test_ptz_and_unsupported_no_write(camera_server, response_body):
         await client.ptz("stop")  # No guessed stop request.
 
 
+async def test_center_accepts_calibration_fragment_only_for_center(camera_server):
+    client, state, _ = camera_server
+    state["post_body"] = ('"PTZ":{"direction":"0","stepcount":"3","Cur_x":"120",'
+                          '"Cur_y":"30","Max_x":"355","Max_y":"90",'
+                          '"Startpoint":"1","cmove":"yes","pt_init_support":"on",'
+                          '"result":"0"},ok')
+    await client.ptz("center")
+    assert state["writes"][-1]["Run"] == "center"
+    with pytest.raises(CameraError):
+        await client.ptz("left")
+    with pytest.raises(CameraError):
+        await client.move_to(120, 30)
+
+
+@pytest.mark.parametrize("body", [
+    '"PTZ":{"Cur_x":"120","Cur_y":"30","cmove":"yes","result":"1"},ok',
+    '"PTZ":{"Cur_x":"120","Cur_y":"30","cmove":"no","result":"0"},ok',
+    '"PTZ":{"Cur_x":"356","Cur_y":"30","cmove":"yes","result":"0"},ok',
+    '"PTZ":{"Cur_x":"120","Cur_y":"91","cmove":"yes","result":"0"},ok',
+    '"PTZ":{"Cur_x":true,"Cur_y":"30","cmove":"yes","result":"0"},ok',
+    '"PTZ":{"Cur_x":"120","Cur_y":"30","cmove":"yes","result":"0"},fail',
+    '"PTZ":{"result":"0"},ok', '"PTZ":null,ok', '"PTZ":broken,ok',
+    '"PTZ":{"Cur_x":"120","Cur_y":"30","cmove":"yes","result":"0"},"error":1,ok',
+])
+async def test_center_rejects_invalid_calibration_ack(camera_server, body):
+    client, state, _ = camera_server
+    state["post_body"] = body
+    with pytest.raises(CameraError):
+        await client.ptz("center")
+
+
 @pytest.mark.parametrize("response_body", ["ok", "173:23:ok"])
 async def test_coordinate_move_uses_raw_position_and_reauth(camera_server, response_body):
     client, state, _ = camera_server

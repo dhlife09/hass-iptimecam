@@ -228,7 +228,7 @@ class CameraClient:
             form["Direction"] = direction
         body = await self._request("POST", "/cgi/iux_set.cgi", data_factory=lambda: form.copy(),
                                    timeout=35 if direction == "center" else 15)
-        self._check_ptz_ok(body)
+        self._check_ptz_ok(body, center=direction == "center")
 
     async def ptz_position(self) -> dict[str, int]:
         """Return raw camera coordinates; do not apply UI mirror/flip transforms."""
@@ -254,7 +254,7 @@ class CameraClient:
             self._check_ptz_ok(body)
 
     @staticmethod
-    def _check_ptz_ok(body: str) -> None:
+    def _check_ptz_ok(body: str, *, center: bool = False) -> None:
         # C200 1.092 acknowledges movement with actual motor coordinates.
         # These can differ slightly from the requested coordinates.
         value = body.strip().lower()
@@ -264,6 +264,26 @@ class CameraClient:
             try:
                 validate_position(int(match[1]), int(match[2]))
             except ValueError:
+                pass
+            else:
+                return
+        # C200 center runs vertical then horizontal calibration. The first
+        # command prints a JSON member before the CGI appends its final ',ok'.
+        # Its coordinates are intermediate, not the final centered position.
+        raw = body.strip()
+        if center and raw.startswith('"PTZ":') and raw.endswith(",ok"):
+            try:
+                payload = json.loads("{" + raw[:-3] + "}")
+                ptz = payload["PTZ"]
+                if (set(payload) != {"PTZ"} or not isinstance(ptz, dict)
+                        or ptz.get("result") != "0" or ptz.get("cmove") != "yes"):
+                    raise ValueError
+                coordinates = [ptz[key] for key in ("Cur_x", "Cur_y")]
+                if any(not isinstance(v, str) or not re.fullmatch(r"[0-9]{1,3}", v)
+                       for v in coordinates):
+                    raise ValueError
+                validate_position(*(int(v) for v in coordinates))
+            except (KeyError, TypeError, ValueError):
                 pass
             else:
                 return
