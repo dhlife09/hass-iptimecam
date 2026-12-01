@@ -180,6 +180,28 @@ test("missing or contradictory pinned cameras never fall back to another device"
   }
 });
 
+test("controls-only card opens no video player and retains the selected voice and PTZ target", async () => {
+  await withCameraList({ entity: "camera.second", show_video: false }, async ({ card, attached, requests }) => {
+    globalThis.window.loadCardHelpers = () => { throw new Error("Controls-only must not create a video player"); };
+    await card._loadEntries();
+    assert.equal(attached.length, 0);
+    assert.equal(card._el("stream").hidden, true);
+    assert.equal(card._selected, "second");
+    await card._ptz("left");
+    await card._startListening();
+    card._voice = new Uint8Array(4);
+    await card._sendVoice();
+    assert.equal(requests.find((r) => r.type === "iptime_cam/ptz").entry_id, "second");
+    assert.equal(requests.find((r) => r.type === "auth/sign_path").path, "/api/iptime_cam/audio/second");
+    assert.equal(requests.find((r) => r.type === "iptime_cam/voice").entry_id, "second");
+    card._config.show_video = true;
+    globalThis.window.loadCardHelpers = async () => ({ createCardElement: config => ({ config }) });
+    await card._showCamera();
+    assert.equal(card._el("stream").hidden, false);
+    assert.equal(attached[0].config.entity, "camera.second");
+  });
+});
+
 test("an unpinned card preserves selection on refresh and clears voice if it must change", async () => {
   await withCameraList({}, async ({ card, attached }) => {
     card._selected = "second";

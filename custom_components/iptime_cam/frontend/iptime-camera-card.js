@@ -105,7 +105,7 @@ export class IptimeCameraCard extends (globalThis.HTMLElement || class {}) {
     this._cancelRecording();
   }
 
-  getCardSize() { return 8; }
+  getCardSize() { return this._config?.show_video === false ? 5 : 8; }
   static getStubConfig() { return { type: "custom:iptime-camera-card" }; }
   _el(id) { return this.shadowRoot.getElementById(id); }
   _status(text) { if (this._el("status")) this._el("status").textContent = text; }
@@ -194,6 +194,8 @@ export class IptimeCameraCard extends (globalThis.HTMLElement || class {}) {
     const container = this._el("stream");
     container.replaceChildren(); this._cameraCard = null;
     this._updatePTZ(); this._updateVoice();
+    container.hidden = this._config?.show_video === false;
+    if (container.hidden) return;
     if (!entity) { container.textContent = "표시할 카메라 엔티티가 없습니다."; return; }
     try {
       const helpers = await window.loadCardHelpers();
