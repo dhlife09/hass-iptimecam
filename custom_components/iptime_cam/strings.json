@@ -254,7 +254,7 @@
         },
         "filename": {
           "name": "Destination filename",
-          "description": "Absolute path inside HA, e.g. /config/snapshots/camera_{{ now().strftime(\"%Y%m%d_%H%M%S_%f\") }}.jpg. Create /config/snapshots and allowlist it first. Avoid /config/www for private images: /local files do not require HA authentication."
+          "description": "Absolute path inside HA, e.g. /config/snapshots/camera_20261206_120000.jpg. Create /config/snapshots and allowlist it first. Avoid /config/www for private images: /local files do not require HA authentication."
         }
       }
     }
