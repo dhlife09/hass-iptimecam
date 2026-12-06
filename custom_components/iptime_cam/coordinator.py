@@ -29,8 +29,14 @@ class CameraCoordinator(DataUpdateCoordinator):
                 raise
             except (CameraError, ValueError):
                 settings = {}
+            try:
+                motion = await self.client.motion_settings()
+            except AuthenticationError:
+                raise
+            except (CameraError, ValueError):
+                motion = {}
             self.connection_error = None
-            return {"info": info, "settings": settings}
+            return {"info": info, "settings": settings, "motion": motion}
         except CaptchaRequired as err:
             self.connection_error = "captcha_required"
             raise UpdateFailed("Camera CAPTCHA required") from err

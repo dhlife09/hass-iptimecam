@@ -16,6 +16,7 @@ from .const import DOMAIN, PLATFORMS, CARD_URL
 from .coordinator import CameraCoordinator
 from .presets import delete_preset_options, get_presets, move_to_preset, preset_options
 from .preset_selectors import async_refresh_preset_selectors
+from .camera_action_selectors import async_apply_camera_power_target_filter, async_restore_camera_power_target_filter
 
 
 async def async_setup(hass, config):
@@ -112,6 +113,7 @@ async def async_setup_entry(hass, entry):
         if entity.unique_id.startswith(f"{entry.unique_id}_preset_") and entity.unique_id not in expected:
             registry.async_remove(entity.entity_id)
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
+    await async_apply_camera_power_target_filter(hass)
     await async_refresh_preset_selectors(hass)
     entry.async_on_unload(entry.add_update_listener(async_reload_entry))
     return True
@@ -126,6 +128,8 @@ async def async_unload_entry(hass, entry):
         return True
     if unloaded := await hass.config_entries.async_unload_platforms(entry, PLATFORMS):
         hass.data[DOMAIN].pop(entry.entry_id, None)
+        if not hass.data[DOMAIN]:
+            await async_restore_camera_power_target_filter(hass)
         await hass.data[f"{DOMAIN}_audio"].close_entry(entry.entry_id)
         await async_refresh_preset_selectors(hass)
     return unloaded

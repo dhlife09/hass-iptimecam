@@ -54,6 +54,8 @@ async def camera_server():
             return web.Response(text="<html>not json</html>")
         if request.query.get("act") == "ptz":
             return web.json_response({"PTZ": state["ptz"]})
+        if request.query.get("tmenu") == "record_event":
+            return web.json_response({"SENS": state.get("motion", {"RUN": "0", "EBLOCK": "100,000"})})
         if request.query.get("act") == "config":
             return web.json_response(state["config"])
         return web.json_response({"NETINFO": {"HostName": "test camera", "RTSPPort": "554",
@@ -95,7 +97,10 @@ async def camera_server():
                       for part in message.iter_parts()}
             state["voice"].append(fields)
         else:
-            state["writes"].append(dict(await request.post()))
+            form = dict(await request.post())
+            state["writes"].append(form)
+            if form.get("service_name") == "ApplyMdBlock" and not state.get("ignore_motion"):
+                state.setdefault("motion", {"RUN": "0", "EBLOCK": "100,000"})["RUN"] = "1" if form["Run"] == "start" else "0"
         return web.Response(text=state["post_body"], status=state["post_status"])
 
     app = web.Application()

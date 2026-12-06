@@ -3,8 +3,10 @@ import shlex
 from homeassistant.components.camera import Camera, CameraEntityFeature
 from homeassistant.components.ffmpeg import async_get_image
 from homeassistant.core import callback
+from homeassistant.exceptions import HomeAssistantError
 
 from .entity import IpTimeEntity
+from .client import CameraError
 
 
 async def async_setup_entry(hass, entry, async_add_entities):
@@ -28,7 +30,25 @@ class IpTimeCamera(IpTimeEntity, Camera):
 
     @property
     def extra_state_attributes(self):
-        return {"connection_error": getattr(self.coordinator, "connection_error", None)}
+        return {"connection_error": getattr(self.coordinator, "connection_error", None),
+                "motion_detection": self.motion_detection_enabled}
+
+    @property
+    def motion_detection_enabled(self):
+        return self.coordinator.data.get("motion", {}).get("enabled")
+
+    async def _set_motion_detection(self, enabled):
+        try:
+            await self.coordinator.client.set_motion_detection(enabled)
+        except (CameraError, OSError, TimeoutError) as err:
+            raise HomeAssistantError("Could not change camera motion detection") from err
+        await self.coordinator.async_request_refresh()
+
+    async def async_enable_motion_detection(self):
+        await self._set_motion_detection(True)
+
+    async def async_disable_motion_detection(self):
+        await self._set_motion_detection(False)
 
     @callback
     def _handle_coordinator_update(self):

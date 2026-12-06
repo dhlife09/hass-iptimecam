@@ -324,6 +324,28 @@ class CameraClient:
         # Empty HTTP 200 can mean the firmware ignored malformed form fields.
         self._check_ok(body)
 
+    async def motion_settings(self) -> dict[str, Any]:
+        """Read detection configuration, not a live motion event."""
+        raw = await self._get(tmenu="record_event", smenu="event", act="config")
+        sens = raw.get("SENS")
+        if not isinstance(sens, dict) or str(sens.get("RUN")) not in {"0", "1"}:
+            raise CameraError("Motion detection settings are unavailable")
+        return {"enabled": str(sens["RUN"]) == "1", "blocks": sens.get("EBLOCK")}
+
+    async def set_motion_detection(self, enabled: bool) -> None:
+        """Use the official Run-only toggle; preserve sensitivity and regions."""
+        if not isinstance(enabled, bool):
+            raise ValueError("Motion detection requires a boolean")
+        async with self._settings_lock:
+            current = await self.motion_settings()
+            if enabled and (not isinstance(current["blocks"], str) or "1" not in current["blocks"]):
+                raise CameraError("Configure a motion detection region in the camera settings first")
+            form = {"tmenu": "record_event", "smenu": "event", "service_name": "ApplyMdBlock",
+                    "Run": "start" if enabled else "stop"}
+            self._check_ok(await self._request("POST", "/cgi/iux_set.cgi", data_factory=lambda: form.copy()))
+            if (await self.motion_settings())["enabled"] != enabled:
+                raise CameraError("Camera did not apply the motion detection setting")
+
     async def settings(self) -> dict[str, Any]:
         raw = await self._get(tmenu="camera", smenu="camera_setup", act="config")
         volume, ir = raw.get("VOLUME", {}), raw.get("IR", {})

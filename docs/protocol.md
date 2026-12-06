@@ -63,7 +63,7 @@ Write: `POST /cgi/iux_set.cgi`, `tmenu=camera`, `smenu=camera_setup`,
 `service_name=ApplyPTZ`, `Run=start`, and `Direction=left/right/up/down`.
 Center uses `Run=center` without a direction and the app's 35-second read timeout.
 The client checks support before
-writing. No invented `Run=stop`, continuous-motion, or calibration command is
+writing. No invented PTZ `Run=stop`, continuous-motion, or calibration command is
 exposed. Physical motion and stopping behavior still need device validation.
 
 Evidence: REA `requestPTZControl` / `requestPTZ_position`, and firmware
