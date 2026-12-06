@@ -14,8 +14,17 @@ def clean(text):
     root = yaml.compose(text, Loader=yaml.BaseLoader)
     ranges = []
 
+    def content_end(node):
+        # Collection end marks may point at the next sibling's indented key.
+        # Only scalar content defines the final line belonging to this node.
+        if isinstance(node, yaml.MappingNode):
+            return max((content_end(child) for pair in node.value for child in pair), default=node.start_mark.line + 1)
+        if isinstance(node, yaml.SequenceNode):
+            return max((content_end(child) for child in node.value), default=node.start_mark.line + 1)
+        return node.end_mark.line + bool(node.end_mark.column)
+
     def remove(key, value):
-        ranges.append((key.start_mark.line, value.end_mark.line + bool(value.end_mark.column)))
+        ranges.append((key.start_mark.line, content_end(value)))
 
     for key, value in root.value:
         if key.value in ("rest_command", "input_text"):
