@@ -5,18 +5,19 @@ ptz:
     entry_id:
       required: true
       selector:
-        text:
+        config_entry:
+          integration: iptime_cam
     direction:
       required: true
       selector:
         select:
           options:
-            - left
-            - right
-            - up
-            - down
-            - center
-
+          - left
+          - right
+          - up
+          - down
+          - center
+          translation_key: direction
 move_to_preset:
   name: Move to preset
   description: Move to a named coordinate preset saved in Home Assistant.
@@ -24,31 +25,33 @@ move_to_preset:
     entry_id:
       required: true
       selector:
-        text:
+        config_entry:
+          integration: iptime_cam
     preset_id:
       required: true
       selector:
-        text:
-
+        text: null
 save_preset:
   name: Save preset
-  description: Save coordinates or the current camera position. An existing preset ID updates that preset.
+  description: Save coordinates or the current camera position. An existing preset
+    ID updates that preset.
   fields:
     entry_id:
       required: true
       selector:
-        text:
+        config_entry:
+          integration: iptime_cam
     name:
       required: true
       selector:
-        text:
+        text: null
     preset_id:
       selector:
-        text:
+        text: null
     capture_current:
       default: false
       selector:
-        boolean:
+        boolean: null
     x:
       selector:
         number:
@@ -63,7 +66,6 @@ save_preset:
           max: 90
           step: 1
           mode: box
-
 delete_preset:
   name: Delete preset
   description: Remove a preset from Home Assistant without moving the camera.
@@ -71,8 +73,9 @@ delete_preset:
     entry_id:
       required: true
       selector:
-        text:
+        config_entry:
+          integration: iptime_cam
     preset_id:
       required: true
       selector:
-        text:
+        text: null

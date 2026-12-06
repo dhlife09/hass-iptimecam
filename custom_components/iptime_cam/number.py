@@ -22,7 +22,7 @@ class Volume(IpTimeEntity, NumberEntity):
     def __init__(self, coordinator, key):
         super().__init__(coordinator, key)
         self.key = key
-        self._attr_name = key.replace("_", " ").capitalize()
+        self._attr_translation_key = key
 
     @property
     def native_value(self):

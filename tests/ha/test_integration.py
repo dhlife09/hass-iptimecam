@@ -47,6 +47,9 @@ async def test_frontend_registers_a_versioned_loadable_card(hass, hass_client):
     script = await response.read()
     assert b'customElements.define("iptime-camera-card"' in script
     assert urls[0] == f"{CARD_URL}?v={hashlib.sha256(script).hexdigest()[:16]}"
+    icon = await http.get("/iptime_cam/icon.png")
+    assert icon.status == 200
+    assert (await icon.read()).startswith(b"\x89PNG\r\n\x1a\n")
 
 
 async def test_manual_form_http_serialization_and_host_validation(hass, hass_client):

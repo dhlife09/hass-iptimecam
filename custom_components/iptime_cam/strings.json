@@ -139,6 +139,127 @@
         "edit": "Edit",
         "delete": "Delete"
       }
+    },
+    "direction": {
+      "options": {
+        "left": "Left",
+        "right": "Right",
+        "up": "Up",
+        "down": "Down",
+        "center": "Center"
+      }
+    }
+  },
+  "services": {
+    "ptz": {
+      "name": "Move camera",
+      "description": "Send a discrete direction or center command to a PTZ-capable camera.",
+      "fields": {
+        "entry_id": {
+          "name": "Entry id",
+          "description": "Select the camera integration entry."
+        },
+        "direction": {
+          "name": "Direction",
+          "description": "direction"
+        }
+      }
+    },
+    "move_to_preset": {
+      "name": "Move to preset",
+      "description": "Move to a named coordinate preset saved in Home Assistant.",
+      "fields": {
+        "entry_id": {
+          "name": "Entry id",
+          "description": "Select the camera integration entry."
+        },
+        "preset_id": {
+          "name": "Preset id",
+          "description": "For preset_id, inspect the preset button attributes in Developer tools → States."
+        }
+      }
+    },
+    "save_preset": {
+      "name": "Save preset",
+      "description": "Save coordinates or the current camera position. An existing preset ID updates that preset.",
+      "fields": {
+        "entry_id": {
+          "name": "Entry id",
+          "description": "Select the camera integration entry."
+        },
+        "name": {
+          "name": "Name",
+          "description": "name"
+        },
+        "preset_id": {
+          "name": "Preset id",
+          "description": "For preset_id, inspect the preset button attributes in Developer tools → States."
+        },
+        "capture_current": {
+          "name": "Capture current",
+          "description": "capture current"
+        },
+        "x": {
+          "name": "X",
+          "description": "x"
+        },
+        "y": {
+          "name": "Y",
+          "description": "y"
+        }
+      }
+    },
+    "delete_preset": {
+      "name": "Delete preset",
+      "description": "Remove a preset from Home Assistant without moving the camera.",
+      "fields": {
+        "entry_id": {
+          "name": "Entry id",
+          "description": "Select the camera integration entry."
+        },
+        "preset_id": {
+          "name": "Preset id",
+          "description": "For preset_id, inspect the preset button attributes in Developer tools → States."
+        }
+      }
+    }
+  },
+  "entity": {
+    "button": {
+      "ptz_left": {
+        "name": "PTZ left"
+      },
+      "ptz_right": {
+        "name": "PTZ right"
+      },
+      "ptz_up": {
+        "name": "PTZ up"
+      },
+      "ptz_down": {
+        "name": "PTZ down"
+      },
+      "ptz_center": {
+        "name": "PTZ center"
+      }
+    },
+    "number": {
+      "microphone_volume": {
+        "name": "Microphone volume"
+      },
+      "speaker_volume": {
+        "name": "Speaker volume"
+      }
+    },
+    "select": {
+      "night_vision": {
+        "name": "Night vision",
+        "state": {
+          "auto": "Auto",
+          "day": "Day",
+          "night": "Night",
+          "sched": "Sched"
+        }
+      }
     }
   }
 }

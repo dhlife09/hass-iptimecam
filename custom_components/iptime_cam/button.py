@@ -19,7 +19,7 @@ class PTZButton(IpTimeEntity, ButtonEntity):
     def __init__(self, coordinator, direction):
         super().__init__(coordinator, f"ptz_{direction}")
         self.direction = direction
-        self._attr_name = f"PTZ {direction}"
+        self._attr_translation_key = f"ptz_{direction}"
         self._attr_icon = "mdi:pan"
 
     async def async_press(self):
@@ -37,6 +37,10 @@ class PresetButton(IpTimeEntity, ButtonEntity):
         self.preset_id = preset["id"]
         self._attr_name = preset["name"]
         self._attr_icon = "mdi:map-marker"
+
+    @property
+    def extra_state_attributes(self):
+        return {"entry_id": self.coordinator.entry.entry_id, "preset_id": self.preset_id}
 
     async def async_press(self):
         try:

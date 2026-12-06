@@ -17,7 +17,7 @@ async def async_setup_entry(hass, entry, async_add_entities):
 
 class NightVision(IpTimeEntity, SelectEntity):
     _attr_entity_category = EntityCategory.CONFIG
-    _attr_name = "Night vision"
+    _attr_translation_key = "night_vision"
     _attr_options = list(NIGHT_VISION_MODES)
 
     def __init__(self, coordinator):

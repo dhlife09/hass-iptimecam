@@ -28,7 +28,8 @@ async def async_setup(hass, config):
     card_bytes = await hass.async_add_executor_job(card_path.read_bytes)
     card_version = hashlib.sha256(card_bytes).hexdigest()[:16]
     await hass.http.async_register_static_paths([
-        StaticPathConfig(CARD_URL, str(card_path), False)
+        StaticPathConfig(CARD_URL, str(card_path), False),
+        StaticPathConfig("/iptime_cam/icon.png", str(Path(__file__).parent / "brand" / "icon.png"), True),
     ])
     add_extra_js_url(hass, f"{CARD_URL}?v={card_version}")
     audio_view = CameraAudioView(hass)

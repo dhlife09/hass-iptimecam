@@ -191,7 +191,7 @@ export class IptimeCameraCard extends (globalThis.HTMLElement || class {}) {
     this._cancelRecording();
     this._cameraCard = null;
     this.shadowRoot.innerHTML = `<style>${STYLE}</style><ha-card>
-      <header><h2></h2><button id="refresh" aria-label="카메라 목록 새로고침">새로고침</button></header>
+      <header><img src="/iptime_cam/icon.png" alt="" width="40" height="40"><h2></h2><button id="refresh" aria-label="카메라 목록 새로고침">새로고침</button></header>
       <section id="camera-panel" class="body">
         <label>카메라<select id="camera-select" aria-label="카메라 선택"></select></label>
         <div id="stream"></div>

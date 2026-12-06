@@ -43,6 +43,8 @@ async def test_native_preset_button_and_deletion_remove_registry_entry(hass, pre
     registry = er.async_get(hass)
     entity_id = registry.async_get_entity_id("button", DOMAIN, f"{entry.unique_id}_preset_window")
     assert entity_id is not None
+    assert hass.states.get(entity_id).attributes["entry_id"] == entry.entry_id
+    assert hass.states.get(entity_id).attributes["preset_id"] == "window"
     await hass.services.async_call("button", "press", {"entity_id": entity_id}, blocking=True)
     client.move_to.assert_awaited_once_with(173, 22)
     await hass.services.async_call(DOMAIN, "delete_preset", {"entry_id": entry.entry_id, "preset_id": "window"}, blocking=True)
