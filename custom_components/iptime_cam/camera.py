@@ -26,6 +26,10 @@ class IpTimeCamera(IpTimeEntity, Camera):
         volume = self.coordinator.data.get("settings", {}).get("microphone_volume")
         return None if volume is None else volume > 0
 
+    @property
+    def extra_state_attributes(self):
+        return {"connection_error": getattr(self.coordinator, "connection_error", None)}
+
     @callback
     def _handle_coordinator_update(self):
         enabled = self._read_microphone_enabled()

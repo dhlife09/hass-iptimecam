@@ -18,16 +18,25 @@ class CameraCoordinator(DataUpdateCoordinator):
         self.entry = entry
         self.has_ptz = False
         self.camera_entity = None
+        self.connection_error = None
 
     async def _async_update_data(self):
         try:
             info = await self.client.info()
             try:
                 settings = await self.client.settings()
+            except AuthenticationError:
+                raise
             except (CameraError, ValueError):
                 settings = {}
+            self.connection_error = None
             return {"info": info, "settings": settings}
-        except (AuthenticationError, CaptchaRequired) as err:
+        except CaptchaRequired as err:
+            self.connection_error = "captcha_required"
+            raise UpdateFailed("Camera CAPTCHA required") from err
+        except AuthenticationError as err:
+            self.connection_error = "invalid_auth"
             raise ConfigEntryAuthFailed("Camera login requires attention") from err
         except (CameraError, OSError, TimeoutError) as err:
+            self.connection_error = "cannot_connect"
             raise UpdateFailed("Camera is unavailable") from err

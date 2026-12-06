@@ -7,6 +7,8 @@ const source = await readFile(new URL("../custom_components/iptime_cam/frontend/
 const { encodePcm16, bytesToBase64, MAX_VOICE_SECONDS, VOICE_RATE, IptimeCameraCard, cameraFailureMessage } = await import(`data:text/javascript;base64,${Buffer.from(source).toString("base64")}`);
 
 test("authentication failures are distinguished from offline and loaded entries", () => {
+  assert.match(cameraFailureMessage({state:'setup_retry',reason:'Camera CAPTCHA required'}), /캡챠/);
+  assert.match(cameraFailureMessage({reason:'captcha_required'}), /자동으로/);
   assert.match(cameraFailureMessage({state:'setup_error',reason:'Camera authentication failed'}), /인증 오류/);
   assert.doesNotMatch(cameraFailureMessage({state:'setup_retry',reason:'Connection refused'}), /인증 오류/);
   assert.equal(cameraFailureMessage({state:'loaded'}), '');

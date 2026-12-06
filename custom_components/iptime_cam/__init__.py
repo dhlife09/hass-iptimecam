@@ -94,7 +94,9 @@ async def async_setup_entry(hass, entry):
         await client.authenticate()
         await coordinator.async_config_entry_first_refresh()
         coordinator.has_ptz = await client.ptz_supported()
-    except (AuthenticationError, CaptchaRequired) as err:
+    except CaptchaRequired as err:
+        raise ConfigEntryNotReady("Camera CAPTCHA required") from err
+    except AuthenticationError as err:
         raise ConfigEntryAuthFailed("Camera authentication failed") from err
     except (CameraError, OSError, TimeoutError) as err:
         raise ConfigEntryNotReady("Camera is unavailable") from err

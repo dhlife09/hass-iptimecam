@@ -3,6 +3,9 @@ export const VOICE_RATE = 8000;
 export const MAX_VOICE_SECONDS = 10;
 
 export function cameraFailureMessage(entry) {
+  if (entry?.reason === "Camera CAPTCHA required" || entry?.reason === "captcha_required") {
+    return "카메라 캡챠 인증이 필요합니다. 카메라 웹 관리 화면에서 직접 캡챠를 완료하세요. 요구가 해제되면 Home Assistant가 자동으로 연결을 다시 시도합니다.";
+  }
   if (entry?.state === "loaded") return "";
   if (entry?.reason === "Camera authentication failed" || entry?.reason === "invalid_auth") {
     return "카메라 인증 오류: 아이디 또는 비밀번호를 확인하세요. 설정 → 기기 및 서비스 → ipTIME Camera Local → 해당 카메라의 재구성에서 계정 정보를 변경할 수 있습니다.";
@@ -38,7 +41,8 @@ export class IptimeCameraStatus extends (globalThis.HTMLElement || class {}) {
         const id = registry.find(e => e.entity_id === this._config.entity)?.config_entry_id;
         const entries = await this._hass.callWS({type:'config_entries/get'});
         const entry = entries.find(e => e.entry_id === id);
-        text.textContent = cameraFailureMessage(entry) || cameraFailureMessage(null);
+        const reason = this._hass.states[this._config.entity]?.attributes?.connection_error;
+        text.textContent = cameraFailureMessage(reason ? {reason} : entry) || cameraFailureMessage(null);
       }
     } catch { /* Non-admins and unavailable APIs retain the generic message. */ }
     finally { this._busy = false; }
