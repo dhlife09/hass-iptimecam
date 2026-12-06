@@ -79,3 +79,54 @@ delete_preset:
       required: true
       selector:
         text: null
+
+set_microphone_volume:
+  name: Set microphone volume
+  description: "Set camera-to-HA audio gain from 0 to 10. 0 mutes the camera microphone; 10 is maximum. Does not change speaker volume. After unmuting, audio may take a few seconds to restart. Enable sound in the viewer as well."
+  fields:
+    entry_id:
+      required: true
+      selector:
+        config_entry:
+          integration: iptime_cam
+    volume:
+      required: true
+      selector:
+        number:
+          min: 0
+          max: 10
+          step: 1
+          mode: slider
+
+set_speaker_volume:
+  name: Set speaker volume
+  description: "Set playback volume on the camera from 0 to 10. Used when sending speech from HA to the camera. 0 mutes the speaker; 10 is maximum. This action does not send audio and does not change microphone volume."
+  fields:
+    entry_id:
+      required: true
+      selector:
+        config_entry:
+          integration: iptime_cam
+    volume:
+      required: true
+      selector:
+        number:
+          min: 0
+          max: 10
+          step: 1
+          mode: slider
+
+snapshot:
+  name: Save snapshot
+  description: "Save one JPEG frame to a file on the Home Assistant server, not your phone or the camera SD card. The destination directory must already exist and be allowed in homeassistant.allowlist_external_dirs. An existing filename is overwritten. Include a timestamp in the filename to keep multiple images. Does not create a recording or automatically add the image to Media."
+  fields:
+    entry_id:
+      required: true
+      selector:
+        config_entry:
+          integration: iptime_cam
+    filename:
+      required: true
+      example: /config/snapshots/camera.jpg
+      selector:
+        text: null

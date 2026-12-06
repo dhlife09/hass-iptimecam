@@ -218,6 +218,45 @@
           "description": "Choose a preset belonging to the selected camera."
         }
       }
+    },
+    "set_microphone_volume": {
+      "name": "Set microphone volume",
+      "description": "Set camera-to-HA audio gain from 0 to 10. 0 mutes the camera microphone; 10 is maximum. Does not change speaker volume. After unmuting, audio may take a few seconds to restart. Enable sound in the viewer as well.",
+      "fields": {
+        "entry_id": {
+          "name": "Camera"
+        },
+        "volume": {
+          "name": "Microphone volume",
+          "description": "Integer 0–10. 0: mute; 10: maximum."
+        }
+      }
+    },
+    "set_speaker_volume": {
+      "name": "Set speaker volume",
+      "description": "Set playback volume on the camera from 0 to 10. Used when sending speech from HA to the camera. 0 mutes the speaker; 10 is maximum. This action does not send audio and does not change microphone volume.",
+      "fields": {
+        "entry_id": {
+          "name": "Camera"
+        },
+        "volume": {
+          "name": "Speaker volume",
+          "description": "Integer 0–10. 0: mute; 10: maximum."
+        }
+      }
+    },
+    "snapshot": {
+      "name": "Save snapshot",
+      "description": "Save one JPEG frame to a file on the Home Assistant server, not your phone or the camera SD card. The destination directory must already exist and be allowed in homeassistant.allowlist_external_dirs. An existing filename is overwritten. Include a timestamp in the filename to keep multiple images. Does not create a recording or automatically add the image to Media.",
+      "fields": {
+        "entry_id": {
+          "name": "Camera"
+        },
+        "filename": {
+          "name": "Destination filename",
+          "description": "Absolute path inside HA, e.g. /config/snapshots/camera_{{ now().strftime(\"%Y%m%d_%H%M%S_%f\") }}.jpg. Create /config/snapshots and allowlist it first. Avoid /config/www for private images: /local files do not require HA authentication."
+        }
+      }
     }
   },
   "entity": {

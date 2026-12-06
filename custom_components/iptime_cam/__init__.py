@@ -42,6 +42,8 @@ async def async_setup(hass, config):
 
     hass.bus.async_listen_once(EVENT_HOMEASSISTANT_STOP, stop_audio)
     async_register(hass)
+    from .actions import async_register_actions
+    async_register_actions(hass)
 
     async def ptz(call):
         coordinator = hass.data[DOMAIN].get(call.data["entry_id"])

@@ -218,6 +218,45 @@
           "description": "선택한 카메라의 프리셋을 목록에서 고르세요."
         }
       }
+    },
+    "set_microphone_volume": {
+      "name": "마이크 음량 설정",
+      "description": "카메라 주변 소리를 HA로 보내는 마이크 음량을 0~10으로 설정합니다. 0은 음소거, 10은 최대입니다. 스피커 음량은 바뀌지 않습니다. 음소거 해제 후 오디오 연결이 다시 준비되기까지 몇 초 걸릴 수 있으며, 영상 플레이어에서도 소리를 켜야 합니다.",
+      "fields": {
+        "entry_id": {
+          "name": "카메라"
+        },
+        "volume": {
+          "name": "마이크 음량",
+          "description": "0~10 정수. 0: 음소거, 10: 최대."
+        }
+      }
+    },
+    "set_speaker_volume": {
+      "name": "스피커 음량 설정",
+      "description": "HA에서 보낸 말소리를 카메라 스피커로 재생할 때의 음량을 0~10으로 설정합니다. 0은 음소거, 10은 최대입니다. 이 액션만 실행하면 소리가 재생되지는 않으며 마이크 음량도 바뀌지 않습니다.",
+      "fields": {
+        "entry_id": {
+          "name": "카메라"
+        },
+        "volume": {
+          "name": "스피커 음량",
+          "description": "0~10 정수. 0: 음소거, 10: 최대."
+        }
+      }
+    },
+    "snapshot": {
+      "name": "스냅샷 파일 저장",
+      "description": "현재 영상 한 장을 JPEG 파일로 HA 서버에 저장합니다. 휴대폰이나 카메라 SD 카드에 저장하는 기능이 아닙니다. 저장 폴더를 먼저 만들고 homeassistant.allowlist_external_dirs에 등록해야 합니다. 같은 파일명은 덮어쓰므로 여러 장을 보관하려면 파일명에 시각을 넣으세요. 동영상 녹화나 미디어 목록 자동 등록은 하지 않습니다.",
+      "fields": {
+        "entry_id": {
+          "name": "카메라"
+        },
+        "filename": {
+          "name": "저장 파일 경로",
+          "description": "HA 내부 절대 경로. 예: /config/snapshots/camera_{{ now().strftime(\"%Y%m%d_%H%M%S_%f\") }}.jpg. 폴더 생성·허용 경로 등록이 필요합니다. /config/www는 /local 주소로 로그인 없이 노출되므로 개인 사진 저장에는 사용하지 마세요."
+        }
+      }
     }
   },
   "entity": {
