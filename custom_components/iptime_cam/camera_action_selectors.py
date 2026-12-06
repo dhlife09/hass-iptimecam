@@ -26,14 +26,17 @@ async def async_apply_camera_power_target_filter(hass):
         target = original.get("target", {})
         if not isinstance(target, dict):
             continue
-        entity = target.get("entity")
-        if not isinstance(entity, dict) or entity.get("domain") not in ("camera", ["camera"]):
+        entities = target.get("entity")
+        filters = entities if isinstance(entities, list) else [entities]
+        if not filters or any(not isinstance(entity, dict) or entity.get("domain") not in ("camera", ["camera"]) for entity in filters):
             continue
         # Respect newer core definitions and filters installed by other integrations.
-        if "supported_features" in entity:
+        if any("supported_features" in entity for entity in filters):
             continue
         description = deepcopy(original)
-        description["target"]["entity"]["supported_features"] = [int(CameraEntityFeature.ON_OFF)]
+        modified = description["target"]["entity"]
+        for entity in modified if isinstance(modified, list) else [modified]:
+            entity["supported_features"] = [int(CameraEntityFeature.ON_OFF)]
         async_set_service_schema(hass, "camera", service, description)
         # The helper normalizes absent names/descriptions to empty strings.
         current = (await async_get_all_descriptions(hass))["camera"][service]

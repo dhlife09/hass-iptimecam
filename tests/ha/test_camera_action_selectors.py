@@ -32,11 +32,11 @@ async def test_power_filter_is_capability_based_and_reversible(hass):
     after = (await async_get_all_descriptions(hass))["camera"]
     for service in ("turn_on", "turn_off"):
         expected = normalized(before[service])
-        expected["target"]["entity"]["supported_features"] = [int(CameraEntityFeature.ON_OFF)]
+        expected["target"]["entity"][0]["supported_features"] = [int(CameraEntityFeature.ON_OFF)]
         assert after[service] == expected
         assert hass.services.async_services()["camera"][service] is handlers[service]
         # STREAM-only ipTIME cameras are excluded; power-capable cameras remain eligible.
-        required = after[service]["target"]["entity"]["supported_features"][0]
+        required = after[service]["target"]["entity"][0]["supported_features"][0]
         assert not int(CameraEntityFeature.STREAM) & required
         assert int(CameraEntityFeature.STREAM | CameraEntityFeature.ON_OFF) & required
     for service in set(before) - {"turn_on", "turn_off"}:
@@ -70,7 +70,7 @@ async def test_unload_does_not_overwrite_subsequent_schema_changes(hass):
     custom["description"] = "Changed after the ipTIME adjustment"
     async_set_service_schema(hass, "camera", "turn_off", custom)
     await async_restore_camera_power_target_filter(hass)
-    assert (await async_get_all_descriptions(hass))["camera"]["turn_off"] == custom
+    assert (await async_get_all_descriptions(hass))["camera"]["turn_off"] == normalized(custom)
 
 
 async def test_no_camera_services_is_a_noop(hass):
