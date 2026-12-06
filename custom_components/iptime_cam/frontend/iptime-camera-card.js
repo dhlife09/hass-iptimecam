@@ -2,6 +2,132 @@
 export const VOICE_RATE = 8000;
 export const MAX_VOICE_SECONDS = 10;
 
+// One live player per document; inactive previews never poll for images.
+export const previewPlayback = {
+  cards: new Set(), active: null,
+  claim(card) {
+    this.active = card;
+    for (const other of this.cards) {
+      other._cancelPreview();
+      if (other !== card) other._stopVideo();
+    }
+  },
+  release(card) { if (this.active === card) this.active = null; },
+};
+let previewQueue = Promise.resolve();
+
+export class IptimeCameraPreview extends (globalThis.HTMLElement || class {}) {
+  constructor() {
+    super(); this.attachShadow({mode: 'open'});
+    this._visible = false; this._generation = 0;
+    this._onVisibility = () => { if (document.hidden) this._suspend(); else this._loadPreview(); };
+    this._onHide = () => this._suspend();
+  }
+  setConfig(config) {
+    if (!config.entity?.startsWith('camera.')) throw new Error('카메라 entity가 필요합니다.');
+    this._stopVideo(); this._cancelPreview(); this._clearImage();
+    this._config = {...config}; this._failed = false;
+    this.shadowRoot.innerHTML = `<style>
+      :host{display:block}ha-card{overflow:hidden}button{font:inherit;cursor:pointer;color:var(--primary-text-color);background:var(--card-background-color);border:0;min-height:44px}
+      .preview{display:block;position:relative;width:100%;aspect-ratio:16/9;padding:0;background:#20242a;color:white;overflow:hidden}
+      img{width:100%;height:100%;object-fit:contain}.label{position:absolute;inset:auto 0 0;padding:12px;background:#0009}
+      footer{display:flex;align-items:center;justify-content:space-between;padding:4px 12px;gap:8px}.hint{font-size:12px;color:var(--secondary-text-color)}[hidden]{display:none!important}
+      button:focus-visible{outline:3px solid var(--primary-color);outline-offset:-3px}
+    </style><ha-card><button class="preview" id="preview" aria-label="실시간 영상 보기"><img id="image" alt="카메라 정지 화면" hidden><span class="label" id="label"></span></button>
+      <div id="player" hidden></div><footer><span id="hint" class="hint" role="status"></span><button id="refresh">정지 화면 새로고침</button><button id="stop" hidden>영상 종료</button></footer></ha-card>`;
+    this._el('preview').onclick = () => this._startVideo();
+    this._el('refresh').onclick = () => this._loadPreview(true);
+    this._el('stop').onclick = () => this._stopVideo();
+    this._updateLabel(); this._loadPreview();
+  }
+  set hass(hass) { this._hass = hass; if (this._player) this._player.hass = hass; this._updateLabel(); this._loadPreview(); }
+  _el(id) { return this.shadowRoot.getElementById?.(id); }
+  _updateLabel() {
+    if (this._el('label')) this._el('label').textContent = `${this._config?.name || this._hass?.states[this._config?.entity]?.attributes?.friendly_name || '카메라'} · 눌러서 실시간 보기`;
+  }
+  getCardSize() { return 3; }
+  connectedCallback() {
+    previewPlayback.cards.add(this);
+    document.addEventListener('visibilitychange', this._onVisibility);
+    window.addEventListener('pagehide', this._onHide);
+    if (globalThis.IntersectionObserver) {
+      this._observer = new IntersectionObserver(entries => {
+        this._visible = entries.some(entry => entry.isIntersecting && entry.intersectionRatio > 0);
+        if (this._visible) this._loadPreview(); else this._suspend();
+      }, {threshold: [0, 0.01]});
+      this._observer.observe(this);
+    } else { this._visible = true; this._loadPreview(); }
+  }
+  disconnectedCallback() {
+    this._observer?.disconnect(); this._visible = false; this._suspend();
+    document.removeEventListener('visibilitychange', this._onVisibility);
+    window.removeEventListener('pagehide', this._onHide);
+    previewPlayback.cards.delete(this); this._clearImage();
+  }
+  _canPreview() { return this.isConnected && this._visible && !document.hidden && !previewPlayback.active; }
+  _cancelPreview() { ++this._generation; this._abort?.abort(); this._abort = null; this._pending = false; }
+  _clearImage() { if (this._imageUrl) URL.revokeObjectURL(this._imageUrl); this._imageUrl = null; }
+  _suspend() { this._cancelPreview(); this._stopVideo(); }
+  async _loadPreview(force = false) {
+    if (!this._hass || !this._config || !this._canPreview() || this._pending || (this._imageUrl && !force) || (this._failed && !force)) return;
+    const generation = ++this._generation;
+    const entity = this._config.entity;
+    this._pending = true; this._failed = false;
+    this._el('hint').textContent = '정지 화면을 불러오는 중…';
+    // Serial capture avoids simultaneous FFmpeg still-image processes on small hosts.
+    const job = previewQueue.catch(() => {}).then(async () => {
+      if (generation !== this._generation || !this._canPreview()) return;
+      this._abort = new AbortController();
+      const controller = this._abort;
+      const timeout = setTimeout(() => controller.abort(), 20000);
+      try {
+      const result = await this._hass.callWS({type:'auth/sign_path', path:`/api/camera_proxy/${encodeURIComponent(entity)}`, expires:30});
+      if (generation !== this._generation || !this._canPreview()) return;
+      const response = await fetch(this._hass.hassUrl ? this._hass.hassUrl(result.path) : result.path, {signal:controller.signal, cache:'no-store'});
+      if (!response.ok) throw new Error('Snapshot failed');
+      const blob = await response.blob();
+      if (generation !== this._generation || !this._canPreview()) return;
+      this._clearImage(); this._imageUrl = URL.createObjectURL(blob);
+      this._el('image').src = this._imageUrl; this._el('image').hidden = false;
+      this._el('hint').textContent = `정지 화면 · ${new Date().toLocaleTimeString()} · 자동 갱신 안 함`;
+      } finally { clearTimeout(timeout); }
+    });
+    previewQueue = job;
+    try { await job; }
+    catch { if (generation === this._generation) { this._failed = true; this._el('hint').textContent = '정지 화면을 불러오지 못했습니다. 새로고침하거나 영상을 눌러주세요.'; } }
+    finally { if (generation === this._generation) { this._pending = false; this._abort = null; } }
+  }
+  async _startVideo() {
+    if (!this._hass || !this._config || !this.isConnected || !this._visible || document.hidden) return;
+    previewPlayback.claim(this);
+    const generation = ++this._generation;
+    this._live = true;
+    this._el('preview').hidden = true; this._el('refresh').hidden = true;
+    this._el('player').hidden = false; this._el('stop').hidden = false;
+    this._el('hint').textContent = '실시간 영상 연결 중…';
+    try {
+      const helpers = await window.loadCardHelpers();
+      if (generation !== this._generation || !this._live || !this.isConnected || !this._visible || document.hidden || previewPlayback.active !== this) return;
+      const player = helpers.createCardElement({type:'picture-entity',entity:this._config.entity,camera_view:'live',show_name:false,show_state:false,tap_action:{action:'none'},hold_action:{action:'none'}});
+      player.hass = this._hass; this._el('player').replaceChildren(player); this._player = player;
+      this._el('hint').textContent = '실시간 재생 · 화면 밖으로 이동하면 종료';
+    } catch { if (generation === this._generation) { this._stopVideo(); this._el('hint').textContent = '영상을 불러오지 못했습니다. 다시 눌러주세요.'; } }
+  }
+  _stopVideo() {
+    if (this._live) ++this._generation;
+    this._live = false; this._player = null;
+    this._el('player')?.replaceChildren();
+    previewPlayback.release(this);
+    if (!this._el('preview')) return;
+    this._el('preview').hidden = false; this._el('refresh').hidden = false;
+    this._el('player').hidden = true; this._el('stop').hidden = true;
+    if (this._el('hint')) this._el('hint').textContent = this._imageUrl ? '정지 화면 · 자동 갱신 안 함' : '눌러서 실시간 보기';
+  }
+}
+if (globalThis.customElements && !customElements.get('iptime-camera-preview')) {
+  customElements.define('iptime-camera-preview', IptimeCameraPreview);
+}
+
 export function cameraFailureMessage(entry) {
   if (entry?.reason === "Camera CAPTCHA required" || entry?.reason === "captcha_required") {
     return "카메라 캡챠 인증이 필요합니다. 카메라 웹 관리 화면에서 직접 캡챠를 완료하세요. 요구가 해제되면 Home Assistant가 자동으로 연결을 다시 시도합니다.";
@@ -127,6 +253,7 @@ export class IptimeCameraCard extends (globalThis.HTMLElement || class {}) {
     this._listenGeneration = 0;
     this._voice = null;
     this._onPageHide = () => this._cancelRecording();
+    this._onVisibility = () => { if (document.hidden) this._cancelRecording(); };
   }
 
   setConfig(config) {
@@ -148,11 +275,22 @@ export class IptimeCameraCard extends (globalThis.HTMLElement || class {}) {
 
   connectedCallback() {
     window.addEventListener("pagehide", this._onPageHide);
+    document.addEventListener('visibilitychange', this._onVisibility);
+    if (globalThis.IntersectionObserver) {
+      this._visibilityObserver = new IntersectionObserver(entries => {
+        if (!entries.some(entry => entry.isIntersecting)) this._cancelRecording();
+      });
+      this._visibilityObserver.observe(this);
+    }
     this._loadEntries();
   }
 
   disconnectedCallback() {
     window.removeEventListener("pagehide", this._onPageHide);
+    document.removeEventListener('visibilitychange', this._onVisibility);
+    this._visibilityObserver?.disconnect();
+    ++this._cameraGeneration;
+    this._el('stream')?.replaceChildren(); this._cameraCard = null;
     this._cancelRecording();
   }
 
@@ -251,7 +389,7 @@ export class IptimeCameraCard extends (globalThis.HTMLElement || class {}) {
     try {
       const helpers = await window.loadCardHelpers();
       if (cameraGeneration !== this._cameraGeneration || entry !== this._selected || !this.isConnected) return;
-      const card = helpers.createCardElement({ type: "picture-entity", entity, camera_view: "live", show_name: false, show_state: false });
+      const card = helpers.createCardElement({ type: "custom:iptime-camera-preview", entity });
       card.hass = this._hass; container.append(card); this._cameraCard = card;
     } catch { container.textContent = "영상 카드를 불러오지 못했습니다. camera 엔티티를 확인하세요."; }
   }

@@ -4,7 +4,7 @@ import { readFile } from "node:fs/promises";
 
 // Load the browser module without requiring a repo-wide Node package configuration.
 const source = await readFile(new URL("../custom_components/iptime_cam/frontend/iptime-camera-card.js", import.meta.url), "utf8");
-const { encodePcm16, bytesToBase64, MAX_VOICE_SECONDS, VOICE_RATE, IptimeCameraCard, cameraFailureMessage } = await import(`data:text/javascript;base64,${Buffer.from(source).toString("base64")}`);
+const { encodePcm16, bytesToBase64, MAX_VOICE_SECONDS, VOICE_RATE, IptimeCameraCard, IptimeCameraPreview, previewPlayback, cameraFailureMessage } = await import(`data:text/javascript;base64,${Buffer.from(source).toString("base64")}`);
 
 test("authentication failures are distinguished from offline and loaded entries", () => {
   assert.match(cameraFailureMessage({state:'setup_retry',reason:'Camera CAPTCHA required'}), /캡챠/);
@@ -13,6 +13,74 @@ test("authentication failures are distinguished from offline and loaded entries"
   assert.doesNotMatch(cameraFailureMessage({state:'setup_retry',reason:'Connection refused'}), /인증 오류/);
   assert.equal(cameraFailureMessage({state:'loaded'}), '');
   assert.doesNotMatch(cameraFailureMessage(null), /인증 오류/);
+});
+
+function previewFixture(entity = 'camera.fixture') {
+  const nodes = Object.fromEntries(['player','preview','refresh','stop','hint','image'].map(id => [id, {hidden:false, children:[], replaceChildren(...children) {this.children = children;}}]));
+  const card = Object.create(IptimeCameraPreview.prototype);
+  Object.assign(card, {_generation:0, _visible:true, isConnected:true, _config:{entity},
+    _hass:{states:{},callWS:async ({path}) => ({path})}, _el:id => nodes[id]});
+  previewPlayback.cards.add(card);
+  return {card,nodes};
+}
+
+async function previewEnvironment(run) {
+  const oldWindow=globalThis.window, oldDocument=globalThis.document, oldFetch=globalThis.fetch;
+  globalThis.document={hidden:false};
+  globalThis.window={loadCardHelpers:async()=>({createCardElement:config=>({config})})};
+  let requests=0;
+  globalThis.fetch=async()=>{requests++;return {ok:true,blob:async()=>new Blob(['fixture'])};};
+  try {await run(()=>requests);}
+  finally {
+    for (const card of previewPlayback.cards) {card._suspend();card._clearImage();}
+    previewPlayback.cards.clear();previewPlayback.active=null;
+    globalThis.window=oldWindow;globalThis.document=oldDocument;globalThis.fetch=oldFetch;
+  }
+}
+
+test('previews capture once, never create live players and do not poll on HA updates', async()=>{
+  await previewEnvironment(async requests=>{
+    const {card,nodes}=previewFixture();await card._loadPreview();await card._loadPreview();
+    assert.equal(requests(),1);assert.equal(nodes.player.children.length,0);assert.ok(card._imageUrl);
+    await card._loadPreview(true);assert.equal(requests(),2);
+  });
+});
+
+test('only the clicked camera is live; competing previews and refresh requests stop',async()=>{
+  await previewEnvironment(async requests=>{
+    const a=previewFixture('camera.a'), b=previewFixture('camera.b');
+    await a.card._startVideo();assert.equal(a.nodes.player.children[0].config.entity,'camera.a');
+    await b.card._loadPreview(true);assert.equal(requests(),0);
+    await b.card._startVideo();assert.equal(a.nodes.player.children.length,0);assert.equal(a.card._live,false);
+    assert.equal(b.nodes.player.children[0].config.entity,'camera.b');
+    b.card._visible=false;b.card._suspend();assert.equal(b.nodes.player.children.length,0);assert.equal(previewPlayback.active,null);
+    b.card._visible=true;await b.card._loadPreview();assert.equal(b.nodes.player.children.length,0);
+  });
+});
+
+test('hidden and offscreen previews do not request images or live streams',async()=>{
+  await previewEnvironment(async requests=>{
+    const {card,nodes}=previewFixture();card._visible=false;await card._loadPreview();await card._startVideo();
+    card._visible=true;document.hidden=true;await card._loadPreview();await card._startVideo();
+    assert.equal(requests(),0);assert.equal(nodes.player.children.length,0);
+  });
+});
+
+test('late helper resolution cannot revive an offscreen or deselected stream',async()=>{
+  await previewEnvironment(async()=>{
+    let resolve;window.loadCardHelpers=()=>new Promise(r=>{resolve=r;});
+    const {card,nodes}=previewFixture();const pending=card._startVideo();card._visible=false;card._suspend();
+    resolve({createCardElement:config=>({config})});await pending;
+    assert.equal(nodes.player.children.length,0);assert.equal(card._live,false);
+  });
+});
+
+test('starting live playback invalidates a pending signed snapshot before fetching',async()=>{
+  await previewEnvironment(async requests=>{
+    let resolve;const {card}=previewFixture();card._hass.callWS=()=>new Promise(r=>{resolve=r;});
+    const pending=card._loadPreview();await new Promise(r=>setImmediate(r));await card._startVideo();
+    resolve({path:'/fixture'});await pending;assert.equal(requests(),0);
+  });
 });
 
 test("PCM is signed 16-bit little-endian with no WAV header", () => {
@@ -84,7 +152,7 @@ test("leaving the card while permission is pending stops the late microphone str
   }
 });
 
-test("initial camera render uses a finite generation and attaches HA live card", async () => {
+test("initial camera render attaches an on-demand preview rather than live video", async () => {
   const oldWindow = globalThis.window;
   const attached = [];
   const container = { replaceChildren() {}, append(card) { attached.push(card); } };
@@ -97,7 +165,8 @@ test("initial camera render uses a finite generation and attaches HA live card",
       _el: () => container, _updatePTZ() {}, _updateVoice() {}, isConnected: true, _hass: {} });
     await card._showCamera();
     assert.equal(attached.length, 1);
-    assert.equal(attached[0].config.camera_view, "live");
+    assert.equal(attached[0].config.type, "custom:iptime-camera-preview");
+    assert.equal(attached[0].config.camera_view, undefined);
     assert.equal(attached[0].config.entity, "camera.fixture");
     assert.equal(attached[0].hass, card._hass);
   } finally {
