@@ -4,7 +4,14 @@ import { readFile } from "node:fs/promises";
 
 // Load the browser module without requiring a repo-wide Node package configuration.
 const source = await readFile(new URL("../custom_components/iptime_cam/frontend/iptime-camera-card.js", import.meta.url), "utf8");
-const { encodePcm16, bytesToBase64, MAX_VOICE_SECONDS, VOICE_RATE, IptimeCameraCard } = await import(`data:text/javascript;base64,${Buffer.from(source).toString("base64")}`);
+const { encodePcm16, bytesToBase64, MAX_VOICE_SECONDS, VOICE_RATE, IptimeCameraCard, cameraFailureMessage } = await import(`data:text/javascript;base64,${Buffer.from(source).toString("base64")}`);
+
+test("authentication failures are distinguished from offline and loaded entries", () => {
+  assert.match(cameraFailureMessage({state:'setup_error',reason:'Camera authentication failed'}), /인증 오류/);
+  assert.doesNotMatch(cameraFailureMessage({state:'setup_retry',reason:'Connection refused'}), /인증 오류/);
+  assert.equal(cameraFailureMessage({state:'loaded'}), '');
+  assert.doesNotMatch(cameraFailureMessage(null), /인증 오류/);
+});
 
 test("PCM is signed 16-bit little-endian with no WAV header", () => {
   const bytes = encodePcm16(new Float32Array([-1, -0.5, 0, 0.5, 1]));

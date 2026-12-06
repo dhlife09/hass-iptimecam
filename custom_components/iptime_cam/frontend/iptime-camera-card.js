@@ -2,6 +2,53 @@
 export const VOICE_RATE = 8000;
 export const MAX_VOICE_SECONDS = 10;
 
+export function cameraFailureMessage(entry) {
+  if (entry?.state === "loaded") return "";
+  if (entry?.reason === "Camera authentication failed" || entry?.reason === "invalid_auth") {
+    return "카메라 인증 오류: 아이디 또는 비밀번호를 확인하세요. 설정 → 기기 및 서비스 → ipTIME Camera Local → 해당 카메라의 재구성에서 계정 정보를 변경할 수 있습니다.";
+  }
+  return "카메라에 연결할 수 없습니다. 전원·네트워크와 통합 상태를 확인하세요.";
+}
+
+export class IptimeCameraStatus extends (globalThis.HTMLElement || class {}) {
+  constructor() { super(); this.attachShadow({ mode: "open" }); }
+  setConfig(config) {
+    if (!config.entity) throw new Error("카메라 entity가 필요합니다.");
+    this._config = config;
+    this.shadowRoot.innerHTML = '<ha-card><p role="status" style="padding:16px;margin:0"></p></ha-card>';
+    this._refresh();
+  }
+  set hass(hass) { this._hass = hass; this._refresh(); }
+  connectedCallback() { this._refresh(); this._timer = setInterval(() => this._refresh(true), 30000); }
+  disconnectedCallback() { clearInterval(this._timer); }
+  getCardSize() { return 1; }
+  async _refresh(force = false) {
+    if (!this.isConnected || !this._hass || !this._config || this._busy) return;
+    const state = this._hass.states[this._config.entity]?.state;
+    if (!force && this._seen === state) return;
+    this._seen = state; this._busy = true;
+    const text = this.shadowRoot.querySelector('p');
+    const unavailable = !state || state === 'unavailable' || state === 'unknown';
+    this.hidden = !unavailable;
+    if (!unavailable) { this._busy = false; return; }
+    text.textContent = cameraFailureMessage(null);
+    try {
+      if (this._hass.user?.is_admin) {
+        const registry = await this._hass.callWS({type:'config/entity_registry/list'});
+        const id = registry.find(e => e.entity_id === this._config.entity)?.config_entry_id;
+        const entries = await this._hass.callWS({type:'config_entries/get'});
+        const entry = entries.find(e => e.entry_id === id);
+        text.textContent = cameraFailureMessage(entry) || cameraFailureMessage(null);
+      }
+    } catch { /* Non-admins and unavailable APIs retain the generic message. */ }
+    finally { this._busy = false; }
+  }
+}
+
+if (globalThis.customElements && !customElements.get('iptime-camera-status')) {
+  customElements.define('iptime-camera-status', IptimeCameraStatus);
+}
+
 export function encodePcm16(samples) {
   const count = Math.min(samples.length, VOICE_RATE * MAX_VOICE_SECONDS);
   const bytes = new Uint8Array(count * 2);
