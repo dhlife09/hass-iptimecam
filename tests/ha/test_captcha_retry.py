@@ -9,7 +9,14 @@ from homeassistant.helpers.update_coordinator import UpdateFailed
 from custom_components.iptime_cam import async_setup_entry
 from custom_components.iptime_cam.client import AuthenticationError, CaptchaRequired
 from custom_components.iptime_cam.coordinator import CameraCoordinator
-from .test_integration import DATA, DOMAIN, INFO, MockConfigEntry
+from custom_components.iptime_cam.const import DOMAIN
+try:
+    from pytest_homeassistant.common import MockConfigEntry
+except ModuleNotFoundError:
+    from pytest_homeassistant_custom_component.common import MockConfigEntry
+
+DATA = {"host": "192.0.2.20", "username": "owner", "password": "fixture"}
+INFO = {"model": "C200", "name": "Test camera"}
 
 
 @pytest.mark.parametrize("error,expected", [
