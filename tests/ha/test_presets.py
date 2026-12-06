@@ -29,6 +29,7 @@ async def preset_camera(hass):
         client.info = AsyncMock(return_value={"model": "C200", "name": "Fixture"})
         client.settings = AsyncMock(return_value={"speaker_volume": 0, "microphone_volume": 0, "night_vision": "auto"})
         client.motion_settings = AsyncMock(return_value={"enabled": False, "blocks": "1"})
+        client.motion_events = AsyncMock(return_value=())
         client.ptz_supported = AsyncMock(return_value=True)
         client.ptz_position = AsyncMock(return_value={"x": 183, "y": 30})
         client.move_to = AsyncMock()

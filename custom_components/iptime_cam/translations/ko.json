@@ -324,6 +324,11 @@
           "sched": "예약"
         }
       }
+    },
+    "binary_sensor": {
+      "motion": {
+        "name": "움직임 감지"
+      }
     }
   }
 }

@@ -5,6 +5,7 @@ No cloud discovery, DDNS registration, UPnP, or firmware modification is used.
 from __future__ import annotations
 
 import asyncio
+from datetime import datetime
 import ipaddress
 import json
 import re
@@ -323,6 +324,29 @@ class CameraClient:
         # Both models return "ok" for the app-compatible multipart format.
         # Empty HTTP 200 can mean the firmware ignored malformed form fields.
         self._check_ok(body)
+
+    async def motion_events(self) -> tuple[str, ...]:
+        """Read retained local motion occurrences without relying on camera clock order."""
+        raw = await self._get(tmenu="record_event", smenu="event", act="meventlog",
+                              lastlog="1970-01-01_00:00:00")
+        rows = raw.get("meventlog")
+        if not isinstance(rows, list):
+            raise CameraError("Camera motion event response is unsupported")
+        events = set()
+        for row in rows:
+            if not isinstance(row, dict) or not isinstance(row.get("mevent"), str):
+                raise CameraError("Camera motion event response is unsupported")
+            value = row["mevent"]
+            if value == "null":
+                continue
+            if not re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}_[0-9]{2}:[0-9]{2}:[0-9]{2}", value):
+                raise CameraError("Camera motion event timestamp is invalid")
+            try:
+                datetime.strptime(value, "%Y-%m-%d_%H:%M:%S")
+            except ValueError:
+                raise CameraError("Camera motion event timestamp is invalid") from None
+            events.add(value)
+        return tuple(sorted(events))
 
     async def motion_settings(self) -> dict[str, Any]:
         """Read detection configuration, not a live motion event."""

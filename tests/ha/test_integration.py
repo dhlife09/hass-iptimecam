@@ -104,10 +104,13 @@ async def test_entities_and_unload(hass, has_ptz):
         client.set_settings = AsyncMock()
         client.motion_settings = AsyncMock(return_value={"enabled": False, "blocks": "1"})
         client.set_motion_detection = AsyncMock()
+        client.motion_events = AsyncMock(return_value=())
         client.stream_url.return_value = "rtsp://192.0.2.20:554/stream_ch00_0"
         assert await hass.config_entries.async_setup(entry.entry_id)
         await hass.async_block_till_done()
         assert len(hass.states.async_all("camera")) == 1
+        assert len(hass.states.async_all("binary_sensor")) == 1
+        assert hass.states.async_all("binary_sensor")[0].state == "off"
         camera_id = hass.states.async_all("camera")[0].entity_id
         for service, enabled in (("enable_motion_detection", True), ("disable_motion_detection", False)):
             await hass.services.async_call("camera", service, {"entity_id": camera_id}, blocking=True)

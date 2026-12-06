@@ -1,13 +1,23 @@
 {
   "domain": "iptime_cam",
   "name": "ipTIME Camera Local",
-  "codeowners": ["@dhlife09"],
+  "codeowners": [
+    "@dhlife09"
+  ],
   "config_flow": true,
-  "dependencies": ["ffmpeg", "http", "stream", "websocket_api", "frontend"],
+  "dependencies": [
+    "ffmpeg",
+    "http",
+    "stream",
+    "websocket_api",
+    "frontend"
+  ],
   "documentation": "https://github.com/dhlife09/hass-iptimecam",
   "integration_type": "device",
   "iot_class": "local_polling",
   "issue_tracker": "https://github.com/dhlife09/hass-iptimecam/issues",
-  "requirements": ["segno==1.6.6"],
-  "version": "0.2.4"
+  "requirements": [
+    "segno==1.6.6"
+  ],
+  "version": "0.2.5"
 }
