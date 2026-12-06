@@ -54,13 +54,14 @@ async def test_existing_core_or_third_party_feature_filter_is_untouched(hass):
     assert await async_setup_component(hass, "camera", {})
     custom = {
         "name": "Power control", "description": "Existing description",
-        "target": {"entity": {"domain": "camera", "supported_features": [[1, 2]]}},
+        "target": {"entity": {"domain": "camera", "supported_features": [["camera.CameraEntityFeature.ON_OFF", "camera.CameraEntityFeature.STREAM"]]}},
         "fields": {"example": {"description": "Existing field"}},
     }
     async_set_service_schema(hass, "camera", "turn_on", custom)
+    before = deepcopy((await async_get_all_descriptions(hass))["camera"]["turn_on"])
     await async_apply_camera_power_target_filter(hass)
     await async_restore_camera_power_target_filter(hass)
-    assert (await async_get_all_descriptions(hass))["camera"]["turn_on"] == custom
+    assert (await async_get_all_descriptions(hass))["camera"]["turn_on"] == before
 
 
 async def test_unload_does_not_overwrite_subsequent_schema_changes(hass):

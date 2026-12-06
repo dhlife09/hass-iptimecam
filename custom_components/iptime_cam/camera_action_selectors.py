@@ -36,10 +36,21 @@ async def async_apply_camera_power_target_filter(hass):
         description = deepcopy(original)
         modified = description["target"]["entity"]
         for entity in modified if isinstance(modified, list) else [modified]:
-            entity["supported_features"] = [int(CameraEntityFeature.ON_OFF)]
+            entity["supported_features"] = ["camera.CameraEntityFeature.ON_OFF"]
         async_set_service_schema(hass, "camera", service, description)
         # The helper normalizes absent names/descriptions to empty strings.
         current = (await async_get_all_descriptions(hass))["camera"][service]
+        # Older HA stores dynamic schemas verbatim; newer HA validates enum
+        # names into numeric masks. Normalize only the older verbatim result.
+        current_entities = current.get("target", {}).get("entity", [])
+        current_filters = current_entities if isinstance(current_entities, list) else [current_entities]
+        if any(entity.get("supported_features") == ["camera.CameraEntityFeature.ON_OFF"] for entity in current_filters):
+            normalized = deepcopy(current)
+            targets = normalized["target"]["entity"]
+            for entity in targets if isinstance(targets, list) else [targets]:
+                entity["supported_features"] = [int(CameraEntityFeature.ON_OFF)]
+            async_set_service_schema(hass, "camera", service, normalized)
+            current = (await async_get_all_descriptions(hass))["camera"][service]
         saved[service] = {"original": deepcopy(original), "applied": deepcopy(current)}
 
 
