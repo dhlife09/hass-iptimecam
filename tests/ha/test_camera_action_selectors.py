@@ -69,9 +69,11 @@ async def test_unload_does_not_overwrite_subsequent_schema_changes(hass):
     await async_apply_camera_power_target_filter(hass)
     custom = deepcopy((await async_get_all_descriptions(hass))["camera"]["turn_off"])
     custom["description"] = "Changed after the ipTIME adjustment"
+    custom["target"]["entity"][0]["supported_features"] = ["camera.CameraEntityFeature.ON_OFF"]
     async_set_service_schema(hass, "camera", "turn_off", custom)
+    before = deepcopy((await async_get_all_descriptions(hass))["camera"]["turn_off"])
     await async_restore_camera_power_target_filter(hass)
-    assert (await async_get_all_descriptions(hass))["camera"]["turn_off"] == normalized(custom)
+    assert (await async_get_all_descriptions(hass))["camera"]["turn_off"] == before
 
 
 async def test_no_camera_services_is_a_noop(hass):
