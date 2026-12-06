@@ -7,6 +7,8 @@ from homeassistant.helpers.service import async_register_admin_service
 from .client import CameraError
 from .const import DOMAIN
 
+NIGHT_MODES = ("auto", "day", "night", "sched")
+
 
 def async_register_actions(hass):
     def camera(call):
@@ -34,6 +36,30 @@ def async_register_actions(hass):
                 vol.Range(min=0, max=10),
             ),
         }))
+
+    async def night_vision(call):
+        coordinator = camera(call)
+        try:
+            # Read the camera, not a potentially stale polling result, for toggles.
+            settings = await coordinator.client.settings()
+            current = settings.get("night_vision")
+            if current not in NIGHT_MODES:
+                raise HomeAssistantError("This camera does not expose night vision control")
+            mode = call.data.get("mode")
+            if call.service == "toggle_night_vision":
+                mode = "day" if current == "night" else "night"
+            await coordinator.client.set_settings({"night_vision": mode})
+        except (CameraError, OSError, TimeoutError) as err:
+            raise HomeAssistantError("Camera night vision update failed") from err
+        await coordinator.async_request_refresh()
+
+    async_register_admin_service(hass, DOMAIN, "set_night_vision", night_vision, vol.Schema({
+        vol.Required("entry_id"): str,
+        vol.Required("mode"): vol.In(NIGHT_MODES),
+    }))
+    async_register_admin_service(hass, DOMAIN, "toggle_night_vision", night_vision, vol.Schema({
+        vol.Required("entry_id"): str,
+    }))
 
     async def snapshot(call):
         coordinator = camera(call)

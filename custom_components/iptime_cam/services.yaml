@@ -130,3 +130,29 @@ snapshot:
       example: /config/snapshots/camera.jpg
       selector:
         text: null
+
+set_night_vision:
+  name: Set night vision mode
+  description: Select automatic, day, night or the schedule already stored on the camera.
+  fields:
+    entry_id:
+      required: true
+      selector:
+        config_entry:
+          integration: iptime_cam
+    mode:
+      required: true
+      selector:
+        select:
+          options: [auto, day, night, sched]
+          translation_key: night_vision_mode
+
+toggle_night_vision:
+  name: Toggle night vision
+  description: Change night to day; change day, automatic or scheduled mode to night. Use Set night vision mode to restore automatic or scheduled operation.
+  fields:
+    entry_id:
+      required: true
+      selector:
+        config_entry:
+          integration: iptime_cam

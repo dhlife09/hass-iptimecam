@@ -18,12 +18,50 @@ from custom_components.iptime_cam.const import DOMAIN
 def action_camera(hass):
     coordinator = SimpleNamespace(
         data={"settings": {"microphone_volume": 0, "speaker_volume": 4}},
-        client=SimpleNamespace(set_settings=AsyncMock()),
+        client=SimpleNamespace(set_settings=AsyncMock(), settings=AsyncMock()),
         async_request_refresh=AsyncMock(), camera_entity="camera.fixture",
     )
     hass.data[DOMAIN] = {"fixture": coordinator}
     async_register_actions(hass)
     return coordinator
+
+
+@pytest.mark.parametrize("current,expected", [
+    ("night", "day"), ("day", "night"), ("auto", "night"), ("sched", "night"),
+])
+async def test_night_toggle_reads_live_mode(hass, action_camera, current, expected):
+    action_camera.data["settings"]["night_vision"] = "night"  # Deliberately stale.
+    action_camera.client.settings.return_value = {"night_vision": current}
+    await hass.services.async_call(DOMAIN, "toggle_night_vision", {"entry_id": "fixture"}, blocking=True)
+    action_camera.client.set_settings.assert_awaited_once_with({"night_vision": expected})
+    action_camera.async_request_refresh.assert_awaited_once()
+
+
+@pytest.mark.parametrize("mode", ["auto", "day", "night", "sched"])
+async def test_night_mode_selection(hass, action_camera, mode):
+    action_camera.client.settings.return_value = {"night_vision": "auto"}
+    await hass.services.async_call(DOMAIN, "set_night_vision", {
+        "entry_id": "fixture", "mode": mode,
+    }, blocking=True)
+    action_camera.client.set_settings.assert_awaited_once_with({"night_vision": mode})
+
+
+async def test_night_unsupported_and_read_error_do_not_write(hass, action_camera):
+    action_camera.client.settings.return_value = {"night_vision": None}
+    with pytest.raises(HomeAssistantError, match="does not expose"):
+        await hass.services.async_call(DOMAIN, "toggle_night_vision", {"entry_id": "fixture"}, blocking=True)
+    action_camera.client.settings.side_effect = CameraError("fixture")
+    with pytest.raises(HomeAssistantError, match="night vision update failed"):
+        await hass.services.async_call(DOMAIN, "toggle_night_vision", {"entry_id": "fixture"}, blocking=True)
+    action_camera.client.set_settings.assert_not_awaited()
+
+
+async def test_invalid_night_mode_rejected(hass, action_camera):
+    with pytest.raises(vol.Invalid):
+        await hass.services.async_call(DOMAIN, "set_night_vision", {
+            "entry_id": "fixture", "mode": "invalid",
+        }, blocking=True)
+    action_camera.client.settings.assert_not_awaited()
 
 
 @pytest.mark.parametrize("key", ["microphone_volume", "speaker_volume"])
