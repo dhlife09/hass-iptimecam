@@ -78,3 +78,18 @@ async def test_options_add_and_edit_keep_preset_identity(hass, preset_camera):
     await hass.async_block_till_done()
     assert entry.options["presets"] == [{"id": "window", "name": "Window adjusted", "x": 170, "y": 25}]
     client.move_to.assert_not_awaited()
+
+
+async def test_action_selector_lists_names_and_refreshes_after_edit(hass, preset_camera):
+    from homeassistant.helpers.service import async_get_all_descriptions
+    from custom_components.iptime_cam.preset_selectors import async_refresh_preset_selectors
+    entry, _ = preset_camera
+    descriptions = await async_get_all_descriptions(hass)
+    for service in ('move_to_preset', 'save_preset', 'delete_preset'):
+        options = descriptions[DOMAIN][service]['fields']['preset_id']['selector']['select']['options']
+        assert options == [{'value': 'window', 'label': 'Fixture / Window'}]
+    hass.config_entries.async_update_entry(entry, options={'presets': [{**PRESET, 'name': 'Renamed'}]})
+    await hass.async_block_till_done()
+    await async_refresh_preset_selectors(hass)
+    descriptions = await async_get_all_descriptions(hass)
+    assert descriptions[DOMAIN]['move_to_preset']['fields']['preset_id']['selector']['select']['options'] == [{'value': 'window', 'label': 'Fixture / Renamed'}]

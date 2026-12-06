@@ -156,8 +156,7 @@
       "description": "Send a discrete direction or center command to a PTZ-capable camera.",
       "fields": {
         "entry_id": {
-          "name": "Entry id",
-          "description": "Select the camera integration entry."
+          "name": "Entry id"
         },
         "direction": {
           "name": "Direction",
@@ -170,12 +169,11 @@
       "description": "Move to a named coordinate preset saved in Home Assistant.",
       "fields": {
         "entry_id": {
-          "name": "Entry id",
-          "description": "Select the camera integration entry."
+          "name": "Entry id"
         },
         "preset_id": {
-          "name": "Preset id",
-          "description": "For preset_id, inspect the preset button attributes in Developer tools → States."
+          "name": "Preset",
+          "description": "Choose a preset belonging to the selected camera."
         }
       }
     },
@@ -184,16 +182,15 @@
       "description": "Save coordinates or the current camera position. An existing preset ID updates that preset.",
       "fields": {
         "entry_id": {
-          "name": "Entry id",
-          "description": "Select the camera integration entry."
+          "name": "Entry id"
         },
         "name": {
           "name": "Name",
           "description": "name"
         },
         "preset_id": {
-          "name": "Preset id",
-          "description": "For preset_id, inspect the preset button attributes in Developer tools → States."
+          "name": "Preset",
+          "description": "Choose a preset belonging to the selected camera."
         },
         "capture_current": {
           "name": "Capture current",
@@ -214,12 +211,11 @@
       "description": "Remove a preset from Home Assistant without moving the camera.",
       "fields": {
         "entry_id": {
-          "name": "Entry id",
-          "description": "Select the camera integration entry."
+          "name": "Entry id"
         },
         "preset_id": {
-          "name": "Preset id",
-          "description": "For preset_id, inspect the preset button attributes in Developer tools → States."
+          "name": "Preset",
+          "description": "Choose a preset belonging to the selected camera."
         }
       }
     }
