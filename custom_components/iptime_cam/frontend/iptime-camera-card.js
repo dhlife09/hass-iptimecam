@@ -4,8 +4,9 @@ export const MAX_VOICE_SECONDS = 10;
 
 // One live player per document; inactive previews never poll for images.
 export const previewPlayback = {
-  cards: new Set(), active: null,
+  cards: new Set(), controls: new Set(), active: null,
   claim(card) {
+    this.closeWatch?.();
     this.active = card;
     for (const other of this.cards) {
       other._cancelPreview();
@@ -13,6 +14,33 @@ export const previewPlayback = {
     }
   },
   release(card) { if (this.active === card) this.active = null; },
+  openLarge(source, entity) {
+    if (!source.isConnected || document.hidden || !entity?.startsWith('camera.')) return;
+    // Hand off to HA's camera dialog, which has sound and fullscreen controls.
+    // Tear down the inline player before HA creates its own stream.
+    this.claim(null);
+    for (const card of this.controls) {
+      if (card._entry()?.camera_entity === entity && (card._listening || card._listenBusy)) {
+        card._stopListening();
+      }
+    }
+    // A state update during the dialog must not restart cancelled stills.
+    const close = event => {
+      if (event?.type === 'dialog-closed' && event.detail?.dialog !== 'ha-more-info-dialog') return;
+      window.removeEventListener('dialog-closed', close, true);
+      window.removeEventListener('pagehide', close);
+      this.closeWatch = null;
+      if (event?.type === 'dialog-closed') {
+        for (const card of this.cards) card._loadPreview();
+      }
+    };
+    this.closeWatch = close;
+    window.addEventListener('dialog-closed', close, true);
+    window.addEventListener('pagehide', close);
+    source.dispatchEvent(new CustomEvent('hass-more-info', {
+      detail: {entityId: entity, large: true}, bubbles: true, composed: true,
+    }));
+  },
 };
 let previewQueue = Promise.resolve();
 
@@ -31,13 +59,23 @@ export class IptimeCameraPreview extends (globalThis.HTMLElement || class {}) {
       :host{display:block}ha-card{overflow:hidden}button{font:inherit;cursor:pointer;color:var(--primary-text-color);background:var(--card-background-color);border:0;min-height:44px}
       .preview{display:block;position:relative;width:100%;aspect-ratio:16/9;padding:0;background:#20242a;color:white;overflow:hidden}
       img{width:100%;height:100%;object-fit:contain}.label{position:absolute;inset:auto 0 0;padding:12px;background:#0009}
-      footer{display:flex;align-items:center;justify-content:space-between;padding:4px 12px;gap:8px}.hint{font-size:12px;color:var(--secondary-text-color)}[hidden]{display:none!important}
+      footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:8px 12px;gap:4px 8px}
+      footer button{font-size:14px;padding:0 8px;border-radius:10px;word-break:keep-all}
+      #large{display:inline-flex;align-items:center;justify-content:center;gap:5px;color:var(--primary-color,#1976d2);font-weight:600;background:color-mix(in srgb,currentColor 10%,transparent)}
+      #large ha-icon{--mdc-icon-size:20px}
+      .hint{flex-basis:100%;font-size:12px;color:var(--secondary-text-color)}[hidden]{display:none!important}
       button:focus-visible{outline:3px solid var(--primary-color);outline-offset:-3px}
     </style><ha-card><button class="preview" id="preview" aria-label="실시간 영상 보기"><img id="image" alt="카메라 정지 화면" hidden><span class="label" id="label"></span></button>
-      <div id="player" hidden></div><footer><span id="hint" class="hint" role="status"></span><button id="refresh">정지 화면 새로고침</button><button id="stop" hidden>영상 종료</button></footer></ha-card>`;
+      <div id="player" hidden></div>
+      <footer>
+        <span id="hint" class="hint" role="status"></span>
+        <button id="refresh">정지 화면 새로고침</button><button id="stop" hidden>영상 종료</button>
+        <button id="large" aria-haspopup="dialog"><ha-icon icon="mdi:fullscreen" aria-hidden="true"></ha-icon>큰 화면 · 소리</button>
+      </footer></ha-card>`;
     this._el('preview').onclick = () => this._startVideo();
     this._el('refresh').onclick = () => this._loadPreview(true);
     this._el('stop').onclick = () => this._stopVideo();
+    this._el('large').onclick = () => previewPlayback.openLarge(this, this._config.entity);
     this._updateLabel(); this._loadPreview();
   }
   set hass(hass) { this._hass = hass; if (this._player) this._player.hass = hass; this._updateLabel(); this._loadPreview(); }
@@ -64,32 +102,39 @@ export class IptimeCameraPreview extends (globalThis.HTMLElement || class {}) {
     window.removeEventListener('pagehide', this._onHide);
     previewPlayback.cards.delete(this); this._clearImage();
   }
-  _canPreview() { return this.isConnected && this._visible && !document.hidden && !previewPlayback.active; }
+  _canPreview() { return this.isConnected && this._visible && !document.hidden && !previewPlayback.active && !previewPlayback.closeWatch; }
   _cancelPreview() { ++this._generation; this._abort?.abort(); this._abort = null; this._pending = false; }
   _clearImage() { if (this._imageUrl) URL.revokeObjectURL(this._imageUrl); this._imageUrl = null; }
   _suspend() { this._cancelPreview(); this._stopVideo(); }
   async _loadPreview(force = false) {
+    if (force) previewPlayback.closeWatch?.();
     if (!this._hass || !this._config || !this._canPreview() || this._pending || (this._imageUrl && !force) || (this._failed && !force)) return;
     const generation = ++this._generation;
     const entity = this._config.entity;
     this._pending = true; this._failed = false;
-    this._el('hint').textContent = '정지 화면을 불러오는 중…';
+    this._el('hint').textContent = '정지 화면 대기 중 · 눌러서 실시간 보기';
     // Serial capture avoids simultaneous FFmpeg still-image processes on small hosts.
     const job = previewQueue.catch(() => {}).then(async () => {
       if (generation !== this._generation || !this._canPreview()) return;
-      this._abort = new AbortController();
-      const controller = this._abort;
-      const timeout = setTimeout(() => controller.abort(), 20000);
+      this._el('hint').textContent = '정지 화면을 불러오는 중…';
+      const controller = this._abort = new AbortController();
+      const {signal} = controller;
+      // HA allows 10 s for the still itself. Bound the entire operation,
+      // including any auth refresh before the HTTP request starts.
+      const timeout = setTimeout(() => controller.abort(), 12000);
       try {
-      const result = await this._hass.callWS({type:'auth/sign_path', path:`/api/camera_proxy/${encodeURIComponent(entity)}`, expires:30});
-      if (generation !== this._generation || !this._canPreview()) return;
-      const response = await fetch(this._hass.hassUrl ? this._hass.hassUrl(result.path) : result.path, {signal:controller.signal, cache:'no-store'});
-      if (!response.ok) throw new Error('Snapshot failed');
-      const blob = await response.blob();
-      if (generation !== this._generation || !this._canPreview()) return;
-      this._clearImage(); this._imageUrl = URL.createObjectURL(blob);
-      this._el('image').src = this._imageUrl; this._el('image').hidden = false;
-      this._el('hint').textContent = `정지 화면 · ${new Date().toLocaleTimeString()} · 자동 갱신 안 함`;
+        const cancelled = new Promise((_, reject) => {
+          signal.addEventListener('abort', () => reject(signal.reason), {once: true});
+        });
+        const path = `/api/camera_proxy/${encodeURIComponent(entity)}`;
+        const request = this._hass.fetchWithAuth(path, {signal, cache: 'no-store'});
+        const response = await Promise.race([request, cancelled]);
+        if (!response.ok) throw new Error('Snapshot failed');
+        const blob = await Promise.race([response.blob(), cancelled]);
+        if (generation !== this._generation || !this._canPreview()) return;
+        this._clearImage(); this._imageUrl = URL.createObjectURL(blob);
+        this._el('image').src = this._imageUrl; this._el('image').hidden = false;
+        this._el('hint').textContent = `정지 화면 · ${new Date().toLocaleTimeString()} · 자동 갱신 안 함`;
       } finally { clearTimeout(timeout); }
     });
     previewQueue = job;
@@ -108,9 +153,13 @@ export class IptimeCameraPreview extends (globalThis.HTMLElement || class {}) {
     try {
       const helpers = await window.loadCardHelpers();
       if (generation !== this._generation || !this._live || !this.isConnected || !this._visible || document.hidden || previewPlayback.active !== this) return;
-      const player = helpers.createCardElement({type:'picture-entity',entity:this._config.entity,camera_view:'live',show_name:false,show_state:false,tap_action:{action:'none'},hold_action:{action:'none'}});
+      const player = helpers.createCardElement({type:'picture-entity',entity:this._config.entity,camera_view:'live',show_name:false,show_state:false,tap_action:{action:'more-info'},hold_action:{action:'none'}});
+      player.addEventListener('hass-more-info', event => {
+        event.stopPropagation();
+        if (this._player === player) previewPlayback.openLarge(this, this._config.entity);
+      });
       player.hass = this._hass; this._el('player').replaceChildren(player); this._player = player;
-      this._el('hint').textContent = '실시간 재생 · 화면 밖으로 이동하면 종료';
+      this._el('hint').textContent = '영상을 누르면 큰 화면에서 소리와 함께 볼 수 있습니다.';
     } catch { if (generation === this._generation) { this._stopVideo(); this._el('hint').textContent = '영상을 불러오지 못했습니다. 다시 눌러주세요.'; } }
   }
   _stopVideo() {
@@ -274,6 +323,7 @@ export class IptimeCameraCard extends (globalThis.HTMLElement || class {}) {
   }
 
   connectedCallback() {
+    previewPlayback.controls.add(this);
     window.addEventListener("pagehide", this._onPageHide);
     document.addEventListener('visibilitychange', this._onVisibility);
     if (globalThis.IntersectionObserver) {
@@ -286,6 +336,7 @@ export class IptimeCameraCard extends (globalThis.HTMLElement || class {}) {
   }
 
   disconnectedCallback() {
+    previewPlayback.controls.delete(this);
     window.removeEventListener("pagehide", this._onPageHide);
     document.removeEventListener('visibilitychange', this._onVisibility);
     this._visibilityObserver?.disconnect();
@@ -333,7 +384,7 @@ export class IptimeCameraCard extends (globalThis.HTMLElement || class {}) {
       <section id="camera-panel" class="body">
         <label>카메라<select id="camera-select" aria-label="카메라 선택"></select></label>
         <div id="stream"></div>
-        <div class="actions"><button id="listen">현장 소리 듣기</button></div>
+        <div class="actions"><button id="listen">현장 소리 듣기</button><button id="large" aria-haspopup="dialog" hidden>큰 화면 · 소리</button></div>
         <audio id="listen-audio" controls preload="none" hidden aria-label="카메라 현장 소리"></audio>
         <p id="listen-hint" class="hint">소리 듣기를 켠 동안 카메라 오디오를 재생합니다.</p>
         <div class="ptz" role="group" aria-label="카메라 방향 조절">
@@ -357,6 +408,7 @@ export class IptimeCameraCard extends (globalThis.HTMLElement || class {}) {
     for (const button of this.shadowRoot.querySelectorAll("[data-direction]")) button.onclick = () => this._ptz(button.dataset.direction);
     this._el("record").onclick = () => this._recording ? this._stopRecording() : this._startRecording();
     this._el("listen").onclick = () => this._listening || this._listenBusy ? this._stopListening() : this._startListening();
+    this._el("large").onclick = () => previewPlayback.openLarge(this, this._entry()?.camera_entity);
     this._el("send-voice").onclick = () => this._sendVoice();
     this._el("discard").onclick = () => { this._voice = null; this._updateVoice(); this._status("녹음을 지웠습니다."); };
     this._fillEntries();
@@ -412,6 +464,8 @@ export class IptimeCameraCard extends (globalThis.HTMLElement || class {}) {
   _updateVoice() {
     if (!this._el("record")) return;
     const available = !!this._entry();
+    this._el("large").hidden = this._config?.show_video !== false;
+    this._el("large").disabled = !this._entry()?.camera_entity || !!this._recording || !!this._starting;
     this._el("listen").disabled = !available || !!this._recording || !!this._starting;
     this._el("record").disabled = !available || !!this._starting || !!this._voiceBusy || !!this._sending;
     this._el("record").textContent = this._recording ? "녹음 마치기" : "마이크 녹음";

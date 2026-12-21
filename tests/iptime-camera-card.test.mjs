@@ -6,6 +6,43 @@ import { readFile } from "node:fs/promises";
 const source = await readFile(new URL("../custom_components/iptime_cam/frontend/iptime-camera-card.js", import.meta.url), "utf8");
 const { encodePcm16, bytesToBase64, MAX_VOICE_SECONDS, VOICE_RATE, IptimeCameraCard, IptimeCameraPreview, previewPlayback, cameraFailureMessage } = await import(`data:text/javascript;base64,${Buffer.from(source).toString("base64")}`);
 
+test("a missing card module recovers on reconnect and a late primary cannot register twice", async t => {
+  t.mock.timers.enable({apis: ["setTimeout"]});
+  const old = ["window", "navigator", "customElements"].map(key =>
+    [key, Object.getOwnPropertyDescriptor(globalThis, key)]);
+  t.after(() => {
+    for (const [key, descriptor] of old) {
+      if (descriptor) Object.defineProperty(globalThis, key, descriptor);
+      else delete globalThis[key];
+    }
+  });
+  globalThis.window = new EventTarget();
+  Object.defineProperty(globalThis, "navigator", {configurable: true, value: {onLine: false}});
+  const tags = ["iptime-camera-preview", "iptime-camera-status", "iptime-camera-card"];
+  const pending = new Map(tags.map(tag => [tag, Promise.withResolvers()]));
+  const registered = new Map();
+  globalThis.customElements = {
+    get: tag => registered.get(tag),
+    whenDefined: tag => pending.get(tag).promise,
+    define(tag, ctor) {
+      assert.ok(!registered.has(tag));
+      registered.set(tag, ctor);
+      pending.get(tag).resolve(ctor);
+    },
+  };
+  await import("../custom_components/iptime_cam/frontend/iptime-camera-recovery.js");
+  t.mock.timers.tick(4000);
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(registered.size, 0);
+  navigator.onLine = true;
+  window.dispatchEvent(new Event("online"));
+  await Promise.all(tags.map(tag => customElements.whenDefined(tag)));
+  const recovered = new Map(registered);
+  await import("../custom_components/iptime_cam/frontend/iptime-camera-card.js");
+  assert.deepEqual(registered, recovered);
+  assert.equal(window.customCards.length, 1);
+});
+
 test("authentication failures are distinguished from offline and loaded entries", () => {
   assert.match(cameraFailureMessage({state:'setup_retry',reason:'Camera CAPTCHA required'}), /캡챠/);
   assert.match(cameraFailureMessage({reason:'captcha_required'}), /자동으로/);
@@ -19,7 +56,7 @@ function previewFixture(entity = 'camera.fixture') {
   const nodes = Object.fromEntries(['player','preview','refresh','stop','hint','image'].map(id => [id, {hidden:false, children:[], replaceChildren(...children) {this.children = children;}}]));
   const card = Object.create(IptimeCameraPreview.prototype);
   Object.assign(card, {_generation:0, _visible:true, isConnected:true, _config:{entity},
-    _hass:{states:{},callWS:async ({path}) => ({path})}, _el:id => nodes[id]});
+    _hass:{states:{},fetchWithAuth:(path, options) => fetch(path, options)}, _el:id => nodes[id]});
   previewPlayback.cards.add(card);
   return {card,nodes};
 }
@@ -27,13 +64,15 @@ function previewFixture(entity = 'camera.fixture') {
 async function previewEnvironment(run) {
   const oldWindow=globalThis.window, oldDocument=globalThis.document, oldFetch=globalThis.fetch;
   globalThis.document={hidden:false};
-  globalThis.window={loadCardHelpers:async()=>({createCardElement:config=>({config})})};
+  globalThis.window=new EventTarget();
+  window.loadCardHelpers=async()=>({createCardElement:config=>Object.assign(new EventTarget(), {config})});
   let requests=0;
   globalThis.fetch=async()=>{requests++;return {ok:true,blob:async()=>new Blob(['fixture'])};};
   try {await run(()=>requests);}
   finally {
+    previewPlayback.closeWatch?.();
     for (const card of previewPlayback.cards) {card._suspend();card._clearImage();}
-    previewPlayback.cards.clear();previewPlayback.active=null;
+    previewPlayback.cards.clear();previewPlayback.controls.clear();previewPlayback.active=null;
     globalThis.window=oldWindow;globalThis.document=oldDocument;globalThis.fetch=oldFetch;
   }
 }
@@ -58,6 +97,71 @@ test('only the clicked camera is live; competing previews and refresh requests s
   });
 });
 
+test('tapping live video hands off once to HA with controls and stops same-camera audio', async()=>{
+  await previewEnvironment(async()=>{
+    const {card,nodes}=previewFixture('camera.second');
+    const opened=[];
+    card.dispatchEvent=event=>{
+      assert.equal(nodes.player.children.length,0);
+      assert.equal(event.type,'hass-more-info');
+      assert.ok(event.bubbles && event.composed);
+      opened.push(event.detail);
+    };
+    const stopped=[];
+    for(const entity of ['camera.first','camera.second']){
+      previewPlayback.controls.add({
+        _entry:()=>({camera_entity:entity}), _listenBusy:true,
+        _stopListening:()=>stopped.push(entity),
+      });
+    }
+    await card._startVideo();
+    const player=nodes.player.children[0];
+    assert.equal(player.config.tap_action.action,'more-info');
+    player.dispatchEvent(new CustomEvent('hass-more-info'));
+    player.dispatchEvent(new CustomEvent('hass-more-info'));
+    assert.deepEqual(opened,[{entityId:'camera.second',large:true}]);
+    assert.deepEqual(stopped,['camera.second']);
+    assert.equal(card._live,false);
+    assert.equal(previewPlayback.active,null);
+  });
+});
+
+test('large view can open directly, cancelling a pending live player on another card',async()=>{
+  await previewEnvironment(async requests=>{
+    const a=previewFixture('camera.a'), b=previewFixture('camera.b');
+    const opened=[];
+    b.card.dispatchEvent=event=>opened.push(event.detail);
+    let resolve;
+    window.loadCardHelpers=()=>new Promise(r=>{resolve=r;});
+    const pending=a.card._startVideo();
+    previewPlayback.openLarge(b.card,b.card._config.entity);
+    resolve({createCardElement:()=>assert.fail('late inline player')});
+    await pending;
+    assert.equal(requests(),0);
+    assert.equal(a.nodes.player.children.length,0);
+    assert.equal(b.nodes.player.children.length,0);
+    previewPlayback.openLarge(b.card,undefined);
+    document.hidden=true;
+    previewPlayback.openLarge(b.card,'camera.b');
+    assert.deepEqual(opened,[{entityId:'camera.b',large:true}]);
+  });
+});
+
+test('camera stills stay paused until the HA camera dialog closes',async()=>{
+  await previewEnvironment(async requests=>{
+    const {card}=previewFixture();
+    card.dispatchEvent=()=>{};
+    previewPlayback.openLarge(card,card._config.entity);
+    window.dispatchEvent(new CustomEvent('dialog-closed',{detail:{dialog:'another-dialog'}}));
+    await card._loadPreview();
+    assert.equal(requests(),0);
+    window.dispatchEvent(new CustomEvent('dialog-closed',{detail:{dialog:'ha-more-info-dialog'}}));
+    await new Promise(r=>setImmediate(r));
+    assert.equal(requests(),1);
+    assert.ok(card._imageUrl);
+  });
+});
+
 test('hidden and offscreen previews do not request images or live streams',async()=>{
   await previewEnvironment(async requests=>{
     const {card,nodes}=previewFixture();card._visible=false;await card._loadPreview();await card._startVideo();
@@ -75,11 +179,45 @@ test('late helper resolution cannot revive an offscreen or deselected stream',as
   });
 });
 
-test('starting live playback invalidates a pending signed snapshot before fetching',async()=>{
+test('live playback cancels a stalled authenticated still and releases the queue',async()=>{
   await previewEnvironment(async requests=>{
-    let resolve;const {card}=previewFixture();card._hass.callWS=()=>new Promise(r=>{resolve=r;});
-    const pending=card._loadPreview();await new Promise(r=>setImmediate(r));await card._startVideo();
-    resolve({path:'/fixture'});await pending;assert.equal(requests(),0);
+    const {card}=previewFixture(), other=previewFixture('camera.other');
+    let signal, resolve;
+    card._hass.fetchWithAuth=(path, options)=>{
+      assert.equal(path,'/api/camera_proxy/camera.fixture');
+      assert.equal(options.cache,'no-store');
+      signal=options.signal;
+      return new Promise(r=>{resolve=r;});
+    };
+    const pending=card._loadPreview();
+    await new Promise(r=>setImmediate(r));
+    await card._startVideo();
+    assert.ok(signal.aborted);
+    await pending;
+    assert.equal(requests(),0);
+    card._stopVideo();
+    await other.card._loadPreview();
+    assert.equal(requests(),1);
+    resolve({ok:true,blob:async()=>new Blob(['late'])});
+    await new Promise(r=>setImmediate(r));
+    assert.ok(!card._imageUrl);
+    assert.ok(other.card._imageUrl);
+  });
+});
+
+test('a timeout before HTTP starts cannot block a second visible camera', async t=>{
+  t.mock.timers.enable({apis:['setTimeout']});
+  await previewEnvironment(async requests=>{
+    const a=previewFixture('camera.a'), b=previewFixture('camera.b');
+    a.card._hass.fetchWithAuth=()=>new Promise(()=>{});
+    const pending=Promise.all([a.card._loadPreview(),b.card._loadPreview()]);
+    await new Promise(r=>setImmediate(r));
+    assert.equal(requests(),0);
+    t.mock.timers.tick(12000);
+    await pending;
+    assert.equal(a.card._failed,true);
+    assert.equal(requests(),1);
+    assert.ok(b.card._imageUrl);
   });
 });
 

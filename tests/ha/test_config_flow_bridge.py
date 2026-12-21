@@ -76,6 +76,7 @@ async def test_duplicate_endpoint_aborts_before_camera_login(hass):
 async def test_discovery_http_forms_select_a_camera_and_register(hass, hass_client, search):
     """The UI must serialize every discovery form, including the selected defaults."""
     assert await async_setup_component(hass, "config", {})
+    assert await async_setup_component(hass, DOMAIN, {})
     http = await hass_client()
     with patch("custom_components.iptime_cam.config_flow.discover", new=AsyncMock(return_value=[DEVICE])), patch(
         "custom_components.iptime_cam.config_flow.discover_via_bridge", new=AsyncMock(return_value=[DEVICE])

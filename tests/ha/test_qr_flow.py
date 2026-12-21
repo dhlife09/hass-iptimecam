@@ -25,8 +25,13 @@ FIELDS = {"ssid": "Fixture-network", "wifi_password": "wifi-fixture-secret",
           "username": "fixture-owner", "password": "camera-fixture-secret"}
 
 
-async def open_qr(hass, hass_client, entry=None):
+async def open_qr(hass, hass_client, entry=None, *, has_ptz=False):
+    # Register HTTP views before the legacy HA test client freezes the router.
     assert await async_setup_component(hass, "config", {})
+    assert await async_setup_component(hass, DOMAIN, {})
+    if entry is not None:
+        entry.add_to_hass(hass)
+        hass.data[DOMAIN][entry.entry_id] = SimpleNamespace(has_ptz=has_ptz)
     http = await hass_client()
     base = "/api/config/config_entries/flow" if entry is None else "/api/config/config_entries/options/flow"
     response = await http.post(base, json={"handler": DOMAIN if entry is None else entry.entry_id})
@@ -112,9 +117,7 @@ async def test_image_owner_and_expiration(hass, hass_client):
 async def test_options_qr_preserves_camera_options(hass, hass_client, has_ptz):
     entry = MockConfigEntry(domain=DOMAIN, title="Fixture camera",
                             data={"host": "192.0.2.10"}, options={"fixture": True})
-    entry.add_to_hass(hass)
-    hass.data.setdefault(DOMAIN, {})[entry.entry_id] = SimpleNamespace(has_ptz=has_ptz)
-    http, endpoint, menu = await open_qr(hass, hass_client, entry)
+    http, endpoint, menu = await open_qr(hass, hass_client, entry, has_ptz=has_ptz)
     assert ("presets" in menu["menu_options"]) is has_ptz
     result = await (await http.post(endpoint, json=FIELDS)).json()
     assert result["step_id"] == "qr_show"

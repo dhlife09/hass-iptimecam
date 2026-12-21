@@ -39,14 +39,24 @@ async def test_frontend_registers_a_versioned_loadable_card(hass, hass_client):
     from custom_components.iptime_cam.const import CARD_URL
 
     assert await async_setup_component(hass, DOMAIN, {})
-    urls = [url for url in hass.data[DATA_EXTRA_MODULE_URL].urls if url.startswith(CARD_URL)]
-    assert len(urls) == 1
+    urls = [url for url in hass.data[DATA_EXTRA_MODULE_URL].urls if url.startswith("/iptime_cam/")]
+    assert len(urls) == 2
     http = await hass_client()
-    response = await http.get(urls[0])
-    assert response.status == 200
-    script = await response.read()
-    assert b'customElements.define("iptime-camera-card"' in script
-    assert urls[0] == f"{CARD_URL}?v={hashlib.sha256(script).hexdigest()[:16]}"
+    for name in ("iptime-camera-card", "iptime-camera-recovery"):
+        url, = [url for url in urls if url.startswith(f"/iptime_cam/{name}.")]
+        response = await http.get(url)
+        assert response.status == 200
+        assert "max-age=" in response.headers["Cache-Control"]
+        script = await response.read()
+        assert url == f"/iptime_cam/{name}.{hashlib.sha256(script).hexdigest()[:16]}.js"
+        if name == "iptime-camera-card":
+            assert b'customElements.define("iptime-camera-card"' in script
+            manual = await http.get(f"{CARD_URL}?retry=1")
+            assert manual.status == 200
+            assert await manual.read() == script
+            assert "max-age=" not in manual.headers.get("Cache-Control", "")
+        else:
+            assert b'./iptime-camera-card.js' in script
     icon = await http.get("/iptime_cam/icon.png")
     assert icon.status == 200
     assert (await icon.read()).startswith(b"\x89PNG\r\n\x1a\n")
@@ -55,6 +65,7 @@ async def test_frontend_registers_a_versioned_loadable_card(hass, hass_client):
 async def test_manual_form_http_serialization_and_host_validation(hass, hass_client):
     """Exercise the frontend's actual JSON boundary, not just Python flow calls."""
     assert await async_setup_component(hass, "config", {})
+    assert await async_setup_component(hass, DOMAIN, {})
     http = await hass_client()
     with patch("custom_components.iptime_cam.config_flow.CameraClient") as factory, patch(
         "custom_components.iptime_cam.async_setup_entry", return_value=True

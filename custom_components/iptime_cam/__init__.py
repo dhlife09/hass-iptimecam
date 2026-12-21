@@ -19,6 +19,27 @@ from .preset_selectors import async_refresh_preset_selectors
 from .camera_action_selectors import async_apply_camera_power_target_filter, async_restore_camera_power_target_filter
 
 
+async def _async_register_cards(hass):
+    frontend = Path(__file__).parent / "frontend"
+    # Keep the original manual resource revalidatable. Only cache URLs that
+    # change with the source, including the independent recovery module.
+    paths = [
+        StaticPathConfig(CARD_URL, str(frontend / "iptime-camera-card.js"), False),
+        StaticPathConfig("/iptime_cam/icon.png", str(frontend.parent / "brand" / "icon.png"), True),
+    ]
+    modules = []
+    for name in ("iptime-camera-card", "iptime-camera-recovery"):
+        path = frontend / f"{name}.js"
+        content = await hass.async_add_executor_job(path.read_bytes)
+        version = hashlib.sha256(content).hexdigest()[:16]
+        url = f"/iptime_cam/{name}.{version}.js"
+        paths.append(StaticPathConfig(url, str(path), True))
+        modules.append(url)
+    await hass.http.async_register_static_paths(paths)
+    for url in modules:
+        add_extra_js_url(hass, url)
+
+
 async def async_setup(hass, config):
     from .websocket import async_register
     from .audio import CameraAudioView
@@ -26,14 +47,7 @@ async def async_setup(hass, config):
 
     hass.data.setdefault(DOMAIN, {})
     await async_setup_qr(hass)
-    card_path = Path(__file__).parent / "frontend" / "iptime-camera-card.js"
-    card_bytes = await hass.async_add_executor_job(card_path.read_bytes)
-    card_version = hashlib.sha256(card_bytes).hexdigest()[:16]
-    await hass.http.async_register_static_paths([
-        StaticPathConfig(CARD_URL, str(card_path), False),
-        StaticPathConfig("/iptime_cam/icon.png", str(Path(__file__).parent / "brand" / "icon.png"), True),
-    ])
-    add_extra_js_url(hass, f"{CARD_URL}?v={card_version}")
+    await _async_register_cards(hass)
     audio_view = CameraAudioView(hass)
     hass.data[f"{DOMAIN}_audio"] = audio_view
     hass.http.register_view(audio_view)
