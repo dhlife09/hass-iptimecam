@@ -1,0 +1,42 @@
+{
+  "done": true,
+  "muted": {
+    "matched": true,
+    "rows": [
+      {
+        "status": 200,
+        "aac": false,
+        "valid": true
+      },
+      {
+        "status": 200,
+        "aac": false,
+        "valid": true
+      }
+    ]
+  },
+  "restored": {
+    "matched": true,
+    "rows": [
+      {
+        "status": 200,
+        "aac": true,
+        "valid": true
+      },
+      {
+        "status": 200,
+        "aac": true,
+        "valid": true
+      }
+    ]
+  },
+  "volumes": [
+    {
+      "volume": "10"
+    },
+    {
+      "volume": "10"
+    }
+  ],
+  "elapsed_ms": 23065
+}

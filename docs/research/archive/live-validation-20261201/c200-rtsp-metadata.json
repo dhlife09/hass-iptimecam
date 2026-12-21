@@ -1,0 +1,124 @@
+{
+  "scope": "authenticated reads and RTSP metadata only",
+  "operations": {
+    "login": {
+      "ok": true,
+      "duration_ms": 313
+    },
+    "base": {
+      "ok": true,
+      "duration_ms": 94,
+      "response": {
+        "sections": [
+          "",
+          "CAMINFO",
+          "LANGUAGE",
+          "SESSION"
+        ],
+        "CAMINFO": {
+          "Firmware": "1.092 (2025-09-05 14:17:48)",
+          "Model": "c200"
+        }
+      }
+    },
+    "camera_info": {
+      "ok": true,
+      "duration_ms": 93,
+      "response": {
+        "sections": [
+          "",
+          "CAMINFO",
+          "DDNS",
+          "NETINFO"
+        ],
+        "CAMINFO": {
+          "Firmware": "1.092 (2025-09-05 14:17:48)",
+          "Model": "c200"
+        },
+        "rtsp_metadata": {
+          "RTSPOp": "1",
+          "RTSPURL0": {
+            "port": 554,
+            "path": "/stream_ch00_0"
+          },
+          "RTSPURL1": {
+            "port": 554,
+            "path": "/stream_ch00_1"
+          }
+        }
+      }
+    },
+    "settings": {
+      "ok": true,
+      "duration_ms": 516,
+      "response": {
+        "sections": [
+          "",
+          "IR",
+          "OSD",
+          "PTZ",
+          "STREAM",
+          "VIDEOADVOPTS",
+          "VIDEOATTRIBUTE",
+          "VIDEOMODE",
+          "VOLUME"
+        ],
+        "STREAM": {
+          "MainBitrate": "1024",
+          "MainFrame": "20",
+          "MainResolution": "0",
+          "SubBitrate": "128",
+          "SubFrame": "10",
+          "SubResolution": "13"
+        },
+        "OSD": {
+          "DateLoc": "tl",
+          "DateShow": "1",
+          "TitleLoc": "tl",
+          "TitleShow": "0"
+        },
+        "IR": {
+          "EHour": "0",
+          "EMin": "0",
+          "SHour": "0",
+          "SMin": "0",
+          "Sens": "isens",
+          "Vision": "auto"
+        },
+        "VOLUME": {
+          "involume": "0",
+          "outvolume": "0"
+        },
+        "VIDEOMODE": {
+          "mode": "normal"
+        },
+        "VIDEOATTRIBUTE": {
+          "brightness": "64",
+          "contrast": "50",
+          "dehaze": "1",
+          "saturation": "50",
+          "sharpness": "50"
+        }
+      }
+    },
+    "normalized_info": {
+      "ok": true,
+      "response": {
+        "model": "c200",
+        "firmware": "1.092 (2025-09-05 14:17:48)"
+      }
+    },
+    "normalized_settings": {
+      "ok": true,
+      "response": {
+        "speaker_volume": 0,
+        "microphone_volume": 0,
+        "night_vision": "auto"
+      }
+    },
+    "ptz_capability": {
+      "ok": true,
+      "response": true
+    }
+  }
+}

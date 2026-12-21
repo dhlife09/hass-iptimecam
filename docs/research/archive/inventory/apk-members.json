@@ -1,0 +1,3362 @@
+[
+  {
+    "name": "kr.co.iptime.iptime_cam.apk",
+    "sha256": "d49033f8dc365b5e9e07d0ad58297afe32726b23909d82334779c19d446f5507",
+    "members": [
+      {
+        "name": "AndroidManifest.xml",
+        "size": 15644
+      },
+      {
+        "name": "DebugProbesKt.bin",
+        "size": 1738
+      },
+      {
+        "name": "META-INF/androidx.activity_activity.version",
+        "size": 7
+      },
+      {
+        "name": "META-INF/androidx.annotation_annotation-experimental.version",
+        "size": 6
+      },
+      {
+        "name": "META-INF/androidx.appcompat_appcompat-resources.version",
+        "size": 6
+      },
+      {
+        "name": "META-INF/androidx.appcompat_appcompat.version",
+        "size": 6
+      },
+      {
+        "name": "META-INF/androidx.arch.core_core-runtime.version",
+        "size": 67
+      },
+      {
+        "name": "META-INF/androidx.asynclayoutinflater_asynclayoutinflater.version",
+        "size": 6
+      },
+      {
+        "name": "META-INF/androidx.cardview_cardview.version",
+        "size": 6
+      },
+      {
+        "name": "META-INF/androidx.coordinatorlayout_coordinatorlayout.version",
+        "size": 6
+      },
+      {
+        "name": "META-INF/androidx.core_core-ktx.version",
+        "size": 7
+      },
+      {
+        "name": "META-INF/androidx.core_core-viewtree.version",
+        "size": 6
+      },
+      {
+        "name": "META-INF/androidx.core_core.version",
+        "size": 7
+      },
+      {
+        "name": "META-INF/androidx.cursoradapter_cursoradapter.version",
+        "size": 6
+      },
+      {
+        "name": "META-INF/androidx.customview_customview.version",
+        "size": 6
+      },
+      {
+        "name": "META-INF/androidx.documentfile_documentfile.version",
+        "size": 6
+      },
+      {
+        "name": "META-INF/androidx.drawerlayout_drawerlayout.version",
+        "size": 6
+      },
+      {
+        "name": "META-INF/androidx.dynamicanimation_dynamicanimation.version",
+        "size": 6
+      },
+      {
+        "name": "META-INF/androidx.emoji2_emoji2-views-helper.version",
+        "size": 6
+      },
+      {
+        "name": "META-INF/androidx.emoji2_emoji2.version",
+        "size": 6
+      },
+      {
+        "name": "META-INF/androidx.fragment_fragment.version",
+        "size": 6
+      },
+      {
+        "name": "META-INF/androidx.gridlayout_gridlayout.version",
+        "size": 6
+      },
+      {
+        "name": "META-INF/androidx.interpolator_interpolator.version",
+        "size": 6
+      },
+      {
+        "name": "META-INF/androidx.legacy_legacy-support-core-ui.version",
+        "size": 6
+      },
+      {
+        "name": "META-INF/androidx.legacy_legacy-support-core-utils.version",
+        "size": 6
+      },
+      {
+        "name": "META-INF/androidx.lifecycle_lifecycle-livedata-core-ktx.version",
+        "size": 6
+      },
+      {
+        "name": "META-INF/androidx.lifecycle_lifecycle-livedata-core.version",
+        "size": 6
+      },
+      {
+        "name": "META-INF/androidx.lifecycle_lifecycle-livedata.version",
+        "size": 6
+      },
+      {
+        "name": "META-INF/androidx.lifecycle_lifecycle-process.version",
+        "size": 6
+      },
+      {
+        "name": "META-INF/androidx.lifecycle_lifecycle-runtime.version",
+        "size": 6
+      },
+      {
+        "name": "META-INF/androidx.lifecycle_lifecycle-viewmodel-savedstate.version",
+        "size": 6
+      },
+      {
+        "name": "META-INF/androidx.lifecycle_lifecycle-viewmodel.version",
+        "size": 6
+      },
+      {
+        "name": "META-INF/androidx.loader_loader.version",
+        "size": 6
+      },
+      {
+        "name": "META-INF/androidx.localbroadcastmanager_localbroadcastmanager.version",
+        "size": 6
+      },
+      {
+        "name": "META-INF/androidx.print_print.version",
+        "size": 6
+      },
+      {
+        "name": "META-INF/androidx.profileinstaller_profileinstaller.version",
+        "size": 6
+      },
+      {
+        "name": "META-INF/androidx.recyclerview_recyclerview.version",
+        "size": 6
+      },
+      {
+        "name": "META-INF/androidx.savedstate_savedstate.version",
+        "size": 6
+      },
+      {
+        "name": "META-INF/androidx.slidingpanelayout_slidingpanelayout.version",
+        "size": 6
+      },
+      {
+        "name": "META-INF/androidx.startup_startup-runtime.version",
+        "size": 6
+      },
+      {
+        "name": "META-INF/androidx.swiperefreshlayout_swiperefreshlayout.version",
+        "size": 6
+      },
+      {
+        "name": "META-INF/androidx.tracing_tracing.version",
+        "size": 6
+      },
+      {
+        "name": "META-INF/androidx.transition_transition.version",
+        "size": 6
+      },
+      {
+        "name": "META-INF/androidx.vectordrawable_vectordrawable-animated.version",
+        "size": 6
+      },
+      {
+        "name": "META-INF/androidx.vectordrawable_vectordrawable.version",
+        "size": 6
+      },
+      {
+        "name": "META-INF/androidx.versionedparcelable_versionedparcelable.version",
+        "size": 6
+      },
+      {
+        "name": "META-INF/androidx.viewpager2_viewpager2.version",
+        "size": 6
+      },
+      {
+        "name": "META-INF/androidx.viewpager_viewpager.version",
+        "size": 6
+      },
+      {
+        "name": "META-INF/com/android/build/gradle/app-metadata.properties",
+        "size": 57
+      },
+      {
+        "name": "META-INF/com.google.android.material_material.version",
+        "size": 6
+      },
+      {
+        "name": "META-INF/kotlinx_coroutines_android.version",
+        "size": 5
+      },
+      {
+        "name": "META-INF/kotlinx_coroutines_core.version",
+        "size": 5
+      },
+      {
+        "name": "META-INF/services/kotlinx.coroutines.CoroutineExceptionHandler",
+        "size": 54
+      },
+      {
+        "name": "META-INF/services/kotlinx.coroutines.internal.MainDispatcherFactory",
+        "size": 52
+      },
+      {
+        "name": "META-INF/version-control-info.textproto",
+        "size": 120
+      },
+      {
+        "name": "assets/dexopt/baseline.prof",
+        "size": 2405
+      },
+      {
+        "name": "assets/dexopt/baseline.profm",
+        "size": 252
+      },
+      {
+        "name": "classes.dex",
+        "size": 9597724
+      },
+      {
+        "name": "classes2.dex",
+        "size": 1312680
+      },
+      {
+        "name": "kotlin/annotation/annotation.kotlin_builtins",
+        "size": 926
+      },
+      {
+        "name": "kotlin/collections/collections.kotlin_builtins",
+        "size": 3685
+      },
+      {
+        "name": "kotlin/coroutines/coroutines.kotlin_builtins",
+        "size": 200
+      },
+      {
+        "name": "kotlin/internal/internal.kotlin_builtins",
+        "size": 646
+      },
+      {
+        "name": "kotlin/kotlin.kotlin_builtins",
+        "size": 17783
+      },
+      {
+        "name": "kotlin/ranges/ranges.kotlin_builtins",
+        "size": 3305
+      },
+      {
+        "name": "kotlin/reflect/reflect.kotlin_builtins",
+        "size": 2395
+      },
+      {
+        "name": "res/anim/abc_fade_in.xml",
+        "size": 388
+      },
+      {
+        "name": "res/anim/abc_fade_out.xml",
+        "size": 388
+      },
+      {
+        "name": "res/anim/abc_grow_fade_in_from_bottom.xml",
+        "size": 852
+      },
+      {
+        "name": "res/anim/abc_popup_enter.xml",
+        "size": 508
+      },
+      {
+        "name": "res/anim/abc_popup_exit.xml",
+        "size": 508
+      },
+      {
+        "name": "res/anim/abc_shrink_fade_out_from_bottom.xml",
+        "size": 852
+      },
+      {
+        "name": "res/anim/abc_slide_in_bottom.xml",
+        "size": 396
+      },
+      {
+        "name": "res/anim/abc_slide_in_top.xml",
+        "size": 396
+      },
+      {
+        "name": "res/anim/abc_slide_out_bottom.xml",
+        "size": 396
+      },
+      {
+        "name": "res/anim/abc_slide_out_top.xml",
+        "size": 396
+      },
+      {
+        "name": "res/anim/abc_tooltip_enter.xml",
+        "size": 388
+      },
+      {
+        "name": "res/anim/abc_tooltip_exit.xml",
+        "size": 388
+      },
+      {
+        "name": "res/anim/btn_checkbox_to_checked_box_inner_merged_animation.xml",
+        "size": 2124
+      },
+      {
+        "name": "res/anim/btn_checkbox_to_checked_box_outer_merged_animation.xml",
+        "size": 2780
+      },
+      {
+        "name": "res/anim/btn_checkbox_to_checked_icon_null_animation.xml",
+        "size": 1196
+      },
+      {
+        "name": "res/anim/btn_checkbox_to_unchecked_box_inner_merged_animation.xml",
+        "size": 2360
+      },
+      {
+        "name": "res/anim/btn_checkbox_to_unchecked_check_path_merged_animation.xml",
+        "size": 2520
+      },
+      {
+        "name": "res/anim/btn_checkbox_to_unchecked_icon_null_animation.xml",
+        "size": 1196
+      },
+      {
+        "name": "res/anim/btn_radio_to_off_mtrl_dot_group_animation.xml",
+        "size": 1656
+      },
+      {
+        "name": "res/anim/btn_radio_to_off_mtrl_ring_outer_animation.xml",
+        "size": 1656
+      },
+      {
+        "name": "res/anim/btn_radio_to_off_mtrl_ring_outer_path_animation.xml",
+        "size": 1028
+      },
+      {
+        "name": "res/anim/btn_radio_to_on_mtrl_dot_group_animation.xml",
+        "size": 1656
+      },
+      {
+        "name": "res/anim/btn_radio_to_on_mtrl_ring_outer_animation.xml",
+        "size": 1656
+      },
+      {
+        "name": "res/anim/btn_radio_to_on_mtrl_ring_outer_path_animation.xml",
+        "size": 1028
+      },
+      {
+        "name": "res/anim/design_snackbar_in.xml",
+        "size": 312
+      },
+      {
+        "name": "res/anim/design_snackbar_out.xml",
+        "size": 312
+      },
+      {
+        "name": "res/anim/img_select_ani.xml",
+        "size": 616
+      },
+      {
+        "name": "res/anim/layout_slide.xml",
+        "size": 316
+      },
+      {
+        "name": "res/anim/mtrl_card_lowers_interpolator.xml",
+        "size": 400
+      },
+      {
+        "name": "res/anim/music_btn_ani.xml",
+        "size": 616
+      },
+      {
+        "name": "res/anim/rotate.xml",
+        "size": 508
+      },
+      {
+        "name": "res/anim/slide_from_left.xml",
+        "size": 464
+      },
+      {
+        "name": "res/anim/slide_from_right.xml",
+        "size": 464
+      },
+      {
+        "name": "res/anim/slide_from_right_out.xml",
+        "size": 464
+      },
+      {
+        "name": "res/anim/slide_in_left.xml",
+        "size": 592
+      },
+      {
+        "name": "res/anim/slide_in_right.xml",
+        "size": 592
+      },
+      {
+        "name": "res/anim/slide_out_left.xml",
+        "size": 592
+      },
+      {
+        "name": "res/anim/slide_out_right.xml",
+        "size": 592
+      },
+      {
+        "name": "res/anim/slide_right.xml",
+        "size": 464
+      },
+      {
+        "name": "res/anim/slide_to_left.xml",
+        "size": 464
+      },
+      {
+        "name": "res/anim-v21/design_bottom_sheet_slide_in.xml",
+        "size": 616
+      },
+      {
+        "name": "res/anim-v21/design_bottom_sheet_slide_out.xml",
+        "size": 616
+      },
+      {
+        "name": "res/anim-v21/fragment_fast_out_extra_slow_in.xml",
+        "size": 364
+      },
+      {
+        "name": "res/anim-v21/mtrl_bottom_sheet_slide_in.xml",
+        "size": 616
+      },
+      {
+        "name": "res/anim-v21/mtrl_bottom_sheet_slide_out.xml",
+        "size": 616
+      },
+      {
+        "name": "res/animator/design_fab_hide_motion_spec.xml",
+        "size": 796
+      },
+      {
+        "name": "res/animator/design_fab_show_motion_spec.xml",
+        "size": 796
+      },
+      {
+        "name": "res/animator/fragment_close_enter.xml",
+        "size": 1128
+      },
+      {
+        "name": "res/animator/fragment_close_exit.xml",
+        "size": 1128
+      },
+      {
+        "name": "res/animator/fragment_fade_enter.xml",
+        "size": 452
+      },
+      {
+        "name": "res/animator/fragment_fade_exit.xml",
+        "size": 452
+      },
+      {
+        "name": "res/animator/fragment_open_enter.xml",
+        "size": 1128
+      },
+      {
+        "name": "res/animator/fragment_open_exit.xml",
+        "size": 1128
+      },
+      {
+        "name": "res/animator/linear_indeterminate_line1_head_interpolator.xml",
+        "size": 400
+      },
+      {
+        "name": "res/animator/linear_indeterminate_line1_tail_interpolator.xml",
+        "size": 400
+      },
+      {
+        "name": "res/animator/linear_indeterminate_line2_head_interpolator.xml",
+        "size": 400
+      },
+      {
+        "name": "res/animator/linear_indeterminate_line2_tail_interpolator.xml",
+        "size": 400
+      },
+      {
+        "name": "res/animator/mtrl_btn_state_list_anim.xml",
+        "size": 2664
+      },
+      {
+        "name": "res/animator/mtrl_btn_unelevated_state_list_anim.xml",
+        "size": 120
+      },
+      {
+        "name": "res/animator/mtrl_card_state_list_anim.xml",
+        "size": 1208
+      },
+      {
+        "name": "res/animator/mtrl_chip_state_list_anim.xml",
+        "size": 1072
+      },
+      {
+        "name": "res/animator/mtrl_extended_fab_change_size_collapse_motion_spec.xml",
+        "size": 1116
+      },
+      {
+        "name": "res/animator/mtrl_extended_fab_change_size_expand_motion_spec.xml",
+        "size": 1116
+      },
+      {
+        "name": "res/animator/mtrl_extended_fab_hide_motion_spec.xml",
+        "size": 608
+      },
+      {
+        "name": "res/animator/mtrl_extended_fab_show_motion_spec.xml",
+        "size": 820
+      },
+      {
+        "name": "res/animator/mtrl_extended_fab_state_list_animator.xml",
+        "size": 2724
+      },
+      {
+        "name": "res/animator/mtrl_fab_hide_motion_spec.xml",
+        "size": 796
+      },
+      {
+        "name": "res/animator/mtrl_fab_show_motion_spec.xml",
+        "size": 796
+      },
+      {
+        "name": "res/animator/mtrl_fab_transformation_sheet_collapse_spec.xml",
+        "size": 1888
+      },
+      {
+        "name": "res/animator/mtrl_fab_transformation_sheet_expand_spec.xml",
+        "size": 1888
+      },
+      {
+        "name": "res/animator-v21/design_appbar_state_list_animator.xml",
+        "size": 1216
+      },
+      {
+        "name": "res/color/abc_background_cache_hint_selector_material_dark.xml",
+        "size": 468
+      },
+      {
+        "name": "res/color/abc_background_cache_hint_selector_material_light.xml",
+        "size": 468
+      },
+      {
+        "name": "res/color/abc_btn_colored_text_material.xml",
+        "size": 604
+      },
+      {
+        "name": "res/color/abc_hint_foreground_material_dark.xml",
+        "size": 564
+      },
+      {
+        "name": "res/color/abc_hint_foreground_material_light.xml",
+        "size": 564
+      },
+      {
+        "name": "res/color/abc_primary_text_disable_only_material_dark.xml",
+        "size": 464
+      },
+      {
+        "name": "res/color/abc_primary_text_disable_only_material_light.xml",
+        "size": 464
+      },
+      {
+        "name": "res/color/abc_primary_text_material_dark.xml",
+        "size": 464
+      },
+      {
+        "name": "res/color/abc_primary_text_material_light.xml",
+        "size": 464
+      },
+      {
+        "name": "res/color/abc_search_url_text.xml",
+        "size": 588
+      },
+      {
+        "name": "res/color/abc_secondary_text_material_dark.xml",
+        "size": 464
+      },
+      {
+        "name": "res/color/abc_secondary_text_material_light.xml",
+        "size": 464
+      },
+      {
+        "name": "res/color/abc_tint_btn_checkable.xml",
+        "size": 728
+      },
+      {
+        "name": "res/color/abc_tint_default.xml",
+        "size": 1224
+      },
+      {
+        "name": "res/color/abc_tint_edittext.xml",
+        "size": 772
+      },
+      {
+        "name": "res/color/abc_tint_seek_thumb.xml",
+        "size": 604
+      },
+      {
+        "name": "res/color/abc_tint_spinner.xml",
+        "size": 772
+      },
+      {
+        "name": "res/color/abc_tint_switch_track.xml",
+        "size": 768
+      },
+      {
+        "name": "res/color/checkbox_themeable_attribute_color.xml",
+        "size": 464
+      },
+      {
+        "name": "res/color/design_box_stroke_color.xml",
+        "size": 712
+      },
+      {
+        "name": "res/color/design_error.xml",
+        "size": 464
+      },
+      {
+        "name": "res/color/design_icon_tint.xml",
+        "size": 376
+      },
+      {
+        "name": "res/color/material_cursor_color.xml",
+        "size": 340
+      },
+      {
+        "name": "res/color/material_on_background_disabled.xml",
+        "size": 376
+      },
+      {
+        "name": "res/color/material_on_background_emphasis_high_type.xml",
+        "size": 376
+      },
+      {
+        "name": "res/color/material_on_background_emphasis_medium.xml",
+        "size": 376
+      },
+      {
+        "name": "res/color/material_on_primary_disabled.xml",
+        "size": 376
+      },
+      {
+        "name": "res/color/material_on_primary_emphasis_high_type.xml",
+        "size": 376
+      },
+      {
+        "name": "res/color/material_on_primary_emphasis_medium.xml",
+        "size": 376
+      },
+      {
+        "name": "res/color/material_on_surface_disabled.xml",
+        "size": 376
+      },
+      {
+        "name": "res/color/material_on_surface_emphasis_high_type.xml",
+        "size": 376
+      },
+      {
+        "name": "res/color/material_on_surface_emphasis_medium.xml",
+        "size": 376
+      },
+      {
+        "name": "res/color/material_on_surface_stroke.xml",
+        "size": 376
+      },
+      {
+        "name": "res/color/material_slider_active_tick_marks_color.xml",
+        "size": 520
+      },
+      {
+        "name": "res/color/material_slider_active_track_color.xml",
+        "size": 500
+      },
+      {
+        "name": "res/color/material_slider_halo_color.xml",
+        "size": 500
+      },
+      {
+        "name": "res/color/material_slider_inactive_tick_marks_color.xml",
+        "size": 520
+      },
+      {
+        "name": "res/color/material_slider_inactive_track_color.xml",
+        "size": 520
+      },
+      {
+        "name": "res/color/material_slider_thumb_color.xml",
+        "size": 500
+      },
+      {
+        "name": "res/color/material_timepicker_button_background.xml",
+        "size": 500
+      },
+      {
+        "name": "res/color/material_timepicker_button_stroke.xml",
+        "size": 376
+      },
+      {
+        "name": "res/color/material_timepicker_clock_text_color.xml",
+        "size": 464
+      },
+      {
+        "name": "res/color/material_timepicker_clockface.xml",
+        "size": 376
+      },
+      {
+        "name": "res/color/material_timepicker_modebutton_tint.xml",
+        "size": 376
+      },
+      {
+        "name": "res/color/mtrl_bottom_nav_colored_item_tint.xml",
+        "size": 520
+      },
+      {
+        "name": "res/color/mtrl_bottom_nav_colored_ripple_color.xml",
+        "size": 948
+      },
+      {
+        "name": "res/color/mtrl_bottom_nav_item_tint.xml",
+        "size": 520
+      },
+      {
+        "name": "res/color/mtrl_bottom_nav_ripple_color.xml",
+        "size": 1672
+      },
+      {
+        "name": "res/color/mtrl_btn_bg_color_selector.xml",
+        "size": 500
+      },
+      {
+        "name": "res/color/mtrl_btn_ripple_color.xml",
+        "size": 948
+      },
+      {
+        "name": "res/color/mtrl_btn_stroke_color_selector.xml",
+        "size": 520
+      },
+      {
+        "name": "res/color/mtrl_btn_text_btn_bg_color_selector.xml",
+        "size": 520
+      },
+      {
+        "name": "res/color/mtrl_btn_text_btn_ripple_color.xml",
+        "size": 948
+      },
+      {
+        "name": "res/color/mtrl_btn_text_color_selector.xml",
+        "size": 500
+      },
+      {
+        "name": "res/color/mtrl_calendar_item_stroke_color.xml",
+        "size": 808
+      },
+      {
+        "name": "res/color/mtrl_calendar_selected_range.xml",
+        "size": 376
+      },
+      {
+        "name": "res/color/mtrl_card_view_foreground.xml",
+        "size": 788
+      },
+      {
+        "name": "res/color/mtrl_card_view_ripple.xml",
+        "size": 768
+      },
+      {
+        "name": "res/color/mtrl_chip_background_color.xml",
+        "size": 848
+      },
+      {
+        "name": "res/color/mtrl_chip_close_icon_tint.xml",
+        "size": 1092
+      },
+      {
+        "name": "res/color/mtrl_chip_surface_color.xml",
+        "size": 340
+      },
+      {
+        "name": "res/color/mtrl_chip_text_color.xml",
+        "size": 520
+      },
+      {
+        "name": "res/color/mtrl_choice_chip_background_color.xml",
+        "size": 848
+      },
+      {
+        "name": "res/color/mtrl_choice_chip_ripple_color.xml",
+        "size": 948
+      },
+      {
+        "name": "res/color/mtrl_choice_chip_text_color.xml",
+        "size": 808
+      },
+      {
+        "name": "res/color/mtrl_error.xml",
+        "size": 464
+      },
+      {
+        "name": "res/color/mtrl_fab_bg_color_selector.xml",
+        "size": 500
+      },
+      {
+        "name": "res/color/mtrl_fab_icon_text_color_selector.xml",
+        "size": 500
+      },
+      {
+        "name": "res/color/mtrl_fab_ripple_color.xml",
+        "size": 948
+      },
+      {
+        "name": "res/color/mtrl_filled_background_color.xml",
+        "size": 808
+      },
+      {
+        "name": "res/color/mtrl_filled_icon_tint.xml",
+        "size": 644
+      },
+      {
+        "name": "res/color/mtrl_filled_stroke_color.xml",
+        "size": 788
+      },
+      {
+        "name": "res/color/mtrl_indicator_text_color.xml",
+        "size": 520
+      },
+      {
+        "name": "res/color/mtrl_navigation_item_background_color.xml",
+        "size": 644
+      },
+      {
+        "name": "res/color/mtrl_navigation_item_icon_tint.xml",
+        "size": 624
+      },
+      {
+        "name": "res/color/mtrl_navigation_item_text_color.xml",
+        "size": 624
+      },
+      {
+        "name": "res/color/mtrl_on_primary_text_btn_text_color_selector.xml",
+        "size": 500
+      },
+      {
+        "name": "res/color/mtrl_on_surface_ripple_color.xml",
+        "size": 808
+      },
+      {
+        "name": "res/color/mtrl_outlined_icon_tint.xml",
+        "size": 644
+      },
+      {
+        "name": "res/color/mtrl_outlined_stroke_color.xml",
+        "size": 788
+      },
+      {
+        "name": "res/color/mtrl_popupmenu_overlay_color.xml",
+        "size": 376
+      },
+      {
+        "name": "res/color/mtrl_tabs_colored_ripple_color.xml",
+        "size": 948
+      },
+      {
+        "name": "res/color/mtrl_tabs_icon_color_selector.xml",
+        "size": 500
+      },
+      {
+        "name": "res/color/mtrl_tabs_icon_color_selector_colored.xml",
+        "size": 500
+      },
+      {
+        "name": "res/color/mtrl_tabs_legacy_text_color_selector.xml",
+        "size": 464
+      },
+      {
+        "name": "res/color/mtrl_tabs_ripple_color.xml",
+        "size": 1672
+      },
+      {
+        "name": "res/color/mtrl_text_btn_text_color_selector.xml",
+        "size": 888
+      },
+      {
+        "name": "res/color/radiobutton_themeable_attribute_color.xml",
+        "size": 464
+      },
+      {
+        "name": "res/color/switch_thumb_material_dark.xml",
+        "size": 464
+      },
+      {
+        "name": "res/color/switch_thumb_material_light.xml",
+        "size": 464
+      },
+      {
+        "name": "res/color/test_mtrl_calendar_day.xml",
+        "size": 340
+      },
+      {
+        "name": "res/color/test_mtrl_calendar_day_selected.xml",
+        "size": 340
+      },
+      {
+        "name": "res/color-night-v8/material_timepicker_button_stroke.xml",
+        "size": 376
+      },
+      {
+        "name": "res/color-night-v8/material_timepicker_clockface.xml",
+        "size": 376
+      },
+      {
+        "name": "res/color-night-v8/material_timepicker_modebutton_tint.xml",
+        "size": 340
+      },
+      {
+        "name": "res/color-v21/abc_btn_colored_borderless_text_material.xml",
+        "size": 464
+      },
+      {
+        "name": "res/color-v23/abc_btn_colored_borderless_text_material.xml",
+        "size": 500
+      },
+      {
+        "name": "res/color-v23/abc_btn_colored_text_material.xml",
+        "size": 500
+      },
+      {
+        "name": "res/color-v23/abc_color_highlight_material.xml",
+        "size": 544
+      },
+      {
+        "name": "res/color-v23/abc_tint_btn_checkable.xml",
+        "size": 624
+      },
+      {
+        "name": "res/color-v23/abc_tint_default.xml",
+        "size": 1120
+      },
+      {
+        "name": "res/color-v23/abc_tint_edittext.xml",
+        "size": 668
+      },
+      {
+        "name": "res/color-v23/abc_tint_seek_thumb.xml",
+        "size": 500
+      },
+      {
+        "name": "res/color-v23/abc_tint_spinner.xml",
+        "size": 668
+      },
+      {
+        "name": "res/color-v23/abc_tint_switch_track.xml",
+        "size": 664
+      },
+      {
+        "name": "res/drawable/$avd_hide_password__0.xml",
+        "size": 1176
+      },
+      {
+        "name": "res/drawable/$avd_hide_password__1.xml",
+        "size": 592
+      },
+      {
+        "name": "res/drawable/$avd_hide_password__2.xml",
+        "size": 556
+      },
+      {
+        "name": "res/drawable/$avd_show_password__0.xml",
+        "size": 1136
+      },
+      {
+        "name": "res/drawable/$avd_show_password__1.xml",
+        "size": 592
+      },
+      {
+        "name": "res/drawable/$avd_show_password__2.xml",
+        "size": 556
+      },
+      {
+        "name": "res/drawable/abc_btn_borderless_material.xml",
+        "size": 588
+      },
+      {
+        "name": "res/drawable/abc_btn_check_material.xml",
+        "size": 464
+      },
+      {
+        "name": "res/drawable/abc_btn_check_material_anim.xml",
+        "size": 816
+      },
+      {
+        "name": "res/drawable/abc_btn_default_mtrl_shape.xml",
+        "size": 932
+      },
+      {
+        "name": "res/drawable/abc_btn_radio_material.xml",
+        "size": 464
+      },
+      {
+        "name": "res/drawable/abc_btn_radio_material_anim.xml",
+        "size": 816
+      },
+      {
+        "name": "res/drawable/abc_cab_background_internal_bg.xml",
+        "size": 372
+      },
+      {
+        "name": "res/drawable/abc_cab_background_top_material.xml",
+        "size": 336
+      },
+      {
+        "name": "res/drawable/abc_ic_ab_back_material.xml",
+        "size": 692
+      },
+      {
+        "name": "res/drawable/abc_ic_arrow_drop_right_black_24dp.xml",
+        "size": 1000
+      },
+      {
+        "name": "res/drawable/abc_ic_clear_material.xml",
+        "size": 684
+      },
+      {
+        "name": "res/drawable/abc_ic_go_search_api_material.xml",
+        "size": 640
+      },
+      {
+        "name": "res/drawable/abc_ic_menu_copy_mtrl_am_alpha.xml",
+        "size": 756
+      },
+      {
+        "name": "res/drawable/abc_ic_menu_cut_mtrl_alpha.xml",
+        "size": 1096
+      },
+      {
+        "name": "res/drawable/abc_ic_menu_overflow_material.xml",
+        "size": 792
+      },
+      {
+        "name": "res/drawable/abc_ic_menu_paste_mtrl_am_alpha.xml",
+        "size": 796
+      },
+      {
+        "name": "res/drawable/abc_ic_menu_selectall_mtrl_alpha.xml",
+        "size": 920
+      },
+      {
+        "name": "res/drawable/abc_ic_menu_share_mtrl_alpha.xml",
+        "size": 980
+      },
+      {
+        "name": "res/drawable/abc_ic_search_api_material.xml",
+        "size": 812
+      },
+      {
+        "name": "res/drawable/abc_ic_voice_search_api_material.xml",
+        "size": 828
+      },
+      {
+        "name": "res/drawable/abc_item_background_holo_dark.xml",
+        "size": 1012
+      },
+      {
+        "name": "res/drawable/abc_item_background_holo_light.xml",
+        "size": 1012
+      },
+      {
+        "name": "res/drawable/abc_list_selector_background_transition_holo_dark.xml",
+        "size": 424
+      },
+      {
+        "name": "res/drawable/abc_list_selector_background_transition_holo_light.xml",
+        "size": 424
+      },
+      {
+        "name": "res/drawable/abc_list_selector_holo_dark.xml",
+        "size": 1064
+      },
+      {
+        "name": "res/drawable/abc_list_selector_holo_light.xml",
+        "size": 1064
+      },
+      {
+        "name": "res/drawable/abc_ratingbar_indicator_material.xml",
+        "size": 124
+      },
+      {
+        "name": "res/drawable/abc_ratingbar_material.xml",
+        "size": 124
+      },
+      {
+        "name": "res/drawable/abc_ratingbar_small_material.xml",
+        "size": 124
+      },
+      {
+        "name": "res/drawable/abc_seekbar_thumb_material.xml",
+        "size": 1100
+      },
+      {
+        "name": "res/drawable/abc_seekbar_tick_mark_material.xml",
+        "size": 516
+      },
+      {
+        "name": "res/drawable/abc_seekbar_track_material.xml",
+        "size": 1408
+      },
+      {
+        "name": "res/drawable/abc_spinner_textfield_background_material.xml",
+        "size": 1160
+      },
+      {
+        "name": "res/drawable/abc_star_black_48dp.xml",
+        "size": 640
+      },
+      {
+        "name": "res/drawable/abc_star_half_black_48dp.xml",
+        "size": 600
+      },
+      {
+        "name": "res/drawable/abc_switch_thumb_material.xml",
+        "size": 464
+      },
+      {
+        "name": "res/drawable/abc_tab_indicator_material.xml",
+        "size": 468
+      },
+      {
+        "name": "res/drawable/abc_text_cursor_material.xml",
+        "size": 516
+      },
+      {
+        "name": "res/drawable/abc_textfield_search_material.xml",
+        "size": 756
+      },
+      {
+        "name": "res/drawable/abc_vector_test.xml",
+        "size": 612
+      },
+      {
+        "name": "res/drawable/app_lock_circle.xml",
+        "size": 516
+      },
+      {
+        "name": "res/drawable/app_lock_circle_empty.xml",
+        "size": 516
+      },
+      {
+        "name": "res/drawable/appslock_key_placeholder.xml",
+        "size": 592
+      },
+      {
+        "name": "res/drawable/avd_hide_password.xml",
+        "size": 660
+      },
+      {
+        "name": "res/drawable/avd_show_password.xml",
+        "size": 660
+      },
+      {
+        "name": "res/drawable/border_all.xml",
+        "size": 884
+      },
+      {
+        "name": "res/drawable/border_under.xml",
+        "size": 776
+      },
+      {
+        "name": "res/drawable/btn_bcheck.xml",
+        "size": 464
+      },
+      {
+        "name": "res/drawable/btn_check.xml",
+        "size": 464
+      },
+      {
+        "name": "res/drawable/btn_checkbox_checked_mtrl.xml",
+        "size": 2688
+      },
+      {
+        "name": "res/drawable/btn_checkbox_checked_to_unchecked_mtrl_animation.xml",
+        "size": 688
+      },
+      {
+        "name": "res/drawable/btn_checkbox_unchecked_mtrl.xml",
+        "size": 2660
+      },
+      {
+        "name": "res/drawable/btn_checkbox_unchecked_to_checked_mtrl_animation.xml",
+        "size": 688
+      },
+      {
+        "name": "res/drawable/btn_radio_off_mtrl.xml",
+        "size": 1728
+      },
+      {
+        "name": "res/drawable/btn_radio_off_to_on_mtrl_animation.xml",
+        "size": 680
+      },
+      {
+        "name": "res/drawable/btn_radio_on_mtrl.xml",
+        "size": 1656
+      },
+      {
+        "name": "res/drawable/btn_radio_on_to_off_mtrl_animation.xml",
+        "size": 680
+      },
+      {
+        "name": "res/drawable/button.xml",
+        "size": 748
+      },
+      {
+        "name": "res/drawable/button_disabled.xml",
+        "size": 748
+      },
+      {
+        "name": "res/drawable/button_draw.xml",
+        "size": 748
+      },
+      {
+        "name": "res/drawable/button_iptime_settings.xml",
+        "size": 2040
+      },
+      {
+        "name": "res/drawable/button_new_iptime.xml",
+        "size": 2040
+      },
+      {
+        "name": "res/drawable/button_new_iptime_2.xml",
+        "size": 2040
+      },
+      {
+        "name": "res/drawable/button_new_iptime_3.xml",
+        "size": 2040
+      },
+      {
+        "name": "res/drawable/button_new_iptime_ddns.xml",
+        "size": 2040
+      },
+      {
+        "name": "res/drawable/captcha_bg.xml",
+        "size": 484
+      },
+      {
+        "name": "res/drawable/custom_progress_bar.xml",
+        "size": 1420
+      },
+      {
+        "name": "res/drawable/design_fab_background.xml",
+        "size": 372
+      },
+      {
+        "name": "res/drawable/design_ic_visibility.xml",
+        "size": 540
+      },
+      {
+        "name": "res/drawable/design_ic_visibility_off.xml",
+        "size": 1144
+      },
+      {
+        "name": "res/drawable/design_password_eye.xml",
+        "size": 816
+      },
+      {
+        "name": "res/drawable/design_snackbar_background.xml",
+        "size": 484
+      },
+      {
+        "name": "res/drawable/edit_ddns_disabled.xml",
+        "size": 540
+      },
+      {
+        "name": "res/drawable/edit_disabled.xml",
+        "size": 412
+      },
+      {
+        "name": "res/drawable/edit_nas_nvr.xml",
+        "size": 992
+      },
+      {
+        "name": "res/drawable/edit_normal_text.xml",
+        "size": 540
+      },
+      {
+        "name": "res/drawable/edit_text_style.xml",
+        "size": 1092
+      },
+      {
+        "name": "res/drawable/ic_call_answer.xml",
+        "size": 1356
+      },
+      {
+        "name": "res/drawable/ic_call_answer_low.xml",
+        "size": 1320
+      },
+      {
+        "name": "res/drawable/ic_call_answer_video.xml",
+        "size": 772
+      },
+      {
+        "name": "res/drawable/ic_call_answer_video_low.xml",
+        "size": 736
+      },
+      {
+        "name": "res/drawable/ic_call_decline.xml",
+        "size": 1528
+      },
+      {
+        "name": "res/drawable/ic_call_decline_low.xml",
+        "size": 1492
+      },
+      {
+        "name": "res/drawable/ic_clock_black_24dp.xml",
+        "size": 752
+      },
+      {
+        "name": "res/drawable/ic_keyboard_black_24dp.xml",
+        "size": 852
+      },
+      {
+        "name": "res/drawable/ic_mtrl_checked_circle.xml",
+        "size": 672
+      },
+      {
+        "name": "res/drawable/ic_mtrl_chip_checked_black.xml",
+        "size": 600
+      },
+      {
+        "name": "res/drawable/ic_mtrl_chip_checked_circle.xml",
+        "size": 940
+      },
+      {
+        "name": "res/drawable/ic_mtrl_chip_close_circle.xml",
+        "size": 808
+      },
+      {
+        "name": "res/drawable/listitem_even.xml",
+        "size": 464
+      },
+      {
+        "name": "res/drawable/listitem_odd.xml",
+        "size": 464
+      },
+      {
+        "name": "res/drawable/listitem_searched.xml",
+        "size": 464
+      },
+      {
+        "name": "res/drawable/loading_layout_background.xml",
+        "size": 632
+      },
+      {
+        "name": "res/drawable/material_ic_calendar_black_24dp.xml",
+        "size": 696
+      },
+      {
+        "name": "res/drawable/material_ic_clear_black_24dp.xml",
+        "size": 752
+      },
+      {
+        "name": "res/drawable/material_ic_edit_black_24dp.xml",
+        "size": 716
+      },
+      {
+        "name": "res/drawable/material_ic_keyboard_arrow_left_black_24dp.xml",
+        "size": 712
+      },
+      {
+        "name": "res/drawable/material_ic_keyboard_arrow_right_black_24dp.xml",
+        "size": 700
+      },
+      {
+        "name": "res/drawable/material_ic_menu_arrow_down_black_24dp.xml",
+        "size": 648
+      },
+      {
+        "name": "res/drawable/material_ic_menu_arrow_up_black_24dp.xml",
+        "size": 648
+      },
+      {
+        "name": "res/drawable/motion_detail_drawable.xml",
+        "size": 596
+      },
+      {
+        "name": "res/drawable/move_exit_button.xml",
+        "size": 464
+      },
+      {
+        "name": "res/drawable/mtrl_dialog_background.xml",
+        "size": 716
+      },
+      {
+        "name": "res/drawable/mtrl_dropdown_arrow.xml",
+        "size": 464
+      },
+      {
+        "name": "res/drawable/mtrl_ic_arrow_drop_down.xml",
+        "size": 564
+      },
+      {
+        "name": "res/drawable/mtrl_ic_arrow_drop_up.xml",
+        "size": 564
+      },
+      {
+        "name": "res/drawable/mtrl_ic_cancel.xml",
+        "size": 724
+      },
+      {
+        "name": "res/drawable/mtrl_ic_error.xml",
+        "size": 644
+      },
+      {
+        "name": "res/drawable/mtrl_popupmenu_background.xml",
+        "size": 740
+      },
+      {
+        "name": "res/drawable/mtrl_popupmenu_background_dark.xml",
+        "size": 740
+      },
+      {
+        "name": "res/drawable/mtrl_tabs_default_indicator.xml",
+        "size": 628
+      },
+      {
+        "name": "res/drawable/music_detail_bg.xml",
+        "size": 460
+      },
+      {
+        "name": "res/drawable/music_listitem_even.xml",
+        "size": 464
+      },
+      {
+        "name": "res/drawable/music_listitem_odd.xml",
+        "size": 464
+      },
+      {
+        "name": "res/drawable/music_seekbar.xml",
+        "size": 1312
+      },
+      {
+        "name": "res/drawable/music_seekbar_thumb.xml",
+        "size": 808
+      },
+      {
+        "name": "res/drawable/navigation_empty_icon.xml",
+        "size": 516
+      },
+      {
+        "name": "res/drawable/notification_bg.xml",
+        "size": 532
+      },
+      {
+        "name": "res/drawable/notification_bg_low.xml",
+        "size": 532
+      },
+      {
+        "name": "res/drawable/notification_icon_background.xml",
+        "size": 372
+      },
+      {
+        "name": "res/drawable/notification_tile_bg.xml",
+        "size": 304
+      },
+      {
+        "name": "res/drawable/pathborder.xml",
+        "size": 812
+      },
+      {
+        "name": "res/drawable/preset_btn_hor_assigned.xml",
+        "size": 748
+      },
+      {
+        "name": "res/drawable/preset_btn_vert_assigned.xml",
+        "size": 748
+      },
+      {
+        "name": "res/drawable/preset_hor_layout_border.xml",
+        "size": 540
+      },
+      {
+        "name": "res/drawable/preset_select_popup_background.xml",
+        "size": 748
+      },
+      {
+        "name": "res/drawable/preset_select_popup_hor_background.xml",
+        "size": 748
+      },
+      {
+        "name": "res/drawable/ptz_hor_layout_background.xml",
+        "size": 520
+      },
+      {
+        "name": "res/drawable/radio_btn_drawable.xml",
+        "size": 484
+      },
+      {
+        "name": "res/drawable/rec_layout_bkgnd.xml",
+        "size": 632
+      },
+      {
+        "name": "res/drawable/rec_layout_bkgnd_nas.xml",
+        "size": 632
+      },
+      {
+        "name": "res/drawable/relbackground.xml",
+        "size": 464
+      },
+      {
+        "name": "res/drawable/round_rect.xml",
+        "size": 628
+      },
+      {
+        "name": "res/drawable/rtsp_off_bkgnd.xml",
+        "size": 628
+      },
+      {
+        "name": "res/drawable/server_list_btn.xml",
+        "size": 1032
+      },
+      {
+        "name": "res/drawable/shape_switch_thumb_off.xml",
+        "size": 628
+      },
+      {
+        "name": "res/drawable/shape_switch_thumb_on.xml",
+        "size": 628
+      },
+      {
+        "name": "res/drawable/shape_switch_thumb_selector.xml",
+        "size": 484
+      },
+      {
+        "name": "res/drawable/shape_switch_track_off.xml",
+        "size": 628
+      },
+      {
+        "name": "res/drawable/shape_switch_track_on.xml",
+        "size": 628
+      },
+      {
+        "name": "res/drawable/shape_switch_track_selector.xml",
+        "size": 484
+      },
+      {
+        "name": "res/drawable/switch_selector.xml",
+        "size": 484
+      },
+      {
+        "name": "res/drawable/test_custom_background.xml",
+        "size": 336
+      },
+      {
+        "name": "res/drawable/test_level_drawable.xml",
+        "size": 448
+      },
+      {
+        "name": "res/drawable/titleborder.xml",
+        "size": 812
+      },
+      {
+        "name": "res/drawable/tooltip_frame_dark.xml",
+        "size": 484
+      },
+      {
+        "name": "res/drawable/tooltip_frame_light.xml",
+        "size": 484
+      },
+      {
+        "name": "res/drawable-hdpi-v4/allow_after_block.png",
+        "size": 153
+      },
+      {
+        "name": "res/drawable-hdpi-v4/app_delete_num.png",
+        "size": 789
+      },
+      {
+        "name": "res/drawable-hdpi-v4/app_lock.png",
+        "size": 157
+      },
+      {
+        "name": "res/drawable-hdpi-v4/app_unlock.png",
+        "size": 165
+      },
+      {
+        "name": "res/drawable-hdpi-v4/arrow_down.png",
+        "size": 164
+      },
+      {
+        "name": "res/drawable-hdpi-v4/arrow_up.png",
+        "size": 154
+      },
+      {
+        "name": "res/drawable-hdpi-v4/block_always.png",
+        "size": 144
+      },
+      {
+        "name": "res/drawable-hdpi-v4/blocking.png",
+        "size": 130
+      },
+      {
+        "name": "res/drawable-hdpi-v4/btn_bcheck_check.png",
+        "size": 729
+      },
+      {
+        "name": "res/drawable-hdpi-v4/btn_bcheck_check_disabled.png",
+        "size": 643
+      },
+      {
+        "name": "res/drawable-hdpi-v4/btn_bcheck_uncheck.png",
+        "size": 106
+      },
+      {
+        "name": "res/drawable-hdpi-v4/btn_bcheck_uncheck_disabled.png",
+        "size": 105
+      },
+      {
+        "name": "res/drawable-hdpi-v4/cam_add_manual.png",
+        "size": 2354
+      },
+      {
+        "name": "res/drawable-hdpi-v4/cam_add_nas.png",
+        "size": 1445
+      },
+      {
+        "name": "res/drawable-hdpi-v4/cam_add_onvif.png",
+        "size": 2805
+      },
+      {
+        "name": "res/drawable-hdpi-v4/cam_list.png",
+        "size": 1141
+      },
+      {
+        "name": "res/drawable-hdpi-v4/cam_list_iptime.png",
+        "size": 925
+      },
+      {
+        "name": "res/drawable-hdpi-v4/cam_list_iptime_c200e.png",
+        "size": 892
+      },
+      {
+        "name": "res/drawable-hdpi-v4/capture.png",
+        "size": 373
+      },
+      {
+        "name": "res/drawable-hdpi-v4/caution_icon.png",
+        "size": 1045
+      },
+      {
+        "name": "res/drawable-hdpi-v4/click_bottom.png",
+        "size": 231
+      },
+      {
+        "name": "res/drawable-hdpi-v4/click_top.png",
+        "size": 229
+      },
+      {
+        "name": "res/drawable-hdpi-v4/connected.png",
+        "size": 18149
+      },
+      {
+        "name": "res/drawable-hdpi-v4/connected_c200e.png",
+        "size": 8894
+      },
+      {
+        "name": "res/drawable-hdpi-v4/date_arrow.png",
+        "size": 467
+      },
+      {
+        "name": "res/drawable-hdpi-v4/date_arrow_disabled.png",
+        "size": 400
+      },
+      {
+        "name": "res/drawable-hdpi-v4/dayback.png",
+        "size": 494
+      },
+      {
+        "name": "res/drawable-hdpi-v4/ddns_delete.png",
+        "size": 130
+      },
+      {
+        "name": "res/drawable-hdpi-v4/ddns_update.png",
+        "size": 622
+      },
+      {
+        "name": "res/drawable-hdpi-v4/event_alarm.png",
+        "size": 519
+      },
+      {
+        "name": "res/drawable-hdpi-v4/event_left.png",
+        "size": 340
+      },
+      {
+        "name": "res/drawable-hdpi-v4/event_right.png",
+        "size": 338
+      },
+      {
+        "name": "res/drawable-hdpi-v4/exit.png",
+        "size": 571
+      },
+      {
+        "name": "res/drawable-hdpi-v4/exit_pressed.png",
+        "size": 425
+      },
+      {
+        "name": "res/drawable-hdpi-v4/explain.png",
+        "size": 490
+      },
+      {
+        "name": "res/drawable-hdpi-v4/file_sort_ascending.png",
+        "size": 337
+      },
+      {
+        "name": "res/drawable-hdpi-v4/finish_icon.png",
+        "size": 10079
+      },
+      {
+        "name": "res/drawable-hdpi-v4/finish_icon_c200e.png",
+        "size": 9742
+      },
+      {
+        "name": "res/drawable-hdpi-v4/flip_loading.png",
+        "size": 264
+      },
+      {
+        "name": "res/drawable-hdpi-v4/flip_off.png",
+        "size": 563
+      },
+      {
+        "name": "res/drawable-hdpi-v4/flip_on.png",
+        "size": 537
+      },
+      {
+        "name": "res/drawable-hdpi-v4/greeting.png",
+        "size": 28068
+      },
+      {
+        "name": "res/drawable-hdpi-v4/guide_wired_network.png",
+        "size": 22848
+      },
+      {
+        "name": "res/drawable-hdpi-v4/ic_back.png",
+        "size": 362
+      },
+      {
+        "name": "res/drawable-hdpi-v4/ic_blet.png",
+        "size": 549
+      },
+      {
+        "name": "res/drawable-hdpi-v4/ic_connection_mode.png",
+        "size": 342
+      },
+      {
+        "name": "res/drawable-hdpi-v4/ic_file_search.png",
+        "size": 966
+      },
+      {
+        "name": "res/drawable-hdpi-v4/ic_menu_delete.png",
+        "size": 441
+      },
+      {
+        "name": "res/drawable-hdpi-v4/ic_menu_share.png",
+        "size": 546
+      },
+      {
+        "name": "res/drawable-hdpi-v4/ic_qr_model_c200.png",
+        "size": 2563
+      },
+      {
+        "name": "res/drawable-hdpi-v4/ic_qr_model_c200e.png",
+        "size": 2479
+      },
+      {
+        "name": "res/drawable-hdpi-v4/ic_radio_off.png",
+        "size": 1069
+      },
+      {
+        "name": "res/drawable-hdpi-v4/ic_radio_on.png",
+        "size": 1233
+      },
+      {
+        "name": "res/drawable-hdpi-v4/ic_sdcard.png",
+        "size": 191
+      },
+      {
+        "name": "res/drawable-hdpi-v4/ic_search_title.png",
+        "size": 750
+      },
+      {
+        "name": "res/drawable-hdpi-v4/ic_voice_rec.png",
+        "size": 677
+      },
+      {
+        "name": "res/drawable-hdpi-v4/icon_check_gallery.png",
+        "size": 446
+      },
+      {
+        "name": "res/drawable-hdpi-v4/icon_play.png",
+        "size": 1727
+      },
+      {
+        "name": "res/drawable-hdpi-v4/info_icon.png",
+        "size": 1045
+      },
+      {
+        "name": "res/drawable-hdpi-v4/init_img_01.png",
+        "size": 18049
+      },
+      {
+        "name": "res/drawable-hdpi-v4/init_img_01_c200e.png",
+        "size": 8775
+      },
+      {
+        "name": "res/drawable-hdpi-v4/init_img_02.png",
+        "size": 29664
+      },
+      {
+        "name": "res/drawable-hdpi-v4/init_img_02_c200e.png",
+        "size": 27040
+      },
+      {
+        "name": "res/drawable-hdpi-v4/intro.png",
+        "size": 23777
+      },
+      {
+        "name": "res/drawable-hdpi-v4/intro_under.png",
+        "size": 2379
+      },
+      {
+        "name": "res/drawable-hdpi-v4/invert_updown.png",
+        "size": 670
+      },
+      {
+        "name": "res/drawable-hdpi-v4/ipcam_notsearched.png",
+        "size": 1642
+      },
+      {
+        "name": "res/drawable-hdpi-v4/iptime_logo.png",
+        "size": 698
+      },
+      {
+        "name": "res/drawable-hdpi-v4/live_hd.png",
+        "size": 657
+      },
+      {
+        "name": "res/drawable-hdpi-v4/live_new.png",
+        "size": 492
+      },
+      {
+        "name": "res/drawable-hdpi-v4/live_pause.png",
+        "size": 123
+      },
+      {
+        "name": "res/drawable-hdpi-v4/live_play.png",
+        "size": 374
+      },
+      {
+        "name": "res/drawable-hdpi-v4/live_sd.png",
+        "size": 682
+      },
+      {
+        "name": "res/drawable-hdpi-v4/live_vertical_mute.png",
+        "size": 1566
+      },
+      {
+        "name": "res/drawable-hdpi-v4/live_vertical_pause.png",
+        "size": 1197
+      },
+      {
+        "name": "res/drawable-hdpi-v4/live_vertical_play.png",
+        "size": 1550
+      },
+      {
+        "name": "res/drawable-hdpi-v4/live_vertical_sound_on.png",
+        "size": 1385
+      },
+      {
+        "name": "res/drawable-hdpi-v4/local.png",
+        "size": 148
+      },
+      {
+        "name": "res/drawable-hdpi-v4/menu_icon.png",
+        "size": 138
+      },
+      {
+        "name": "res/drawable-hdpi-v4/menu_icon_white.png",
+        "size": 127
+      },
+      {
+        "name": "res/drawable-hdpi-v4/menu_refresh.png",
+        "size": 343
+      },
+      {
+        "name": "res/drawable-hdpi-v4/mirror_loading.png",
+        "size": 190
+      },
+      {
+        "name": "res/drawable-hdpi-v4/mirror_off.png",
+        "size": 504
+      },
+      {
+        "name": "res/drawable-hdpi-v4/mirror_on.png",
+        "size": 459
+      },
+      {
+        "name": "res/drawable-hdpi-v4/motion_compact.png",
+        "size": 381
+      },
+      {
+        "name": "res/drawable-hdpi-v4/motion_full.png",
+        "size": 371
+      },
+      {
+        "name": "res/drawable-hdpi-v4/motion_live_pause.png",
+        "size": 152
+      },
+      {
+        "name": "res/drawable-hdpi-v4/motion_live_play.png",
+        "size": 570
+      },
+      {
+        "name": "res/drawable-hdpi-v4/nas.png",
+        "size": 196
+      },
+      {
+        "name": "res/drawable-hdpi-v4/new_back_arrow.png",
+        "size": 998
+      },
+      {
+        "name": "res/drawable-hdpi-v4/new_loading.png",
+        "size": 1020
+      },
+      {
+        "name": "res/drawable-hdpi-v4/new_loading_big.gif",
+        "size": 11819
+      },
+      {
+        "name": "res/drawable-hdpi-v4/new_loading_small.gif",
+        "size": 3899
+      },
+      {
+        "name": "res/drawable-hdpi-v4/next.png",
+        "size": 403
+      },
+      {
+        "name": "res/drawable-hdpi-v4/notice.png",
+        "size": 100
+      },
+      {
+        "name": "res/drawable-hdpi-v4/notification_oversize_large_icon_bg.png",
+        "size": 909
+      },
+      {
+        "name": "res/drawable-hdpi-v4/preset_01.png",
+        "size": 94
+      },
+      {
+        "name": "res/drawable-hdpi-v4/preset_02.png",
+        "size": 107
+      },
+      {
+        "name": "res/drawable-hdpi-v4/preset_03.png",
+        "size": 98
+      },
+      {
+        "name": "res/drawable-hdpi-v4/preset_04.png",
+        "size": 104
+      },
+      {
+        "name": "res/drawable-hdpi-v4/preset_05.png",
+        "size": 107
+      },
+      {
+        "name": "res/drawable-hdpi-v4/preset_close.png",
+        "size": 323
+      },
+      {
+        "name": "res/drawable-hdpi-v4/preset_g01.png",
+        "size": 87
+      },
+      {
+        "name": "res/drawable-hdpi-v4/preset_g02.png",
+        "size": 102
+      },
+      {
+        "name": "res/drawable-hdpi-v4/preset_g03.png",
+        "size": 92
+      },
+      {
+        "name": "res/drawable-hdpi-v4/preset_g04.png",
+        "size": 100
+      },
+      {
+        "name": "res/drawable-hdpi-v4/preset_g05.png",
+        "size": 99
+      },
+      {
+        "name": "res/drawable-hdpi-v4/preset_h01.png",
+        "size": 85
+      },
+      {
+        "name": "res/drawable-hdpi-v4/preset_h02.png",
+        "size": 102
+      },
+      {
+        "name": "res/drawable-hdpi-v4/preset_h03.png",
+        "size": 92
+      },
+      {
+        "name": "res/drawable-hdpi-v4/preset_h04.png",
+        "size": 101
+      },
+      {
+        "name": "res/drawable-hdpi-v4/preset_h05.png",
+        "size": 99
+      },
+      {
+        "name": "res/drawable-hdpi-v4/preset_hclose.png",
+        "size": 219
+      },
+      {
+        "name": "res/drawable-hdpi-v4/preset_hopen.png",
+        "size": 231
+      },
+      {
+        "name": "res/drawable-hdpi-v4/preset_open.png",
+        "size": 331
+      },
+      {
+        "name": "res/drawable-hdpi-v4/prev.png",
+        "size": 406
+      },
+      {
+        "name": "res/drawable-hdpi-v4/pt_not_support_icon.png",
+        "size": 1004
+      },
+      {
+        "name": "res/drawable-hdpi-v4/ptz_back_colorful.png",
+        "size": 9350
+      },
+      {
+        "name": "res/drawable-hdpi-v4/ptz_back_gray.png",
+        "size": 4363
+      },
+      {
+        "name": "res/drawable-hdpi-v4/ptz_begin_gray.png",
+        "size": 3485
+      },
+      {
+        "name": "res/drawable-hdpi-v4/ptz_center.png",
+        "size": 116
+      },
+      {
+        "name": "res/drawable-hdpi-v4/qr_desc.png",
+        "size": 2387
+      },
+      {
+        "name": "res/drawable-hdpi-v4/qr_reg.png",
+        "size": 1419
+      },
+      {
+        "name": "res/drawable-hdpi-v4/rec_default.png",
+        "size": 1653
+      },
+      {
+        "name": "res/drawable-hdpi-v4/rec_icon.png",
+        "size": 572
+      },
+      {
+        "name": "res/drawable-hdpi-v4/rec_on.png",
+        "size": 2360
+      },
+      {
+        "name": "res/drawable-hdpi-v4/rec_sound_hor_defalut.png",
+        "size": 688
+      },
+      {
+        "name": "res/drawable-hdpi-v4/rec_sound_hor_on.png",
+        "size": 1650
+      },
+      {
+        "name": "res/drawable-hdpi-v4/rec_sound_vertical_defalut.png",
+        "size": 1823
+      },
+      {
+        "name": "res/drawable-hdpi-v4/rec_sound_vertical_on.png",
+        "size": 1930
+      },
+      {
+        "name": "res/drawable-hdpi-v4/refresh.png",
+        "size": 1252
+      },
+      {
+        "name": "res/drawable-hdpi-v4/refresh_pressed.png",
+        "size": 1260
+      },
+      {
+        "name": "res/drawable-hdpi-v4/reg_cam.png",
+        "size": 1453
+      },
+      {
+        "name": "res/drawable-hdpi-v4/reg_cam_iptime.png",
+        "size": 1349
+      },
+      {
+        "name": "res/drawable-hdpi-v4/reg_cam_iptime_c200e.png",
+        "size": 1172
+      },
+      {
+        "name": "res/drawable-hdpi-v4/right_arrow.png",
+        "size": 465
+      },
+      {
+        "name": "res/drawable-hdpi-v4/rtsp_block_btn.png",
+        "size": 156
+      },
+      {
+        "name": "res/drawable-hdpi-v4/rtsp_block_del_btn.png",
+        "size": 213
+      },
+      {
+        "name": "res/drawable-hdpi-v4/screen_ratio_full_off.png",
+        "size": 195
+      },
+      {
+        "name": "res/drawable-hdpi-v4/screen_ratio_full_on.png",
+        "size": 200
+      },
+      {
+        "name": "res/drawable-hdpi-v4/search.png",
+        "size": 803
+      },
+      {
+        "name": "res/drawable-hdpi-v4/set.png",
+        "size": 1401
+      },
+      {
+        "name": "res/drawable-hdpi-v4/setting_arrow.png",
+        "size": 631
+      },
+      {
+        "name": "res/drawable-hdpi-v4/setting_caution.png",
+        "size": 294
+      },
+      {
+        "name": "res/drawable-hdpi-v4/setting_icon_cam.png",
+        "size": 1073
+      },
+      {
+        "name": "res/drawable-hdpi-v4/setting_icon_ddns.png",
+        "size": 3177
+      },
+      {
+        "name": "res/drawable-hdpi-v4/setting_icon_event.png",
+        "size": 935
+      },
+      {
+        "name": "res/drawable-hdpi-v4/setting_icon_ext_con.png",
+        "size": 1496
+      },
+      {
+        "name": "res/drawable-hdpi-v4/setting_icon_firm.png",
+        "size": 835
+      },
+      {
+        "name": "res/drawable-hdpi-v4/setting_icon_nas_record.png",
+        "size": 1228
+      },
+      {
+        "name": "res/drawable-hdpi-v4/setting_icon_network.png",
+        "size": 1148
+      },
+      {
+        "name": "res/drawable-hdpi-v4/setting_icon_rec_sched.png",
+        "size": 1072
+      },
+      {
+        "name": "res/drawable-hdpi-v4/setting_icon_sysconf.png",
+        "size": 843
+      },
+      {
+        "name": "res/drawable-hdpi-v4/setting_icon_syslog.png",
+        "size": 695
+      },
+      {
+        "name": "res/drawable-hdpi-v4/setting_icon_wireless.png",
+        "size": 748
+      },
+      {
+        "name": "res/drawable-hdpi-v4/setting_rtsp.png",
+        "size": 1593
+      },
+      {
+        "name": "res/drawable-hdpi-v4/setting_rtsp_con_info.png",
+        "size": 1519
+      },
+      {
+        "name": "res/drawable-hdpi-v4/settings.png",
+        "size": 643
+      },
+      {
+        "name": "res/drawable-hdpi-v4/settings_cam.png",
+        "size": 830
+      },
+      {
+        "name": "res/drawable-hdpi-v4/signal_level_0.png",
+        "size": 147
+      },
+      {
+        "name": "res/drawable-hdpi-v4/signal_level_2.png",
+        "size": 157
+      },
+      {
+        "name": "res/drawable-hdpi-v4/signal_level_3.png",
+        "size": 145
+      },
+      {
+        "name": "res/drawable-hdpi-v4/signal_level_4.png",
+        "size": 140
+      },
+      {
+        "name": "res/drawable-hdpi-v4/snapshot_loading.gif",
+        "size": 11520
+      },
+      {
+        "name": "res/drawable-hdpi-v4/snoti_both.png",
+        "size": 7833
+      },
+      {
+        "name": "res/drawable-hdpi-v4/snoti_left.png",
+        "size": 6618
+      },
+      {
+        "name": "res/drawable-hdpi-v4/snoti_right.png",
+        "size": 6540
+      },
+      {
+        "name": "res/drawable-hdpi-v4/sound_mute.png",
+        "size": 450
+      },
+      {
+        "name": "res/drawable-hdpi-v4/sound_on.png",
+        "size": 291
+      },
+      {
+        "name": "res/drawable-hdpi-v4/swipe_guide.png",
+        "size": 19344
+      },
+      {
+        "name": "res/drawable-hdpi-v4/switch_new_off.png",
+        "size": 1381
+      },
+      {
+        "name": "res/drawable-hdpi-v4/switch_new_on.png",
+        "size": 1622
+      },
+      {
+        "name": "res/drawable-hdpi-v4/textview_date.xml",
+        "size": 648
+      },
+      {
+        "name": "res/drawable-hdpi-v4/textview_date_disabled.xml",
+        "size": 648
+      },
+      {
+        "name": "res/drawable-hdpi-v4/wifi_checked.png",
+        "size": 606
+      },
+      {
+        "name": "res/drawable-hdpi-v4/wireless_security.png",
+        "size": 192
+      },
+      {
+        "name": "res/drawable-hdpi-v4/zoom_in.png",
+        "size": 412
+      },
+      {
+        "name": "res/drawable-hdpi-v4/zoom_in_rec.png",
+        "size": 271
+      },
+      {
+        "name": "res/drawable-hdpi-v4/zoom_out.png",
+        "size": 409
+      },
+      {
+        "name": "res/drawable-hdpi-v4/zoom_out_rec.png",
+        "size": 260
+      },
+      {
+        "name": "res/drawable-v21/abc_action_bar_item_background_material.xml",
+        "size": 264
+      },
+      {
+        "name": "res/drawable-v21/abc_btn_colored_material.xml",
+        "size": 1716
+      },
+      {
+        "name": "res/drawable-v21/abc_dialog_material_background.xml",
+        "size": 716
+      },
+      {
+        "name": "res/drawable-v21/abc_edit_text_material.xml",
+        "size": 1172
+      },
+      {
+        "name": "res/drawable-v21/abc_list_divider_material.xml",
+        "size": 516
+      },
+      {
+        "name": "res/drawable-v21/appslock.xml",
+        "size": 680
+      },
+      {
+        "name": "res/drawable-v21/appslock_key.xml",
+        "size": 824
+      },
+      {
+        "name": "res/drawable-v21/design_bottom_navigation_item_background.xml",
+        "size": 264
+      },
+      {
+        "name": "res/drawable-v21/material_cursor_drawable.xml",
+        "size": 588
+      },
+      {
+        "name": "res/drawable-v21/notification_action_background.xml",
+        "size": 1180
+      },
+      {
+        "name": "res/drawable-v23/abc_control_background_material.xml",
+        "size": 304
+      },
+      {
+        "name": "res/drawable-v23/mtrl_popupmenu_background_dark.xml",
+        "size": 1228
+      },
+      {
+        "name": "res/drawable-watch-v20/abc_dialog_material_background.xml",
+        "size": 372
+      },
+      {
+        "name": "res/drawable-xhdpi-v4/preview_name_bk.xml",
+        "size": 632
+      },
+      {
+        "name": "res/drawable-xhdpi-v4/relbackground_2.xml",
+        "size": 464
+      },
+      {
+        "name": "res/drawable-xhdpi-v4/relbackground_nas_event.xml",
+        "size": 972
+      },
+      {
+        "name": "res/interpolator/btn_checkbox_checked_mtrl_animation_interpolator_0.xml",
+        "size": 316
+      },
+      {
+        "name": "res/interpolator/btn_checkbox_checked_mtrl_animation_interpolator_1.xml",
+        "size": 328
+      },
+      {
+        "name": "res/interpolator/btn_checkbox_unchecked_mtrl_animation_interpolator_0.xml",
+        "size": 316
+      },
+      {
+        "name": "res/interpolator/btn_checkbox_unchecked_mtrl_animation_interpolator_1.xml",
+        "size": 328
+      },
+      {
+        "name": "res/interpolator/btn_radio_to_off_mtrl_animation_interpolator_0.xml",
+        "size": 320
+      },
+      {
+        "name": "res/interpolator/btn_radio_to_on_mtrl_animation_interpolator_0.xml",
+        "size": 320
+      },
+      {
+        "name": "res/interpolator/fast_out_slow_in.xml",
+        "size": 400
+      },
+      {
+        "name": "res/interpolator/mtrl_linear.xml",
+        "size": 132
+      },
+      {
+        "name": "res/interpolator-v21/mtrl_fast_out_linear_in.xml",
+        "size": 400
+      },
+      {
+        "name": "res/interpolator-v21/mtrl_fast_out_slow_in.xml",
+        "size": 400
+      },
+      {
+        "name": "res/interpolator-v21/mtrl_linear_out_slow_in.xml",
+        "size": 400
+      },
+      {
+        "name": "res/layout/abc_action_bar_title_item.xml",
+        "size": 872
+      },
+      {
+        "name": "res/layout/abc_action_bar_up_container.xml",
+        "size": 440
+      },
+      {
+        "name": "res/layout/abc_action_menu_item_layout.xml",
+        "size": 768
+      },
+      {
+        "name": "res/layout/abc_action_menu_layout.xml",
+        "size": 576
+      },
+      {
+        "name": "res/layout/abc_action_mode_bar.xml",
+        "size": 464
+      },
+      {
+        "name": "res/layout/abc_action_mode_close_item_material.xml",
+        "size": 840
+      },
+      {
+        "name": "res/layout/abc_activity_chooser_view.xml",
+        "size": 1684
+      },
+      {
+        "name": "res/layout/abc_activity_chooser_view_list_item.xml",
+        "size": 1304
+      },
+      {
+        "name": "res/layout/abc_alert_dialog_button_bar_material.xml",
+        "size": 1536
+      },
+      {
+        "name": "res/layout/abc_alert_dialog_material.xml",
+        "size": 2648
+      },
+      {
+        "name": "res/layout/abc_alert_dialog_title_material.xml",
+        "size": 1560
+      },
+      {
+        "name": "res/layout/abc_cascading_menu_item_layout.xml",
+        "size": 1868
+      },
+      {
+        "name": "res/layout/abc_dialog_title_material.xml",
+        "size": 1116
+      },
+      {
+        "name": "res/layout/abc_expanded_menu_layout.xml",
+        "size": 388
+      },
+      {
+        "name": "res/layout/abc_list_menu_item_checkbox.xml",
+        "size": 528
+      },
+      {
+        "name": "res/layout/abc_list_menu_item_icon.xml",
+        "size": 780
+      },
+      {
+        "name": "res/layout/abc_list_menu_item_layout.xml",
+        "size": 1396
+      },
+      {
+        "name": "res/layout/abc_list_menu_item_radio.xml",
+        "size": 532
+      },
+      {
+        "name": "res/layout/abc_popup_menu_header_item_layout.xml",
+        "size": 848
+      },
+      {
+        "name": "res/layout/abc_popup_menu_item_layout.xml",
+        "size": 2072
+      },
+      {
+        "name": "res/layout/abc_screen_content_include.xml",
+        "size": 548
+      },
+      {
+        "name": "res/layout/abc_screen_simple.xml",
+        "size": 832
+      },
+      {
+        "name": "res/layout/abc_screen_simple_overlay_action_mode.xml",
+        "size": 792
+      },
+      {
+        "name": "res/layout/abc_screen_toolbar.xml",
+        "size": 1504
+      },
+      {
+        "name": "res/layout/abc_search_dropdown_item_icons_2line.xml",
+        "size": 1916
+      },
+      {
+        "name": "res/layout/abc_search_view.xml",
+        "size": 3472
+      },
+      {
+        "name": "res/layout/abc_select_dialog_material.xml",
+        "size": 1020
+      },
+      {
+        "name": "res/layout/abc_tooltip.xml",
+        "size": 1056
+      },
+      {
+        "name": "res/layout/app_lock_settings_layout.xml",
+        "size": 5044
+      },
+      {
+        "name": "res/layout/block_listitem.xml",
+        "size": 3204
+      },
+      {
+        "name": "res/layout/cam_add_option_layout.xml",
+        "size": 1444
+      },
+      {
+        "name": "res/layout/cam_auto_new_and_edit_layout.xml",
+        "size": 5808
+      },
+      {
+        "name": "res/layout/cam_edit_iptime_cam_layout.xml",
+        "size": 22412
+      },
+      {
+        "name": "res/layout/cam_list_item.xml",
+        "size": 2188
+      },
+      {
+        "name": "res/layout/cam_new_and_edit_layout.xml",
+        "size": 8200
+      },
+      {
+        "name": "res/layout/cam_reg_type_select.xml",
+        "size": 4496
+      },
+      {
+        "name": "res/layout/cam_register_layout.xml",
+        "size": 5844
+      },
+      {
+        "name": "res/layout/captcha_layout.xml",
+        "size": 5124
+      },
+      {
+        "name": "res/layout/custom_dialog.xml",
+        "size": 612
+      },
+      {
+        "name": "res/layout/date_check_item.xml",
+        "size": 988
+      },
+      {
+        "name": "res/layout/design_bottom_navigation_item.xml",
+        "size": 1528
+      },
+      {
+        "name": "res/layout/design_bottom_sheet_dialog.xml",
+        "size": 1224
+      },
+      {
+        "name": "res/layout/design_layout_snackbar.xml",
+        "size": 528
+      },
+      {
+        "name": "res/layout/design_layout_snackbar_include.xml",
+        "size": 1444
+      },
+      {
+        "name": "res/layout/design_layout_tab_icon.xml",
+        "size": 408
+      },
+      {
+        "name": "res/layout/design_layout_tab_text.xml",
+        "size": 436
+      },
+      {
+        "name": "res/layout/design_menu_item_action_area.xml",
+        "size": 320
+      },
+      {
+        "name": "res/layout/design_navigation_item.xml",
+        "size": 576
+      },
+      {
+        "name": "res/layout/design_navigation_item_header.xml",
+        "size": 440
+      },
+      {
+        "name": "res/layout/design_navigation_item_separator.xml",
+        "size": 472
+      },
+      {
+        "name": "res/layout/design_navigation_item_subheader.xml",
+        "size": 564
+      },
+      {
+        "name": "res/layout/design_navigation_menu.xml",
+        "size": 528
+      },
+      {
+        "name": "res/layout/design_navigation_menu_item.xml",
+        "size": 856
+      },
+      {
+        "name": "res/layout/design_text_input_end_icon.xml",
+        "size": 616
+      },
+      {
+        "name": "res/layout/design_text_input_start_icon.xml",
+        "size": 612
+      },
+      {
+        "name": "res/layout/dialog_listitem.xml",
+        "size": 756
+      },
+      {
+        "name": "res/layout/dialogitem.xml",
+        "size": 836
+      },
+      {
+        "name": "res/layout/external_country_list_item.xml",
+        "size": 1788
+      },
+      {
+        "name": "res/layout/external_ip_list_item.xml",
+        "size": 2812
+      },
+      {
+        "name": "res/layout/file_player_layout.xml",
+        "size": 13216
+      },
+      {
+        "name": "res/layout/files_on_nas_layout.xml",
+        "size": 5816
+      },
+      {
+        "name": "res/layout/folderlistitem.xml",
+        "size": 1256
+      },
+      {
+        "name": "res/layout/fragment_account_setting.xml",
+        "size": 5060
+      },
+      {
+        "name": "res/layout/fragment_ddns_reg.xml",
+        "size": 8460
+      },
+      {
+        "name": "res/layout/fragment_element.xml",
+        "size": 2844
+      },
+      {
+        "name": "res/layout/fragment_guide_reset.xml",
+        "size": 2332
+      },
+      {
+        "name": "res/layout/fragment_intro.xml",
+        "size": 2720
+      },
+      {
+        "name": "res/layout/fragment_network_select.xml",
+        "size": 8352
+      },
+      {
+        "name": "res/layout/fragment_progress.xml",
+        "size": 4828
+      },
+      {
+        "name": "res/layout/fragment_qr_scan.xml",
+        "size": 2512
+      },
+      {
+        "name": "res/layout/fragment_reg_finish.xml",
+        "size": 8432
+      },
+      {
+        "name": "res/layout/fragment_select_wifi_ap.xml",
+        "size": 3200
+      },
+      {
+        "name": "res/layout/fragment_select_wifi_ap_listitem.xml",
+        "size": 1052
+      },
+      {
+        "name": "res/layout/gelleryitem.xml",
+        "size": 1196
+      },
+      {
+        "name": "res/layout/image_activity.xml",
+        "size": 3200
+      },
+      {
+        "name": "res/layout/ime_base_split_test_activity.xml",
+        "size": 364
+      },
+      {
+        "name": "res/layout/ime_secondary_split_test_activity.xml",
+        "size": 876
+      },
+      {
+        "name": "res/layout/ipdisk_menu.xml",
+        "size": 684
+      },
+      {
+        "name": "res/layout/ipdisk_menu_listitem.xml",
+        "size": 836
+      },
+      {
+        "name": "res/layout/iptime_cam_settings.xml",
+        "size": 3232
+      },
+      {
+        "name": "res/layout/iptime_cam_settings_listitem.xml",
+        "size": 1260
+      },
+      {
+        "name": "res/layout/iptime_setting_camera_settings.xml",
+        "size": 36996
+      },
+      {
+        "name": "res/layout/iptime_setting_ddns_fragment.xml",
+        "size": 10208
+      },
+      {
+        "name": "res/layout/iptime_setting_external_connection.xml",
+        "size": 11664
+      },
+      {
+        "name": "res/layout/iptime_setting_motion_event_fragment.xml",
+        "size": 5668
+      },
+      {
+        "name": "res/layout/iptime_setting_nas_path_dialog.xml",
+        "size": 3264
+      },
+      {
+        "name": "res/layout/iptime_setting_nas_record_fragment.xml",
+        "size": 1596
+      },
+      {
+        "name": "res/layout/iptime_setting_network_fragment.xml",
+        "size": 22236
+      },
+      {
+        "name": "res/layout/iptime_setting_recoding_schedule_fragment.xml",
+        "size": 20084
+      },
+      {
+        "name": "res/layout/iptime_setting_rtsp_connection.xml",
+        "size": 4028
+      },
+      {
+        "name": "res/layout/iptime_setting_rtsp_settings.xml",
+        "size": 10944
+      },
+      {
+        "name": "res/layout/iptime_setting_syslog_fragment.xml",
+        "size": 4384
+      },
+      {
+        "name": "res/layout/iptime_setting_syslog_list_item.xml",
+        "size": 1228
+      },
+      {
+        "name": "res/layout/iptime_setting_system_fragment.xml",
+        "size": 44324
+      },
+      {
+        "name": "res/layout/iptime_setting_upgrade_fragment.xml",
+        "size": 5072
+      },
+      {
+        "name": "res/layout/iptime_setting_wireless_fragment.xml",
+        "size": 6312
+      },
+      {
+        "name": "res/layout/iptime_setting_wireless_listitem.xml",
+        "size": 1552
+      },
+      {
+        "name": "res/layout/line.xml",
+        "size": 436
+      },
+      {
+        "name": "res/layout/listitem.xml",
+        "size": 3960
+      },
+      {
+        "name": "res/layout/login.xml",
+        "size": 7728
+      },
+      {
+        "name": "res/layout/login_for_manual_iptime.xml",
+        "size": 9272
+      },
+      {
+        "name": "res/layout/main.xml",
+        "size": 7176
+      },
+      {
+        "name": "res/layout/main_list.xml",
+        "size": 812
+      },
+      {
+        "name": "res/layout/main_list_image.xml",
+        "size": 512
+      },
+      {
+        "name": "res/layout/main_new_iptime_cam.xml",
+        "size": 1812
+      },
+      {
+        "name": "res/layout/material_chip_input_combo.xml",
+        "size": 372
+      },
+      {
+        "name": "res/layout/material_clock_display.xml",
+        "size": 1172
+      },
+      {
+        "name": "res/layout/material_clock_display_divider.xml",
+        "size": 752
+      },
+      {
+        "name": "res/layout/material_clock_period_toggle.xml",
+        "size": 1504
+      },
+      {
+        "name": "res/layout/material_clockface_textview.xml",
+        "size": 476
+      },
+      {
+        "name": "res/layout/material_clockface_view.xml",
+        "size": 1012
+      },
+      {
+        "name": "res/layout/material_radial_view_group.xml",
+        "size": 768
+      },
+      {
+        "name": "res/layout/material_textinput_timepicker.xml",
+        "size": 1092
+      },
+      {
+        "name": "res/layout/material_time_chip.xml",
+        "size": 380
+      },
+      {
+        "name": "res/layout/material_time_input.xml",
+        "size": 1208
+      },
+      {
+        "name": "res/layout/material_timepicker.xml",
+        "size": 1136
+      },
+      {
+        "name": "res/layout/material_timepicker_dialog.xml",
+        "size": 3132
+      },
+      {
+        "name": "res/layout/material_timepicker_textinput_display.xml",
+        "size": 684
+      },
+      {
+        "name": "res/layout/mtrl_alert_dialog.xml",
+        "size": 2476
+      },
+      {
+        "name": "res/layout/mtrl_alert_dialog_actions.xml",
+        "size": 1620
+      },
+      {
+        "name": "res/layout/mtrl_alert_dialog_title.xml",
+        "size": 956
+      },
+      {
+        "name": "res/layout/mtrl_alert_select_dialog_item.xml",
+        "size": 588
+      },
+      {
+        "name": "res/layout/mtrl_alert_select_dialog_multichoice.xml",
+        "size": 940
+      },
+      {
+        "name": "res/layout/mtrl_alert_select_dialog_singlechoice.xml",
+        "size": 940
+      },
+      {
+        "name": "res/layout/mtrl_calendar_day.xml",
+        "size": 352
+      },
+      {
+        "name": "res/layout/mtrl_calendar_day_of_week.xml",
+        "size": 400
+      },
+      {
+        "name": "res/layout/mtrl_calendar_days_of_week.xml",
+        "size": 436
+      },
+      {
+        "name": "res/layout/mtrl_calendar_horizontal.xml",
+        "size": 1176
+      },
+      {
+        "name": "res/layout/mtrl_calendar_month.xml",
+        "size": 688
+      },
+      {
+        "name": "res/layout/mtrl_calendar_month_labeled.xml",
+        "size": 728
+      },
+      {
+        "name": "res/layout/mtrl_calendar_month_navigation.xml",
+        "size": 1748
+      },
+      {
+        "name": "res/layout/mtrl_calendar_months.xml",
+        "size": 428
+      },
+      {
+        "name": "res/layout/mtrl_calendar_vertical.xml",
+        "size": 740
+      },
+      {
+        "name": "res/layout/mtrl_calendar_year.xml",
+        "size": 352
+      },
+      {
+        "name": "res/layout/mtrl_layout_snackbar.xml",
+        "size": 492
+      },
+      {
+        "name": "res/layout/mtrl_layout_snackbar_include.xml",
+        "size": 952
+      },
+      {
+        "name": "res/layout/mtrl_picker_actions.xml",
+        "size": 984
+      },
+      {
+        "name": "res/layout/mtrl_picker_dialog.xml",
+        "size": 1140
+      },
+      {
+        "name": "res/layout/mtrl_picker_fullscreen.xml",
+        "size": 848
+      },
+      {
+        "name": "res/layout/mtrl_picker_header_dialog.xml",
+        "size": 1440
+      },
+      {
+        "name": "res/layout/mtrl_picker_header_fullscreen.xml",
+        "size": 2728
+      },
+      {
+        "name": "res/layout/mtrl_picker_header_selection_text.xml",
+        "size": 712
+      },
+      {
+        "name": "res/layout/mtrl_picker_header_title_text.xml",
+        "size": 624
+      },
+      {
+        "name": "res/layout/mtrl_picker_header_toggle.xml",
+        "size": 576
+      },
+      {
+        "name": "res/layout/mtrl_picker_text_input_date.xml",
+        "size": 984
+      },
+      {
+        "name": "res/layout/mtrl_picker_text_input_date_range.xml",
+        "size": 1460
+      },
+      {
+        "name": "res/layout/nas_file_download_layout.xml",
+        "size": 2916
+      },
+      {
+        "name": "res/layout/noti_popup_layout.xml",
+        "size": 2116
+      },
+      {
+        "name": "res/layout/notification_template_part_chronometer.xml",
+        "size": 440
+      },
+      {
+        "name": "res/layout/notification_template_part_time.xml",
+        "size": 440
+      },
+      {
+        "name": "res/layout/number_picker_dialog_layout.xml",
+        "size": 1700
+      },
+      {
+        "name": "res/layout/player_cam_info_layout.xml",
+        "size": 7856
+      },
+      {
+        "name": "res/layout/player_host_layout.xml",
+        "size": 428
+      },
+      {
+        "name": "res/layout/player_layout.xml",
+        "size": 26544
+      },
+      {
+        "name": "res/layout/player_remote.xml",
+        "size": 1060
+      },
+      {
+        "name": "res/layout/preset_select_popup.xml",
+        "size": 3084
+      },
+      {
+        "name": "res/layout/record_file_menu.xml",
+        "size": 2416
+      },
+      {
+        "name": "res/layout/record_file_menu_two.xml",
+        "size": 1752
+      },
+      {
+        "name": "res/layout/record_item.xml",
+        "size": 3000
+      },
+      {
+        "name": "res/layout/reg_qr_model_select_layout.xml",
+        "size": 2300
+      },
+      {
+        "name": "res/layout/rtsp_con_listitem.xml",
+        "size": 2540
+      },
+      {
+        "name": "res/layout/secure_url_layout.xml",
+        "size": 3380
+      },
+      {
+        "name": "res/layout/select_dialog_item_material.xml",
+        "size": 640
+      },
+      {
+        "name": "res/layout/select_dialog_multichoice_material.xml",
+        "size": 864
+      },
+      {
+        "name": "res/layout/select_dialog_singlechoice_material.xml",
+        "size": 864
+      },
+      {
+        "name": "res/layout/setting_nas_as_nvr.xml",
+        "size": 11236
+      },
+      {
+        "name": "res/layout/spinner_item.xml",
+        "size": 432
+      },
+      {
+        "name": "res/layout/support_simple_spinner_dropdown_item.xml",
+        "size": 464
+      },
+      {
+        "name": "res/layout/surface_view.xml",
+        "size": 320
+      },
+      {
+        "name": "res/layout/test_action_chip.xml",
+        "size": 488
+      },
+      {
+        "name": "res/layout/test_chip_zero_corner_radius.xml",
+        "size": 640
+      },
+      {
+        "name": "res/layout/test_design_checkbox.xml",
+        "size": 836
+      },
+      {
+        "name": "res/layout/test_design_radiobutton.xml",
+        "size": 840
+      },
+      {
+        "name": "res/layout/test_reflow_chipgroup.xml",
+        "size": 1060
+      },
+      {
+        "name": "res/layout/test_toolbar.xml",
+        "size": 360
+      },
+      {
+        "name": "res/layout/test_toolbar_custom_background.xml",
+        "size": 400
+      },
+      {
+        "name": "res/layout/test_toolbar_elevation.xml",
+        "size": 400
+      },
+      {
+        "name": "res/layout/test_toolbar_surface.xml",
+        "size": 392
+      },
+      {
+        "name": "res/layout/text_view_with_line_height_from_appearance.xml",
+        "size": 408
+      },
+      {
+        "name": "res/layout/text_view_with_line_height_from_layout.xml",
+        "size": 552
+      },
+      {
+        "name": "res/layout/text_view_with_line_height_from_style.xml",
+        "size": 396
+      },
+      {
+        "name": "res/layout/text_view_with_theme_line_height.xml",
+        "size": 408
+      },
+      {
+        "name": "res/layout/text_view_without_line_height.xml",
+        "size": 364
+      },
+      {
+        "name": "res/layout/texture_view.xml",
+        "size": 320
+      },
+      {
+        "name": "res/layout/vlc_video_layout.xml",
+        "size": 980
+      },
+      {
+        "name": "res/layout/zxing_barcode_scanner.xml",
+        "size": 924
+      },
+      {
+        "name": "res/layout/zxing_capture.xml",
+        "size": 684
+      },
+      {
+        "name": "res/layout-land/material_clock_period_toggle_land.xml",
+        "size": 1276
+      },
+      {
+        "name": "res/layout-land/material_timepicker.xml",
+        "size": 1884
+      },
+      {
+        "name": "res/layout-land/mtrl_picker_header_dialog.xml",
+        "size": 1440
+      },
+      {
+        "name": "res/layout-ldrtl-v17/material_textinput_timepicker.xml",
+        "size": 1140
+      },
+      {
+        "name": "res/layout-sw600dp-v13/design_layout_snackbar.xml",
+        "size": 528
+      },
+      {
+        "name": "res/layout-sw600dp-v13/mtrl_layout_snackbar.xml",
+        "size": 492
+      },
+      {
+        "name": "res/layout-v21/notification_action.xml",
+        "size": 1052
+      },
+      {
+        "name": "res/layout-v21/notification_action_tombstone.xml",
+        "size": 1228
+      },
+      {
+        "name": "res/layout-v21/notification_template_custom_big.xml",
+        "size": 2456
+      },
+      {
+        "name": "res/layout-v21/notification_template_icon_group.xml",
+        "size": 988
+      },
+      {
+        "name": "res/layout-v22/abc_alert_dialog_button_bar_material.xml",
+        "size": 1584
+      },
+      {
+        "name": "res/layout-v22/material_timepicker_dialog.xml",
+        "size": 3184
+      },
+      {
+        "name": "res/layout-v22/mtrl_alert_dialog_actions.xml",
+        "size": 1764
+      },
+      {
+        "name": "res/layout-v26/abc_screen_toolbar.xml",
+        "size": 1560
+      },
+      {
+        "name": "res/layout-v26/mtrl_calendar_month.xml",
+        "size": 744
+      },
+      {
+        "name": "res/layout-watch-v20/abc_alert_dialog_button_bar_material.xml",
+        "size": 1208
+      },
+      {
+        "name": "res/layout-watch-v20/abc_alert_dialog_title_material.xml",
+        "size": 1352
+      },
+      {
+        "name": "res/raw/zxing_beep.ogg",
+        "size": 6401
+      },
+      {
+        "name": "res/xml/file_paths.xml",
+        "size": 420
+      },
+      {
+        "name": "res/xml/network_security_config.xml",
+        "size": 264
+      },
+      {
+        "name": "res/xml/splits0.xml",
+        "size": 9588
+      },
+      {
+        "name": "res/xml/standalone_badge.xml",
+        "size": 268
+      },
+      {
+        "name": "res/xml/standalone_badge_gravity_bottom_end.xml",
+        "size": 312
+      },
+      {
+        "name": "res/xml/standalone_badge_gravity_bottom_start.xml",
+        "size": 312
+      },
+      {
+        "name": "res/xml/standalone_badge_gravity_top_start.xml",
+        "size": 312
+      },
+      {
+        "name": "res/xml/standalone_badge_offset.xml",
+        "size": 360
+      },
+      {
+        "name": "resources.arsc",
+        "size": 446596
+      },
+      {
+        "name": "stamp-cert-sha256",
+        "size": 32
+      },
+      {
+        "name": "META-INF/BNDLTOOL.SF",
+        "size": 92433
+      },
+      {
+        "name": "META-INF/BNDLTOOL.RSA",
+        "size": 2180
+      },
+      {
+        "name": "META-INF/MANIFEST.MF",
+        "size": 92306
+      }
+    ]
+  },
+  {
+    "name": "config.armeabi_v7a.apk",
+    "sha256": "307dfbf062a8cc7b995da25f0eae59f69fdf69dfa593e582d8aa3ab5468ae86f",
+    "members": [
+      {
+        "name": "AndroidManifest.xml",
+        "size": 1048
+      },
+      {
+        "name": "lib/armeabi-v7a/libIpdiskNdk.so",
+        "size": 7608
+      },
+      {
+        "name": "lib/armeabi-v7a/libavcodec-58.so",
+        "size": 12795556
+      },
+      {
+        "name": "lib/armeabi-v7a/libavdevice-58.so",
+        "size": 55192
+      },
+      {
+        "name": "lib/armeabi-v7a/libavfilter-7.so",
+        "size": 2967708
+      },
+      {
+        "name": "lib/armeabi-v7a/libavformat-58.so",
+        "size": 2221696
+      },
+      {
+        "name": "lib/armeabi-v7a/libavutil-56.so",
+        "size": 808832
+      },
+      {
+        "name": "lib/armeabi-v7a/libc++_shared.so",
+        "size": 587624
+      },
+      {
+        "name": "lib/armeabi-v7a/librecord-stream2.so",
+        "size": 175796
+      },
+      {
+        "name": "lib/armeabi-v7a/libswresample-3.so",
+        "size": 91524
+      },
+      {
+        "name": "lib/armeabi-v7a/libswscale-5.so",
+        "size": 423300
+      },
+      {
+        "name": "lib/armeabi-v7a/libvlc.so",
+        "size": 31153828
+      },
+      {
+        "name": "lib/armeabi-v7a/libvlcjni.so",
+        "size": 75392
+      },
+      {
+        "name": "stamp-cert-sha256",
+        "size": 32
+      },
+      {
+        "name": "META-INF/BNDLTOOL.SF",
+        "size": 1289
+      },
+      {
+        "name": "META-INF/BNDLTOOL.RSA",
+        "size": 2172
+      },
+      {
+        "name": "META-INF/MANIFEST.MF",
+        "size": 1181
+      }
+    ]
+  }
+]

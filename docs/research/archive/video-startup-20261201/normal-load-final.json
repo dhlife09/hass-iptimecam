@@ -1,0 +1,33 @@
+{
+  "reloadToVerifiedMs": 514,
+  "players": [
+    {
+      "lowLatencyMode": true,
+      "latency": 2.108000999999998
+    },
+    {
+      "lowLatencyMode": true,
+      "latency": 2.105000999999998
+    }
+  ],
+  "controls": [
+    {
+      "show_video": false,
+      "playerAttached": false,
+      "recordEnabled": true,
+      "options": 2
+    }
+  ],
+  "videos": [
+    {
+      "width": 1920,
+      "height": 1080,
+      "readyState": 4
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "readyState": 4
+    }
+  ]
+}

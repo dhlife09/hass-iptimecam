@@ -1,0 +1,52 @@
+{
+  "checks": {
+    "baseline": {
+      "speaker_volume": 7,
+      "microphone_volume": 0,
+      "night_vision": "auto"
+    },
+    "snapshot_decode": {
+      "returncode": 0,
+      "jpeg": true,
+      "bytes": 60589
+    },
+    "save_existing_speaker_level": {
+      "ok": true,
+      "all_settings_unchanged": true
+    },
+    "session_refresh": {
+      "ok": true
+    },
+    "microphone_enabled": {
+      "level": 1
+    },
+    "rtsp_audio": {
+      "returncode": 0,
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video"
+        },
+        {
+          "codec_name": "aac",
+          "codec_type": "audio",
+          "sample_rate": "8000",
+          "channels": 1
+        }
+      ]
+    },
+    "mp3_conversion": {
+      "returncode": 0,
+      "bytes": 16369,
+      "saved": false
+    },
+    "restoration": {
+      "microphone_volume": 0,
+      "all_settings_unchanged": true,
+      "elapsed_seconds": 6.58
+    },
+    "speaker_upload": {
+      "error": "CameraError"
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-01",
+  "evidence_source": "direct user report after real microphone test instructions",
+  "models": [
+    "C200",
+    "C200E"
+  ],
+  "success_message_reported": true,
+  "physical_speech_playback_reported": true,
+  "browser": null,
+  "operating_system": null,
+  "recording_duration_seconds": null,
+  "volume_restoration_confirmed": false
+}

@@ -1,0 +1,94 @@
+C200/C200E official firmware and local onboarding analysis
+Date: 2026-11-30
+
+Sources and acquisition
+Official latest-version table: https://iptime.com/support/firmware-status
+Both C200 and C200E listed 1.094, release date 2026-06-10.
+Release page: https://iptime.com/support/downloads/27391
+Page Last Update: 2026-11-18 (distinct from release date).
+C200 download: https://iptime.com/api/download/27391/file1
+C200E download: https://iptime.com/api/download/27391/file2
+Original filenames c200_1_094.bin / c200e_1_094.bin.
+C200 SHA256 878282163270bc615dd2569ac56c0a42ecf7df46e08aa162d048ef4bfe9d0b66
+C200E SHA256 df95e161bfd4e0f6af6073e0caffbe4c6743e07d2c22c6fdba01359d96e83b23
+
+Extraction and verification
+Vendor prefix contains model and 1_094. uImage header at offset88, name linux_3.10.
+Kernel header/data CRC32 checks pass in both files (not a publisher signature).
+SquashFS4 XZ filesystem begins at0x300000 in both.
+C200 1,116 filesystem entries, 30,565,457 regular-file bytes extracted.
+C200E 1,117 entries, 30,667,928 regular-file bytes extracted.
+Only regular files and directories materialized; symlinks and special devices
+recorded in inventory, not followed/created. Extraction never ran target code.
+REA rejected raw vendor .bin as unsupported; Python dissect.squashfs extracted
+it, then REA inventoried both extracted trees and inspected native exports.
+This is mixed REA + offline parser analysis, not a full native decompilation.
+
+Firmware observations relevant to HA
+- Both ship local CGI endpoints, lighttpd, RTSP/ONVIF resources and main native
+  application opt/app/bin/Challenge. REA confirms Challenge is MIPS32 little-endian.
+- 761 common regular paths; 673 byte-identical. All76 common JavaScript files
+  are identical. 63 differing web text files normalize to identical after build
+  timestamps are removed. See comparison/FINDINGS.txt and summary.json.
+- Shared web code assembles camera CGI/RTSP requests and exposes main/sub video,
+  microphone/speaker volume, IR/video settings, SD recording and PTZ controls.
+- Hardware configs differ (image sensor, IR pins, Wi-Fi module). C200-specific
+  PTZ kernel/init files do not alone establish C200E's actual PTZ capability.
+  Common flags/resources cannot substitute for real-device capability checks.
+- DDNS, UPnP/external-port configuration are separable. A generic cloud flag
+  is not proof of an active cloud connection or a mandatory cloud dependency.
+
+QR onboarding evidence
+See ../onboarding/FINDINGS.txt and method sources for the full app flow.
+The application generates QR; the camera lens reads the screen.
+Payload has five newline-separated UTF-8 fields:
+  Wi-Fi SSID
+  Wi-Fi password
+  new camera administrator username
+  new camera administrator password
+  four-digit matching key
+Wired mode leaves first two fields empty.
+No real credentials were supplied or placed in analysis files.
+
+After network connection, the app performs WS-Discovery multicast to
+239.255.255.250:3702, compares the matching key with efm_onvif_serial, verifies
+default-admin=0, performs local HTTP login and reads camera info. Model selection
+can be corrected from the discovered camera model. DDNS registration can be
+skipped through an explicit UI path to completion.
+
+Firmware corroboration
+Both Challenge binaries export QrCodeYuvToStr (1752 bytes) and QR/ZBar helpers.
+Selected offline MIPS disassembly is saved per model with byte hashes.
+In C200 the function at0x693338 splits on newline, handles five field pointers,
+checks required account/serial fields and calls DevWifiSetCfg at0x6938cc.
+Literal strings include QRCODE :: set wireless/user/serial.
+A bound check against0x85 appears after QR data access at0x693520; exact library
+call provenance and multibyte/field limits need further validation before treating
+132 as a supported public limit. Do not accept arbitrary newlines or lengths in
+the eventual form; derive validated limits from both app and firmware.
+Assembly and symbols are static evidence, not proof of a successful provisioning.
+
+Recommended implementation
+1. HA onboarding form locally collects Wi-Fi and new camera account data.
+2. A local card displays the generated QR without saving it to logs/history.
+3. A person shows the screen to a camera already in its initial setup state.
+4. Discover the device on the camera LAN or enter its address manually.
+5. HA checks local login/model/capabilities and stores the selected camera entry.
+6. Use local endpoints for video, control and audio.
+
+Multicast discovery stays on the camera LAN. A LAN helper can report results to a remote controller.
+Displaying the QR is inherently physical. For cameras already configured, prefer
+adding their current IP/account; initial QR onboarding does not justify reset.
+
+Evidence and limits
+REA rootfs inventory parents:
+C200 ev_9a3e20c5954ac37b62a3e257bf275990f555deea11e8bd6373febfeba6b48117
+C200E ev_70a4b886e2339b89699c2a66dcd40bc65ec5c66993db8a17d190a18eefa793d5
+Challenge export evidence:
+ev_3c4d4fa3f3928d70356fa8c730b5ce36b0e6059c4d84c01a3f5bd3ee4a3d6cea
+Complete shared REA checkpoint: rea-firmware-onboarding-evidence.json (67 records).
+Auxiliary evidence: image-inventory.json, uimage-verification.json,
+*-rootfs-inventory.json, native-functions.json, *.asm.txt and comparison/.
+No firmware was flashed, no device reset, no camera/cloud requests were made,
+and no HA/proxy/firewall configuration was changed. Actual initial onboarding,
+camera WAN-blocked operation and exact model feature parity remain untested.

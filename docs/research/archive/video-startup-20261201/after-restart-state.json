@@ -1,0 +1,28 @@
+{
+  "players": [
+    {
+      "lowLatencyMode": true
+    },
+    {}
+  ],
+  "controls": [
+    {
+      "show_video": false,
+      "playerAttached": false,
+      "selected": false,
+      "recordEnabled": false,
+      "options": 0
+    }
+  ],
+  "prefs": [
+    {
+      "preload_stream": true,
+      "orientation": 1
+    },
+    {
+      "preload_stream": true,
+      "orientation": 1
+    }
+  ],
+  "installed": "2f9bf17"
+}

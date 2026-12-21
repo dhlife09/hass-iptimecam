@@ -1,0 +1,8 @@
+{
+  "date": "2026-12-01",
+  "evidence_source": "direct user response",
+  "physical_qr_onboarding_verified": false,
+  "setup_ready_camera_available": false,
+  "reset_authorized": false,
+  "next_action": "Retain the working cameras; physical onboarding can be checked when a setup-ready device is available."
+}

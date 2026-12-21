@@ -1,0 +1,142 @@
+{
+  "media_saved": false,
+  "reboot_reply": {
+    "status": 200,
+    "ok": false
+  },
+  "reachable_after_reboot": true,
+  "settings_preserved_after_reboot": false,
+  "rtsp": {
+    "media_saved": false,
+    "events": [],
+    "tracks": [],
+    "channel_payload_counts": {},
+    "error": "TimeoutError: timed out"
+  },
+  "mic_window_seconds": 6.734,
+  "restored_volume": 0,
+  "position_restored": true,
+  "muted_rtsp_after_settling": {
+    "media_saved": false,
+    "events": [
+      {
+        "method": "OPTIONS",
+        "status": 200,
+        "elapsed_ms": 328
+      },
+      {
+        "method": "DESCRIBE",
+        "status": 401,
+        "elapsed_ms": 437
+      },
+      {
+        "method": "DESCRIBE",
+        "status": 200,
+        "elapsed_ms": 625
+      },
+      {
+        "method": "SETUP",
+        "status": 200,
+        "elapsed_ms": 734
+      },
+      {
+        "method": "PLAY",
+        "status": 200,
+        "elapsed_ms": 1031
+      }
+    ],
+    "tracks": [
+      {
+        "media": "video",
+        "codec": "H264/90000",
+        "channel": 0,
+        "packets": 144,
+        "bytes": 173317,
+        "first_packet_ms": 875,
+        "payload_type": 96,
+        "first_timestamp": 3042889596,
+        "last_timestamp": 3043082916
+      }
+    ],
+    "channel_payload_counts": {
+      "0:96": 144
+    }
+  },
+  "settled_audio_check": {
+    "rtsp": {
+      "media_saved": false,
+      "events": [
+        {
+          "method": "OPTIONS",
+          "status": 200,
+          "elapsed_ms": 406
+        },
+        {
+          "method": "DESCRIBE",
+          "status": 401,
+          "elapsed_ms": 500
+        },
+        {
+          "method": "DESCRIBE",
+          "status": 200,
+          "elapsed_ms": 610
+        },
+        {
+          "method": "SETUP",
+          "status": 200,
+          "elapsed_ms": 719
+        },
+        {
+          "method": "SETUP",
+          "status": 200,
+          "elapsed_ms": 813
+        },
+        {
+          "method": "PLAY",
+          "status": 200,
+          "elapsed_ms": 906
+        }
+      ],
+      "tracks": [
+        {
+          "media": "video",
+          "codec": "H264/90000",
+          "channel": 0,
+          "packets": 149,
+          "bytes": 174244,
+          "first_packet_ms": 953,
+          "payload_type": 96,
+          "first_timestamp": 16415640,
+          "last_timestamp": 16679880
+        },
+        {
+          "media": "audio",
+          "codec": "MP4A-LATM/8000/1",
+          "channel": 2,
+          "packets": 24,
+          "bytes": 4451,
+          "first_packet_ms": 922,
+          "payload_type": 97,
+          "first_timestamp": 1458960,
+          "last_timestamp": 1482352
+        }
+      ],
+      "channel_payload_counts": {
+        "2:97": 24,
+        "0:96": 149
+      }
+    },
+    "duration_seconds": 7.234,
+    "microphone": 0,
+    "all_settings_restored": true
+  },
+  "cumulative_mic_test_seconds": 18.437,
+  "short_decode": {
+    "media_saved": false,
+    "timeout": true,
+    "mp3_bytes": 0,
+    "duration_seconds": 4.469,
+    "microphone": 0,
+    "all_settings_restored": true
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "overviewMatchesScopedEdit": true,
+  "views": 2,
+  "videos": [
+    {
+      "width": 1920,
+      "height": 1080,
+      "playing": true,
+      "time": 37.7393
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "playing": true,
+      "time": 37.7498
+    }
+  ],
+  "integrationErrors": []
+}

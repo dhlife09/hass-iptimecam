@@ -1,0 +1,89 @@
+ipTIME CAM 1.78 QR onboarding: static REA/JADX findings
+
+Conclusion
+The inspected flow GENERATES a QR image on the phone for the camera lens to
+read. It is not a QR label reader. The QR gives the camera Wi-Fi credentials,
+its new local administrator account, and a discovery matching key. This can be
+reproduced in a local HA frontend. Physical display of the QR to the camera is
+still required. Firmware and actual-device acceptance were not tested here.
+
+Payload (generateQR)
+For wireless mode networkType == 1, five UTF-8 newline-separated fields:
+SSID\nWiFi-password\ncamera-username\ncamera-password\nmatching-key
+For wired mode the first two fields are empty:
+\n\ncamera-username\ncamera-password\nmatching-key
+No model or cloud address appears in the payload. The app generates the key
+with %04d from Random.nextInt(9999), giving values 0000 through 9998. QR is
+rendered as 600x600 with margin 1. The payload contains plaintext credentials:
+an implementation should generate locally, avoid logging/saving the actual QR,
+and accept passwords through the user's local input UI.
+Evidence: ev_ec14925d29e673d10285be5df2b93ce31d76e078d4b3c29a0fee1b8fe1968620
+
+Flow
+NewCAM_ipTIME.movePage maps: model -> initial/reset guide -> network -> account
+-> QR -> progress/discovery -> DDNS -> finish. ModelSelectFragment sets 0 for
+C200 or 1 for C200E and enters the same flow. NetworkSelectFragment allows SSID
+and Wi-Fi password input; WiFiSelectFragment just supplies a selected SSID.
+Nothing in this inspected QR handoff requires AP provisioning, BLE or a cloud
+request. This statement is scoped to the inspected flow, not all app behavior.
+Evidence: ev_bd6a1895c72306b1034445bf9684b5673d7f87c64cdba6b497877cb8213d44df
+          ev_a3cc6298c8ec2744a4587c153dec4bd001128c018f25a522421f21136d872fe1
+          ev_60d8af8b5d29dfb19c9622d188b10133a0ffbf5d756c1a644ee0e3108a1d87ee
+
+Account UI checks
+Camera display name and username nonempty; password at least 5 characters;
+admin/admin pair rejected. checkChar rejects code points >=255 and a separate
+forbidden-character list. That list and exact maximum length remain unresolved.
+Camera display name is not in the generated QR payload.
+Evidence: ev_3451ab69f3966df19dbc4c452f3e0b9aaf508257ca9ba522c1ba6a98fb4f2167
+          ev_995433f5199ec08d933de7c20ec31799380656eb7526b154e9c632073f8fce68
+
+Discovery after scanning
+NetworkUtils sends an ONVIF/WS-Discovery SOAP Probe for
+dn:NetworkVideoTransmitter to UDP multicast 239.255.255.250:3702, repeating at
+500 ms. discoverDevices listens approximately 7 seconds per round; progress
+repeats rounds within a 60-second overall window. It parses camera IP, model,
+HTTP port, serial/matching key and default-admin state from discovery replies.
+EfmInfo XML tags and newer ONVIF scope attributes are handled.
+Evidence: ev_15384d7f55daacc0e00297bf8699e48766ff7499305dc946b2c33fc3a5800f15
+          ev_ab370eeee7d9c99f71afd001a381e4984217ffe182fb249cc15fa889d3f9dd4b
+          ev_0c2e89155c3cfd31661ab33f1b0b23f13518556bdd353a862b1fd45e780eb80c
+          ev_74600c6a3bd8bffc6b576ba42fc01263a66ef446effb9f1a8b5c046240e5c3b4
+          ev_ff18bdc2dcedd3962ac54803fdc917394f6188fd8e7d23d0073390bc33cb5831
+
+Completion
+ProgressFragment matches the QR key against efm_onvif_serial (text or numeric),
+requires efm_default_admin == 0 and a camera IP, then logs into the camera's
+local HTTP endpoint with the newly supplied account. It fetches caminfo, reads
+NETINFO RTSPPort/HostName/RTSPURL0, and corrects selected C200/C200E identity
+from the detected model suffix. The code assigns the C200 stream constant
+after attempting to parse RTSPURL0; don't assume advertised and selected stream
+paths necessarily coincide.
+Evidence: ev_fe06678c68f6236caaf7d3fcc0fff9bedfd6c19daceec18ac272033e442e79e0
+
+DDNS is skippable
+ddns_fragment.onClick skip_ddns_btn calls askCancelRegisteringCAM; when current
+page is 8, this asks for confirmation then moves to page 9 (finish). Thus the
+app permits finishing this onboarding flow without DDNS registration.
+Evidence: ev_183785dabaae9238f1da32a0475af03f56cf5bd2d05dafd2b3b94f4beba8c10a
+          ev_b67289572abe150fcc38d43262df087add6c1595c5e13b6eaaa047206dee8ede
+
+HA discovery
+- The HA card can display the QR locally. It should not call an internet QR
+  generation service with the payload.
+- A LAN helper can relay discovery results to HA.
+- If HA is on the same LAN as the camera, HA-side local discovery is enough.
+- Alternatively, enter the camera's assigned address/port manually and verify
+  with normal local login. This skips automatic matching, not device account
+  setup.
+- The actual firmware QR parser, accepted encoding/characters, setup-mode
+  preconditions, C200/C200E version differences and WAN-blocked first setup
+  require firmware corroboration or a controlled physical test.
+
+Coverage / safety
+Only local APK static inspection was performed. No device traffic, resets,
+Wi-Fi changes, cloud registration, credential collection or APK execution.
+Some JADX methods have duplicated-block/control-flow warnings. Field constants
+and request construction are useful observations; do not copy reconstructed
+Java as correct executable source. Full REA evidence is in rea-evidence.json;
+it was exported without resetting the shared investigation.

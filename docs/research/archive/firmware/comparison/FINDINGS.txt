@@ -1,0 +1,75 @@
+Official C200 / C200E firmware 1.094 static comparison
+
+Scope: extracted regular files, declared symlinks, hashes and shipped text.
+No firmware code was executed, no camera contacted, no configuration changed.
+Parent owns artifact provenance and native-code investigation.
+
+Shared implementation
+- 761 common regular-file paths, 673 identical SHA256 hashes, 88 changed.
+- All 76 common JavaScript files are byte-identical.
+- Changed web HTML/CSS/JS content becomes identical when replacing the two
+  build timestamps 2026-06-10,12:14:43 and 2026-06-10,12:21:07.
+- This supports a shared HA CGI client with capabilities/response checks. It
+  does not prove that all model hardware or compiled CGI behavior is identical.
+- Reproduction: compare.py; summary.json and inventory-diff.json preserve data.
+
+Confirmed model/build differences
+- srv/si/pi names c200 vs c200e.
+- srv/si/hw: CMOS OV2735 vs JXF23A, IR LED GPIO 14 vs 10.
+- C200 ships preinit/03_init_ptz loading ptz_drv.ko and the module itself.
+  C200E does not ship those two paths; it has a preamble preinit script.
+  Both ship etc/camptz.sh and generic IPCdevAttr.xml with ptz="1" and
+  track="1". Absence of this one kernel module does NOT prove C200E lacks PTZ;
+  a different control implementation may exist. Live capability query remains
+  necessary before creating entities. Do not use generic XML ptz=1 alone.
+- Wi-Fi module: C200 8188eu.ko vs C200E 8188fu.ko.
+- Core Challenge, netinit, camctrl, apcpd, CGI binaries differ by hash and need
+  focused native comparison for semantic differences.
+
+Shipped web request construction, common to both models
+usr/www/base/js/common.js:216-236
+  adds tmenu, smenu, service_name to form data and POSTs /cgi/iux_set.cgi.
+  session_timeout response redirects to login.cgi (lines 239 onward).
+
+usr/www/base/js/nav.js:318-323, 351-362
+  directional mousedown creates Run=start and submits ApplyPTZ;
+  center button submits Run=center. The mouseup cstop submission at 329-334
+  is inside a block comment, so it is not evidence of an active stop command.
+  ptzupdate at 567 onward removes unsupported menu groups and uses PTZ.Cur_x,
+  Cur_y, Max_x, Max_y, including mirror/flip coordinate presentation.
+
+usr/www/camera/camera_setup/js/main.js:121-159
+  writes main/sub resolution, bitrate and frame parameters; OSD; Vision and IR
+  sensitivity/schedule; Startpoint when supported; outvolume and involume;
+  video_mode; brightness, contrast, saturation, sharpness and dehaze.
+usr/www/camera/camera_setup/lang/kr.js:84-114
+  volume enumerations include mute; labels explicitly call outvolume speaker
+  volume and involume microphone volume. UI evidence does not prove a camera's
+  current setting or active audio codec.
+
+usr/www/player/live/js/main.js:410-458
+  VLC uses rtsp-tcp and RTSPURL0/RTSPURL1. Explicit external URL paths include
+  stream_ch00_0 and stream_ch00_1. The stream path cannot alone establish the
+  audio codec or live codec support in HA browsers.
+
+usr/www/camera/rtsp_setup/js/main.js:38-40, 142-144
+  ApplyRtspOp with rtspOp toggles RTSP operation. Port configuration and external
+  port configuration are separate requests. A local HA setup should not request
+  ApplyExtPort/UPnP/port scan just to consume local RTSP.
+
+Local vs external services
+- Web interface uses relative local CGI endpoints; media uses camera RTSP.
+- Separate DDNS registration/removal UI exists in network/ddns/js/main.js.
+- External-port/UPnP management exists in network/general/js/main.js and
+  camera/rtsp_setup/js/main.js. This is not required by the local request path.
+- IPCdevAttr.xml includes generic tutk_cloud="1" in both images; this is only a
+  declared attribute, not proof that a TUTK service is running or that video
+  requires that service. Parent's startup/native inspection can corroborate.
+- Do not claim no outbound traffic from static local APIs. Final local-only
+  acceptance should test with camera WAN blocked while preserving LAN and
+  deliberate NTP/DNS.
+
+ApplyPlayVoice was established in earlier APK REA analysis, but the web JS
+search here did not establish its server implementation. Parent is inspecting
+native firmware service handling. No complete native decompilation was done
+by this comparison subtask.

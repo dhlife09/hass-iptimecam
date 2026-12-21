@@ -1,0 +1,33 @@
+{
+  "microphone": 0,
+  "returncode": 0,
+  "stages": [
+    "OPTIONS <RTSP> RTSP/1.0",
+    "[rtsp @ buffer] line='RTSP/1.0 200 OK'",
+    "[rtsp @ buffer] line='Public: OPTIONS,DESCRIBE,SETUP,PLAY,PAUSE,TEARDOWN'",
+    "DESCRIBE <RTSP> RTSP/1.0",
+    "[rtsp @ buffer] line='RTSP/1.0 401 Unauthorized'",
+    "DESCRIBE <RTSP> RTSP/1.0",
+    "[rtsp @ buffer] line='RTSP/1.0 200 Ok'",
+    "[rtsp @ buffer] SDP:",
+    "m=video 0 RTP/AVP 96",
+    "a=rtpmap:96 H264/90000",
+    "SETUP <RTSP> RTSP/1.0",
+    "[rtsp @ buffer] line='RTSP/1.0 200 Ok'",
+    "PLAY <RTSP> RTSP/1.0",
+    "[rtsp @ buffer] line='RTSP/1.0 200 Ok'",
+    "[rtsp @ buffer] Stream #0: not enough frames to estimate rate; consider increasing probesize",
+    "Input #0, rtsp, from '<RTSP>",
+    "  Stream #0:0, 11, 1/90000: Video: h264 (High), 1 reference frame, yuvj420p(pc, bt709, progressive, left), 1920x1080, 0/1, 20 fps, 40 tbr, 90k tbn",
+    "TEARDOWN <RTSP> RTSP/1.0"
+  ],
+  "streams": [
+    {
+      "codec_name": "h264",
+      "codec_type": "video",
+      "width": 1920,
+      "height": 1080
+    }
+  ],
+  "seconds": 2.016
+}

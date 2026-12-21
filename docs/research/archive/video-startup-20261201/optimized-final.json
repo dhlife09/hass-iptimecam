@@ -1,0 +1,43 @@
+{
+  "measurement": {
+    "videos": [
+      {
+        "created_ms": 478,
+        "first_frame_ms": 632,
+        "width": 1920,
+        "height": 1080
+      },
+      {
+        "created_ms": 478,
+        "first_frame_ms": 692,
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "done": true
+  },
+  "players": [
+    {
+      "lowLatencyMode": true,
+      "latency": 2.417900000000003,
+      "targetLatency": 2
+    },
+    {
+      "lowLatencyMode": true,
+      "latency": 2.1170009999999984,
+      "targetLatency": 2
+    }
+  ],
+  "controls": [],
+  "resources": [
+    {
+      "start_ms": 485,
+      "duration_ms": 14
+    },
+    {
+      "start_ms": 486,
+      "duration_ms": 15
+    }
+  ],
+  "onlyExpectedDashboardChange": true
+}

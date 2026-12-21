@@ -1,0 +1,30 @@
+{
+  "moves": [
+    {
+      "direction": "left",
+      "service_ok": true,
+      "position_changed": true
+    },
+    {
+      "direction": "right",
+      "service_ok": true,
+      "position_changed": true
+    },
+    {
+      "direction": "up",
+      "service_ok": true,
+      "position_changed": true
+    },
+    {
+      "direction": "down",
+      "service_ok": true,
+      "position_changed": true
+    },
+    {
+      "direction": "center",
+      "service_ok": false,
+      "position_changed": true
+    }
+  ],
+  "restored_within_one_unit": true
+}

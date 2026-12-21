@@ -1,0 +1,63 @@
+{
+  "media_saved": false,
+  "enabled_volume": 1,
+  "rtsp": {
+    "media_saved": false,
+    "events": [
+      {
+        "method": "OPTIONS",
+        "status": 200,
+        "elapsed_ms": 390
+      },
+      {
+        "method": "DESCRIBE",
+        "status": 401,
+        "elapsed_ms": 547
+      },
+      {
+        "method": "DESCRIBE",
+        "status": 200,
+        "elapsed_ms": 672
+      },
+      {
+        "method": "SETUP",
+        "status": 200,
+        "elapsed_ms": 828
+      },
+      {
+        "method": "SETUP",
+        "status": 200,
+        "elapsed_ms": 953
+      },
+      {
+        "method": "PLAY",
+        "status": 200,
+        "elapsed_ms": 1078
+      }
+    ],
+    "tracks": [
+      {
+        "media": "video",
+        "codec": "H264/90000",
+        "channel": 0,
+        "packets": 548,
+        "bytes": 702940,
+        "first_packet_ms": 1109,
+        "payload_type": 96,
+        "first_timestamp": 4061157894,
+        "last_timestamp": 4061602494
+      },
+      {
+        "media": "audio",
+        "codec": "MP4A-LATM/8000/1",
+        "channel": 2,
+        "packets": 0,
+        "bytes": 0,
+        "first_packet_ms": null
+      }
+    ]
+  },
+  "restored_volume": 0,
+  "all_settings_restored": true,
+  "duration_seconds": 10.75
+}

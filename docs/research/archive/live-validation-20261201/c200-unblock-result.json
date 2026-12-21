@@ -1,0 +1,14 @@
+{
+  "response_ok": true,
+  "gateway_block_removed": true,
+  "network_settings_unchanged": true,
+  "rtsp_returncode": 0,
+  "streams": [
+    {
+      "codec_name": "h264",
+      "codec_type": "video",
+      "width": 1920,
+      "height": 1080
+    }
+  ]
+}

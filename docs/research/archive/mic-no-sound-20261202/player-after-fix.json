@@ -1,0 +1,32 @@
+{
+  "players": [
+    {
+      "audioCodecs": [
+        null
+      ],
+      "lowLatencyMode": true
+    },
+    {
+      "audioCodecs": [
+        null
+      ],
+      "lowLatencyMode": true
+    }
+  ],
+  "videos": [
+    {
+      "width": 1920,
+      "height": 1080,
+      "readyState": 4,
+      "muted": true,
+      "decodedAudioBytes": 710
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "readyState": 4,
+      "muted": true,
+      "decodedAudioBytes": 453
+    }
+  ]
+}

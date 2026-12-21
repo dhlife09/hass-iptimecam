@@ -1,0 +1,11 @@
+{
+  "apk_sha256": "d49033f8dc365b5e9e07d0ad58297afe32726b23909d82334779c19d446f5507",
+  "dex": "classes2.dex",
+  "method_id": 3257,
+  "code_offset": 417448,
+  "fields": {
+    "1370": "mAudioFormat",
+    "1374": "mChannelCount",
+    "1376": "mSampleRate"
+  }
+}

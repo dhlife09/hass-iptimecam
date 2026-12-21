@@ -1,0 +1,15 @@
+{
+  "defined": false,
+  "players": [
+    {
+      "lowLatencyMode": true
+    },
+    {
+      "lowLatencyMode": true
+    }
+  ],
+  "controls": [],
+  "errors": [
+    "Custom element doesn't exist: iptime-camera-card."
+  ]
+}

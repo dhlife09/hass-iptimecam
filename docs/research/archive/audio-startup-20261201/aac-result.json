@@ -1,0 +1,41 @@
+[
+  {
+    "name": "current",
+    "first_4096_ms": 578,
+    "bytes": 4096,
+    "methods": [
+      "OPTIONS fixture",
+      "DESCRIBE fixture",
+      "SETUP trackID=1",
+      "PLAY "
+    ],
+    "fixture_errors": [],
+    "stderr": ""
+  },
+  {
+    "name": "audio_only",
+    "first_4096_ms": 578,
+    "bytes": 4096,
+    "methods": [
+      "OPTIONS fixture",
+      "DESCRIBE fixture",
+      "SETUP trackID=1",
+      "PLAY "
+    ],
+    "fixture_errors": [],
+    "stderr": ""
+  },
+  {
+    "name": "audio_only_short_probe",
+    "first_4096_ms": 593,
+    "bytes": 4096,
+    "methods": [
+      "OPTIONS fixture",
+      "DESCRIBE fixture",
+      "SETUP trackID=1",
+      "PLAY "
+    ],
+    "fixture_errors": [],
+    "stderr": ""
+  }
+]

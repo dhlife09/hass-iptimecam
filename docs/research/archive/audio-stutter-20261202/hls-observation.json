@@ -1,0 +1,3631 @@
+{
+  "done": true,
+  "duration_ms": 45001,
+  "reports": [
+    {
+      "samples": [
+        {
+          "at": 251,
+          "ahead": 2.1304380000000016,
+          "latency": 0.2704379999999986,
+          "ready": 2,
+          "time": 27.753562,
+          "rate": 1,
+          "audioBytes": 9375
+        },
+        {
+          "at": 501,
+          "ahead": 2.1304380000000016,
+          "latency": 0.2704379999999986,
+          "ready": 2,
+          "time": 27.753562,
+          "rate": 1,
+          "audioBytes": 9375
+        },
+        {
+          "at": 751,
+          "ahead": 2.1304380000000016,
+          "latency": 0.2704379999999986,
+          "ready": 2,
+          "time": 27.753562,
+          "rate": 1,
+          "audioBytes": 9375
+        },
+        {
+          "at": 1001,
+          "ahead": 2.1304380000000016,
+          "latency": 0.2704379999999986,
+          "ready": 2,
+          "time": 27.753562,
+          "rate": 1,
+          "audioBytes": 9375
+        },
+        {
+          "at": 1251,
+          "ahead": 2.1304380000000016,
+          "latency": 0.2704379999999986,
+          "ready": 2,
+          "time": 27.753562,
+          "rate": 1,
+          "audioBytes": 9375
+        },
+        {
+          "at": 1501,
+          "ahead": 2.1304380000000016,
+          "latency": 0.2704379999999986,
+          "ready": 2,
+          "time": 27.753562,
+          "rate": 1,
+          "audioBytes": 9375
+        },
+        {
+          "at": 1752,
+          "ahead": 2.1304380000000016,
+          "latency": 0.2704379999999986,
+          "ready": 2,
+          "time": 27.753562,
+          "rate": 1,
+          "audioBytes": 9375
+        },
+        {
+          "at": 2001,
+          "ahead": 2.1304380000000016,
+          "latency": 0.2704379999999986,
+          "ready": 2,
+          "time": 27.753562,
+          "rate": 1,
+          "audioBytes": 9375
+        },
+        {
+          "at": 2251,
+          "ahead": 2.1304380000000016,
+          "latency": 0.2704379999999986,
+          "ready": 2,
+          "time": 27.753562,
+          "rate": 1,
+          "audioBytes": 9375
+        },
+        {
+          "at": 2501,
+          "ahead": 2.1304380000000016,
+          "latency": 0.2704379999999986,
+          "ready": 2,
+          "time": 27.753562,
+          "rate": 1,
+          "audioBytes": 9375
+        },
+        {
+          "at": 2751,
+          "ahead": 2.1304380000000016,
+          "latency": 0.2704379999999986,
+          "ready": 2,
+          "time": 27.753562,
+          "rate": 1,
+          "audioBytes": 9375
+        },
+        {
+          "at": 3001,
+          "ahead": 2.1304380000000016,
+          "latency": 0.2704379999999986,
+          "ready": 2,
+          "time": 27.753562,
+          "rate": 1,
+          "audioBytes": 9375
+        },
+        {
+          "at": 3251,
+          "ahead": 2.1304380000000016,
+          "latency": 0.2704379999999986,
+          "ready": 2,
+          "time": 27.753562,
+          "rate": 1,
+          "audioBytes": 9375
+        },
+        {
+          "at": 3502,
+          "ahead": 2.1304380000000016,
+          "latency": 0.2704379999999986,
+          "ready": 2,
+          "time": 27.753562,
+          "rate": 1,
+          "audioBytes": 9375
+        },
+        {
+          "at": 3752,
+          "ahead": 2.1304380000000016,
+          "latency": 0.2704379999999986,
+          "ready": 2,
+          "time": 27.753562,
+          "rate": 1,
+          "audioBytes": 9375
+        },
+        {
+          "at": 4001,
+          "ahead": 2.1304380000000016,
+          "latency": 0.2704379999999986,
+          "ready": 2,
+          "time": 27.753562,
+          "rate": 1,
+          "audioBytes": 9375
+        },
+        {
+          "at": 4250,
+          "ahead": 2.1304380000000016,
+          "latency": 0.2704379999999986,
+          "ready": 2,
+          "time": 27.753562,
+          "rate": 1,
+          "audioBytes": 9375
+        },
+        {
+          "at": 4501,
+          "ahead": 2.1304380000000016,
+          "latency": 0.2704379999999986,
+          "ready": 2,
+          "time": 27.753562,
+          "rate": 1,
+          "audioBytes": 9375
+        },
+        {
+          "at": 4752,
+          "ahead": 2.1304380000000016,
+          "latency": 0.2704379999999986,
+          "ready": 2,
+          "time": 27.753562,
+          "rate": 1,
+          "audioBytes": 9375
+        },
+        {
+          "at": 5000,
+          "ahead": 2.1304380000000016,
+          "latency": 0.2704379999999986,
+          "ready": 2,
+          "time": 27.753562,
+          "rate": 1,
+          "audioBytes": 9375
+        },
+        {
+          "at": 5251,
+          "ahead": 2.1304380000000016,
+          "latency": 0.2704379999999986,
+          "ready": 2,
+          "time": 27.753562,
+          "rate": 1,
+          "audioBytes": 9375
+        },
+        {
+          "at": 5501,
+          "ahead": 2.1304380000000016,
+          "latency": 0.2704379999999986,
+          "ready": 2,
+          "time": 27.753562,
+          "rate": 1,
+          "audioBytes": 9375
+        },
+        {
+          "at": 5751,
+          "ahead": 2.1304380000000016,
+          "latency": 0.2704379999999986,
+          "ready": 2,
+          "time": 27.753562,
+          "rate": 1,
+          "audioBytes": 9375
+        },
+        {
+          "at": 6000,
+          "ahead": 2.1304380000000016,
+          "latency": 0.2704379999999986,
+          "ready": 2,
+          "time": 27.753562,
+          "rate": 1,
+          "audioBytes": 9375
+        },
+        {
+          "at": 6251,
+          "ahead": 2.1304380000000016,
+          "latency": 0.2704379999999986,
+          "ready": 2,
+          "time": 27.753562,
+          "rate": 1,
+          "audioBytes": 9375
+        },
+        {
+          "at": 6501,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        },
+        {
+          "at": 6751,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        },
+        {
+          "at": 7000,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        },
+        {
+          "at": 7251,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        },
+        {
+          "at": 7500,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        },
+        {
+          "at": 7751,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        },
+        {
+          "at": 8001,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        },
+        {
+          "at": 8250,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        },
+        {
+          "at": 8500,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        },
+        {
+          "at": 8751,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        },
+        {
+          "at": 9001,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        },
+        {
+          "at": 9251,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        },
+        {
+          "at": 9500,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        },
+        {
+          "at": 9750,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        },
+        {
+          "at": 10001,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        },
+        {
+          "at": 10251,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        },
+        {
+          "at": 10501,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        },
+        {
+          "at": 10751,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        },
+        {
+          "at": 11002,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        },
+        {
+          "at": 11251,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        },
+        {
+          "at": 11501,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        },
+        {
+          "at": 11751,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        },
+        {
+          "at": 12000,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        },
+        {
+          "at": 12251,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        },
+        {
+          "at": 12501,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        },
+        {
+          "at": 12751,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        },
+        {
+          "at": 13001,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        },
+        {
+          "at": 13251,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        },
+        {
+          "at": 13501,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        },
+        {
+          "at": 13751,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        },
+        {
+          "at": 14000,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        },
+        {
+          "at": 14251,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        },
+        {
+          "at": 14500,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        },
+        {
+          "at": 14751,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        },
+        {
+          "at": 15001,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        },
+        {
+          "at": 15251,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        },
+        {
+          "at": 15505,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        },
+        {
+          "at": 15750,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        },
+        {
+          "at": 16000,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        },
+        {
+          "at": 16250,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        },
+        {
+          "at": 16501,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        },
+        {
+          "at": 16752,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        },
+        {
+          "at": 17001,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        },
+        {
+          "at": 17251,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        },
+        {
+          "at": 17501,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        },
+        {
+          "at": 17751,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        },
+        {
+          "at": 18001,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        },
+        {
+          "at": 18251,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        },
+        {
+          "at": 18501,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        },
+        {
+          "at": 18752,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        },
+        {
+          "at": 19001,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        },
+        {
+          "at": 19251,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        },
+        {
+          "at": 19501,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        },
+        {
+          "at": 19751,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        },
+        {
+          "at": 20001,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        },
+        {
+          "at": 20251,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        },
+        {
+          "at": 20500,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        },
+        {
+          "at": 20751,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        },
+        {
+          "at": 21001,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        },
+        {
+          "at": 21250,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        },
+        {
+          "at": 21501,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        },
+        {
+          "at": 21750,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        },
+        {
+          "at": 22000,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        },
+        {
+          "at": 22251,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        },
+        {
+          "at": 22501,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        },
+        {
+          "at": 22751,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        },
+        {
+          "at": 23001,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        },
+        {
+          "at": 23250,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        },
+        {
+          "at": 23501,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        },
+        {
+          "at": 23751,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        },
+        {
+          "at": 24001,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        },
+        {
+          "at": 24251,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        },
+        {
+          "at": 24501,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        },
+        {
+          "at": 24751,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        },
+        {
+          "at": 25001,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        },
+        {
+          "at": 25251,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        },
+        {
+          "at": 25501,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        },
+        {
+          "at": 25752,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        },
+        {
+          "at": 26001,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        },
+        {
+          "at": 26251,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        },
+        {
+          "at": 26501,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        },
+        {
+          "at": 26751,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        },
+        {
+          "at": 27000,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        },
+        {
+          "at": 27251,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        },
+        {
+          "at": 27500,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        },
+        {
+          "at": 27750,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        },
+        {
+          "at": 28001,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        },
+        {
+          "at": 28251,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        },
+        {
+          "at": 28501,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        },
+        {
+          "at": 28751,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        },
+        {
+          "at": 29001,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        },
+        {
+          "at": 29251,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        },
+        {
+          "at": 29501,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        },
+        {
+          "at": 29750,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        },
+        {
+          "at": 30001,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        },
+        {
+          "at": 30251,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        },
+        {
+          "at": 30501,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        },
+        {
+          "at": 30750,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        },
+        {
+          "at": 31001,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        },
+        {
+          "at": 31251,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        },
+        {
+          "at": 31500,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        },
+        {
+          "at": 31750,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        },
+        {
+          "at": 32000,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        },
+        {
+          "at": 32251,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        },
+        {
+          "at": 32500,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        },
+        {
+          "at": 32751,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        },
+        {
+          "at": 33001,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        },
+        {
+          "at": 33250,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        },
+        {
+          "at": 33500,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        },
+        {
+          "at": 33751,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        },
+        {
+          "at": 34000,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        },
+        {
+          "at": 34252,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        },
+        {
+          "at": 34501,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        },
+        {
+          "at": 34751,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        },
+        {
+          "at": 35000,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        },
+        {
+          "at": 35251,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        },
+        {
+          "at": 35502,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        },
+        {
+          "at": 35751,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        },
+        {
+          "at": 36001,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        },
+        {
+          "at": 36251,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        },
+        {
+          "at": 36502,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        },
+        {
+          "at": 36751,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        },
+        {
+          "at": 37000,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        },
+        {
+          "at": 37250,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        },
+        {
+          "at": 37501,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        },
+        {
+          "at": 37751,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        },
+        {
+          "at": 38001,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        },
+        {
+          "at": 38250,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        },
+        {
+          "at": 38501,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        },
+        {
+          "at": 38750,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        },
+        {
+          "at": 39001,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        },
+        {
+          "at": 39251,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        },
+        {
+          "at": 39501,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        },
+        {
+          "at": 39751,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        },
+        {
+          "at": 40001,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        },
+        {
+          "at": 40251,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        },
+        {
+          "at": 40501,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        },
+        {
+          "at": 40751,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        },
+        {
+          "at": 41001,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        },
+        {
+          "at": 41251,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        },
+        {
+          "at": 41501,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        },
+        {
+          "at": 41751,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        },
+        {
+          "at": 42001,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        },
+        {
+          "at": 42251,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        },
+        {
+          "at": 42501,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        },
+        {
+          "at": 42751,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        },
+        {
+          "at": 43001,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        },
+        {
+          "at": 43251,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        },
+        {
+          "at": 43501,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        },
+        {
+          "at": 43751,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        },
+        {
+          "at": 44001,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        },
+        {
+          "at": 44251,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        },
+        {
+          "at": 44501,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        },
+        {
+          "at": 44750,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        },
+        {
+          "at": 45000,
+          "ahead": 0,
+          "latency": 0.2704379999999986,
+          "ready": 0,
+          "time": 0,
+          "rate": 1,
+          "audioBytes": 0
+        }
+      ],
+      "errors": [
+        {
+          "at": 3357,
+          "type": "networkError",
+          "details": "levelLoadError",
+          "fatal": false
+        },
+        {
+          "at": 4366,
+          "type": "networkError",
+          "details": "levelLoadError",
+          "fatal": false
+        },
+        {
+          "at": 6376,
+          "type": "networkError",
+          "details": "levelLoadError",
+          "fatal": true
+        }
+      ],
+      "events": [],
+      "fragments": [],
+      "audioStart": 9375,
+      "qualityStart": {},
+      "audioEnd": 0,
+      "qualityEnd": {
+        "total": 0,
+        "dropped": 0
+      }
+    },
+    {
+      "samples": [
+        {
+          "at": 251,
+          "ahead": 1.1971280000000064,
+          "latency": 2.0573399999999964,
+          "ready": 4,
+          "time": 54.700872,
+          "rate": 1,
+          "audioBytes": 38998
+        },
+        {
+          "at": 501,
+          "ahead": 1.9322420000000022,
+          "latency": 2.02413099999999,
+          "ready": 4,
+          "time": 54.950758,
+          "rate": 1,
+          "audioBytes": 39261
+        },
+        {
+          "at": 751,
+          "ahead": 1.6824670000000026,
+          "latency": 2.0229929999999925,
+          "ready": 4,
+          "time": 55.200533,
+          "rate": 1,
+          "audioBytes": 39396
+        },
+        {
+          "at": 1001,
+          "ahead": 1.4328410000000034,
+          "latency": 2.0243519999999933,
+          "ready": 4,
+          "time": 55.450159,
+          "rate": 1,
+          "audioBytes": 39838
+        },
+        {
+          "at": 1251,
+          "ahead": 1.1825560000000053,
+          "latency": 2.0234799999999993,
+          "ready": 4,
+          "time": 55.700444,
+          "rate": 1,
+          "audioBytes": 39991
+        },
+        {
+          "at": 1501,
+          "ahead": 1.840488999999998,
+          "latency": 2.041670999999994,
+          "ready": 4,
+          "time": 55.950511,
+          "rate": 1,
+          "audioBytes": 40273
+        },
+        {
+          "at": 1752,
+          "ahead": 1.5894969999999944,
+          "latency": 2.042070999999993,
+          "ready": 4,
+          "time": 56.201503,
+          "rate": 1,
+          "audioBytes": 40553
+        },
+        {
+          "at": 2001,
+          "ahead": 1.3405369999999976,
+          "latency": 2.041004000000001,
+          "ready": 4,
+          "time": 56.450463,
+          "rate": 1,
+          "audioBytes": 40836
+        },
+        {
+          "at": 2251,
+          "ahead": 1.9902410000000046,
+          "latency": 2.034270999999997,
+          "ready": 4,
+          "time": 56.700759,
+          "rate": 1,
+          "audioBytes": 41109
+        },
+        {
+          "at": 2501,
+          "ahead": 1.7404560000000018,
+          "latency": 2.0349019999999953,
+          "ready": 4,
+          "time": 56.950544,
+          "rate": 1,
+          "audioBytes": 41345
+        },
+        {
+          "at": 2751,
+          "ahead": 1.4896890000000056,
+          "latency": 2.0344419999999985,
+          "ready": 4,
+          "time": 57.201311,
+          "rate": 1,
+          "audioBytes": 41632
+        },
+        {
+          "at": 3001,
+          "ahead": 1.2403750000000002,
+          "latency": 2.0345669999999956,
+          "ready": 4,
+          "time": 57.450625,
+          "rate": 1,
+          "audioBytes": 41909
+        },
+        {
+          "at": 3251,
+          "ahead": 1.9297339999999963,
+          "latency": 2.0863389999999953,
+          "ready": 4,
+          "time": 57.681266,
+          "rate": 1.05,
+          "audioBytes": 42182
+        },
+        {
+          "at": 3502,
+          "ahead": 1.667745999999994,
+          "latency": 2.0780599999999936,
+          "ready": 4,
+          "time": 57.943254,
+          "rate": 1.05,
+          "audioBytes": 42462
+        },
+        {
+          "at": 3752,
+          "ahead": 1.8851680000000002,
+          "latency": 2.034212000000011,
+          "ready": 4,
+          "time": 58.201832,
+          "rate": 1,
+          "audioBytes": 42734
+        },
+        {
+          "at": 4001,
+          "ahead": 1.6364820000000009,
+          "latency": 2.0345390000000094,
+          "ready": 4,
+          "time": 58.450518,
+          "rate": 1,
+          "audioBytes": 43046
+        },
+        {
+          "at": 4250,
+          "ahead": 1.3872420000000005,
+          "latency": 2.0345390000000094,
+          "ready": 4,
+          "time": 58.699758,
+          "rate": 1,
+          "audioBytes": 43334
+        },
+        {
+          "at": 4501,
+          "ahead": 1.1367210000000014,
+          "latency": 2.035194000000004,
+          "ready": 4,
+          "time": 58.950279,
+          "rate": 1,
+          "audioBytes": 43634
+        },
+        {
+          "at": 4752,
+          "ahead": 1.808999,
+          "latency": 2.0576229999999995,
+          "ready": 4,
+          "time": 59.202001,
+          "rate": 1,
+          "audioBytes": 43915
+        },
+        {
+          "at": 5000,
+          "ahead": 1.5609579999999994,
+          "latency": 2.057119,
+          "ready": 4,
+          "time": 59.450042,
+          "rate": 1,
+          "audioBytes": 44202
+        },
+        {
+          "at": 5251,
+          "ahead": 1.3100120000000004,
+          "latency": 2.0568239999999918,
+          "ready": 4,
+          "time": 59.700988,
+          "rate": 1,
+          "audioBytes": 44482
+        },
+        {
+          "at": 5501,
+          "ahead": 1.059980000000003,
+          "latency": 2.0570359999999965,
+          "ready": 4,
+          "time": 59.95102,
+          "rate": 1,
+          "audioBytes": 44765
+        },
+        {
+          "at": 5751,
+          "ahead": 1.7904819999999972,
+          "latency": 2.0350719999999924,
+          "ready": 4,
+          "time": 60.200518,
+          "rate": 1,
+          "audioBytes": 45045
+        },
+        {
+          "at": 6000,
+          "ahead": 1.5414790000000025,
+          "latency": 2.0348319999999944,
+          "ready": 4,
+          "time": 60.449521,
+          "rate": 1,
+          "audioBytes": 45319
+        },
+        {
+          "at": 6251,
+          "ahead": 1.2901099999999985,
+          "latency": 2.035595999999991,
+          "ready": 4,
+          "time": 60.70089,
+          "rate": 1,
+          "audioBytes": 45446
+        },
+        {
+          "at": 6501,
+          "ahead": 1.940337999999997,
+          "latency": 2.036059999999999,
+          "ready": 4,
+          "time": 60.950662,
+          "rate": 1,
+          "audioBytes": 45702
+        },
+        {
+          "at": 6751,
+          "ahead": 1.6899319999999989,
+          "latency": 2.034641999999998,
+          "ready": 4,
+          "time": 61.201068,
+          "rate": 1,
+          "audioBytes": 45961
+        },
+        {
+          "at": 7000,
+          "ahead": 1.4413300000000007,
+          "latency": 2.035517999999996,
+          "ready": 4,
+          "time": 61.44967,
+          "rate": 1,
+          "audioBytes": 46225
+        },
+        {
+          "at": 7251,
+          "ahead": 1.1905929999999998,
+          "latency": 2.036396999999994,
+          "ready": 4,
+          "time": 61.700407,
+          "rate": 1,
+          "audioBytes": 46492
+        },
+        {
+          "at": 7500,
+          "ahead": 1.8501809999999992,
+          "latency": 2.0409839999999946,
+          "ready": 4,
+          "time": 61.949819,
+          "rate": 1,
+          "audioBytes": 46752
+        },
+        {
+          "at": 7751,
+          "ahead": 1.5993110000000001,
+          "latency": 2.041466,
+          "ready": 4,
+          "time": 62.200689,
+          "rate": 1,
+          "audioBytes": 47017
+        },
+        {
+          "at": 8001,
+          "ahead": 1.349333999999999,
+          "latency": 2.0418189999999967,
+          "ready": 4,
+          "time": 62.450666,
+          "rate": 1,
+          "audioBytes": 47283
+        },
+        {
+          "at": 8250,
+          "ahead": 1.0996809999999968,
+          "latency": 2.0405139999999946,
+          "ready": 4,
+          "time": 62.700319,
+          "rate": 1,
+          "audioBytes": 47540
+        },
+        {
+          "at": 8500,
+          "ahead": 1.8461650000000063,
+          "latency": 2.0312389999999922,
+          "ready": 4,
+          "time": 62.949835,
+          "rate": 1,
+          "audioBytes": 47798
+        },
+        {
+          "at": 8751,
+          "ahead": 1.5951960000000085,
+          "latency": 2.0312389999999922,
+          "ready": 4,
+          "time": 63.200804,
+          "rate": 1,
+          "audioBytes": 48060
+        },
+        {
+          "at": 9001,
+          "ahead": 1.3446110000000076,
+          "latency": 2.032265999999993,
+          "ready": 4,
+          "time": 63.451389,
+          "rate": 1,
+          "audioBytes": 48354
+        },
+        {
+          "at": 9251,
+          "ahead": 1.998511999999998,
+          "latency": 2.0429249999999968,
+          "ready": 4,
+          "time": 63.700488,
+          "rate": 1,
+          "audioBytes": 48634
+        },
+        {
+          "at": 9500,
+          "ahead": 1.7496209999999977,
+          "latency": 2.0431589999999886,
+          "ready": 4,
+          "time": 63.949379,
+          "rate": 1,
+          "audioBytes": 48901
+        },
+        {
+          "at": 9750,
+          "ahead": 1.9029959999999875,
+          "latency": 2.0308920000000086,
+          "ready": 4,
+          "time": 64.200004,
+          "rate": 1,
+          "audioBytes": 49196
+        },
+        {
+          "at": 10001,
+          "ahead": 1.6526239999999888,
+          "latency": 2.0310580000000016,
+          "ready": 4,
+          "time": 64.450376,
+          "rate": 1,
+          "audioBytes": 49474
+        },
+        {
+          "at": 10251,
+          "ahead": 1.402822999999998,
+          "latency": 2.0312390000000136,
+          "ready": 4,
+          "time": 64.700177,
+          "rate": 1,
+          "audioBytes": 49743
+        },
+        {
+          "at": 10501,
+          "ahead": 1.1527320000000003,
+          "latency": 2.0300830000000047,
+          "ready": 4,
+          "time": 64.950268,
+          "rate": 1,
+          "audioBytes": 49998
+        },
+        {
+          "at": 10751,
+          "ahead": 1.8987029999999976,
+          "latency": 2.0308880000000045,
+          "ready": 4,
+          "time": 65.200297,
+          "rate": 1,
+          "audioBytes": 50262
+        },
+        {
+          "at": 11002,
+          "ahead": 1.6480680000000092,
+          "latency": 2.031396000000001,
+          "ready": 4,
+          "time": 65.450932,
+          "rate": 1,
+          "audioBytes": 50542
+        },
+        {
+          "at": 11251,
+          "ahead": 1.3978520000000003,
+          "latency": 2.031377000000006,
+          "ready": 4,
+          "time": 65.701148,
+          "rate": 1,
+          "audioBytes": 50805
+        },
+        {
+          "at": 11501,
+          "ahead": 1.1485800000000097,
+          "latency": 2.031880000000001,
+          "ready": 4,
+          "time": 65.95042,
+          "rate": 1,
+          "audioBytes": 51071
+        },
+        {
+          "at": 11751,
+          "ahead": 1.803777999999994,
+          "latency": 2.0460150000000112,
+          "ready": 4,
+          "time": 66.201222,
+          "rate": 1,
+          "audioBytes": 51207
+        },
+        {
+          "at": 12000,
+          "ahead": 1.5554719999999946,
+          "latency": 2.0461090000000013,
+          "ready": 4,
+          "time": 66.449528,
+          "rate": 1,
+          "audioBytes": 51460
+        },
+        {
+          "at": 12251,
+          "ahead": 1.3042429999999996,
+          "latency": 2.0461290000000076,
+          "ready": 4,
+          "time": 66.700757,
+          "rate": 1,
+          "audioBytes": 51712
+        },
+        {
+          "at": 12501,
+          "ahead": 1.9566919999999897,
+          "latency": 2.0467640000000102,
+          "ready": 4,
+          "time": 66.950308,
+          "rate": 1,
+          "audioBytes": 51977
+        },
+        {
+          "at": 12751,
+          "ahead": 1.7066879999999998,
+          "latency": 2.0467640000000102,
+          "ready": 4,
+          "time": 67.200312,
+          "rate": 1,
+          "audioBytes": 52242
+        },
+        {
+          "at": 13001,
+          "ahead": 1.4565439999999938,
+          "latency": 2.046648000000019,
+          "ready": 4,
+          "time": 67.450456,
+          "rate": 1,
+          "audioBytes": 52507
+        },
+        {
+          "at": 13251,
+          "ahead": 1.206598999999997,
+          "latency": 2.0467860000000115,
+          "ready": 4,
+          "time": 67.700401,
+          "rate": 1,
+          "audioBytes": 52742
+        },
+        {
+          "at": 13501,
+          "ahead": 1.9523790000000076,
+          "latency": 2.04205300000001,
+          "ready": 4,
+          "time": 67.950621,
+          "rate": 1,
+          "audioBytes": 53007
+        },
+        {
+          "at": 13751,
+          "ahead": 1.7020880000000034,
+          "latency": 2.0421869999999984,
+          "ready": 4,
+          "time": 68.200912,
+          "rate": 1,
+          "audioBytes": 53295
+        },
+        {
+          "at": 14000,
+          "ahead": 1.4536000000000087,
+          "latency": 2.041969000000009,
+          "ready": 4,
+          "time": 68.4494,
+          "rate": 1,
+          "audioBytes": 53572
+        },
+        {
+          "at": 14251,
+          "ahead": 1.2021900000000016,
+          "latency": 2.0430080000000146,
+          "ready": 4,
+          "time": 68.70081,
+          "rate": 1,
+          "audioBytes": 53852
+        },
+        {
+          "at": 14500,
+          "ahead": 1.855406000000002,
+          "latency": 2.0157999999999987,
+          "ready": 4,
+          "time": 68.949594,
+          "rate": 1,
+          "audioBytes": 54130
+        },
+        {
+          "at": 14751,
+          "ahead": 1.6037670000000048,
+          "latency": 2.0153060000000096,
+          "ready": 4,
+          "time": 69.201233,
+          "rate": 1,
+          "audioBytes": 54375
+        },
+        {
+          "at": 15001,
+          "ahead": 1.3542990000000117,
+          "latency": 2.0158370000000048,
+          "ready": 4,
+          "time": 69.450701,
+          "rate": 1,
+          "audioBytes": 54639
+        },
+        {
+          "at": 15251,
+          "ahead": 2.006391999999991,
+          "latency": 2.0417810000000145,
+          "ready": 4,
+          "time": 69.700608,
+          "rate": 1,
+          "audioBytes": 54913
+        },
+        {
+          "at": 15505,
+          "ahead": 1.7523929999999979,
+          "latency": 2.041084000000012,
+          "ready": 4,
+          "time": 69.954607,
+          "rate": 1,
+          "audioBytes": 55165
+        },
+        {
+          "at": 15750,
+          "ahead": 1.9074310000000025,
+          "latency": 2.032131000000007,
+          "ready": 4,
+          "time": 70.199569,
+          "rate": 1,
+          "audioBytes": 55429
+        },
+        {
+          "at": 16000,
+          "ahead": 1.6567969999999974,
+          "latency": 2.0327330000000075,
+          "ready": 4,
+          "time": 70.450203,
+          "rate": 1,
+          "audioBytes": 55737
+        },
+        {
+          "at": 16250,
+          "ahead": 1.4066749999999928,
+          "latency": 2.0317110000000014,
+          "ready": 4,
+          "time": 70.700325,
+          "rate": 1,
+          "audioBytes": 56010
+        },
+        {
+          "at": 16501,
+          "ahead": 1.1571260000000052,
+          "latency": 2.0330079999999953,
+          "ready": 4,
+          "time": 70.949874,
+          "rate": 1,
+          "audioBytes": 56285
+        },
+        {
+          "at": 16752,
+          "ahead": 1.9175129999999996,
+          "latency": 2.0303510000000102,
+          "ready": 4,
+          "time": 71.201487,
+          "rate": 1,
+          "audioBytes": 56564
+        },
+        {
+          "at": 17001,
+          "ahead": 1.6687519999999978,
+          "latency": 2.03080700000001,
+          "ready": 4,
+          "time": 71.450248,
+          "rate": 1,
+          "audioBytes": 56837
+        },
+        {
+          "at": 17251,
+          "ahead": 1.4180800000000033,
+          "latency": 2.03080700000001,
+          "ready": 4,
+          "time": 71.70092,
+          "rate": 1,
+          "audioBytes": 56976
+        },
+        {
+          "at": 17501,
+          "ahead": 1.1686150000000026,
+          "latency": 2.029840000000007,
+          "ready": 4,
+          "time": 71.950385,
+          "rate": 1,
+          "audioBytes": 57249
+        },
+        {
+          "at": 17751,
+          "ahead": 1.9106310000000093,
+          "latency": 2.0322940000000074,
+          "ready": 4,
+          "time": 72.200369,
+          "rate": 1,
+          "audioBytes": 57527
+        },
+        {
+          "at": 18001,
+          "ahead": 1.6612300000000033,
+          "latency": 2.0321660000000037,
+          "ready": 4,
+          "time": 72.44977,
+          "rate": 1,
+          "audioBytes": 57789
+        },
+        {
+          "at": 18251,
+          "ahead": 1.409874000000002,
+          "latency": 2.033212000000006,
+          "ready": 4,
+          "time": 72.701126,
+          "rate": 1,
+          "audioBytes": 58065
+        },
+        {
+          "at": 18501,
+          "ahead": 1.160730000000001,
+          "latency": 2.0318490000000082,
+          "ready": 4,
+          "time": 72.95027,
+          "rate": 1,
+          "audioBytes": 58341
+        },
+        {
+          "at": 18752,
+          "ahead": 1.8090509999999966,
+          "latency": 2.041010000000014,
+          "ready": 4,
+          "time": 73.201949,
+          "rate": 1,
+          "audioBytes": 58593
+        },
+        {
+          "at": 19001,
+          "ahead": 1.5608039999999903,
+          "latency": 2.040444000000008,
+          "ready": 4,
+          "time": 73.450196,
+          "rate": 1,
+          "audioBytes": 58894
+        },
+        {
+          "at": 19251,
+          "ahead": 1.3111889999999988,
+          "latency": 2.0400630000000035,
+          "ready": 4,
+          "time": 73.699811,
+          "rate": 1,
+          "audioBytes": 59190
+        },
+        {
+          "at": 19501,
+          "ahead": 1.9721779999999995,
+          "latency": 2.048367000000013,
+          "ready": 4,
+          "time": 73.950822,
+          "rate": 1,
+          "audioBytes": 59484
+        },
+        {
+          "at": 19751,
+          "ahead": 1.722760000000008,
+          "latency": 2.0476830000000206,
+          "ready": 4,
+          "time": 74.20024,
+          "rate": 1,
+          "audioBytes": 59745
+        },
+        {
+          "at": 20001,
+          "ahead": 1.4730980000000073,
+          "latency": 2.048068000000015,
+          "ready": 4,
+          "time": 74.449902,
+          "rate": 1,
+          "audioBytes": 60001
+        },
+        {
+          "at": 20251,
+          "ahead": 1.2224989999999991,
+          "latency": 2.048308000000006,
+          "ready": 4,
+          "time": 74.700501,
+          "rate": 1,
+          "audioBytes": 60272
+        },
+        {
+          "at": 20500,
+          "ahead": 1.9689350000000019,
+          "latency": 2.0169429999999977,
+          "ready": 4,
+          "time": 74.950065,
+          "rate": 1,
+          "audioBytes": 60540
+        },
+        {
+          "at": 20751,
+          "ahead": 1.717817999999994,
+          "latency": 2.0166809999999913,
+          "ready": 4,
+          "time": 75.201182,
+          "rate": 1,
+          "audioBytes": 60814
+        },
+        {
+          "at": 21001,
+          "ahead": 1.4685389999999927,
+          "latency": 2.0177690000000013,
+          "ready": 4,
+          "time": 75.450461,
+          "rate": 1,
+          "audioBytes": 61096
+        },
+        {
+          "at": 21250,
+          "ahead": 1.2191660000000013,
+          "latency": 2.0172639999999973,
+          "ready": 4,
+          "time": 75.699834,
+          "rate": 1,
+          "audioBytes": 61374
+        },
+        {
+          "at": 21501,
+          "ahead": 1.9664520000000039,
+          "latency": 2.0198270000000065,
+          "ready": 4,
+          "time": 75.950548,
+          "rate": 1,
+          "audioBytes": 61632
+        },
+        {
+          "at": 21751,
+          "ahead": 1.9352119999999928,
+          "latency": 2.024688000000012,
+          "ready": 4,
+          "time": 76.200788,
+          "rate": 1,
+          "audioBytes": 61907
+        },
+        {
+          "at": 22000,
+          "ahead": 1.6862619999999993,
+          "latency": 2.0255410000000182,
+          "ready": 4,
+          "time": 76.449738,
+          "rate": 1,
+          "audioBytes": 62202
+        },
+        {
+          "at": 22251,
+          "ahead": 1.434792999999999,
+          "latency": 2.0235230000000115,
+          "ready": 4,
+          "time": 76.701207,
+          "rate": 1,
+          "audioBytes": 62332
+        },
+        {
+          "at": 22501,
+          "ahead": 1.1856399999999923,
+          "latency": 2.0245660000000214,
+          "ready": 4,
+          "time": 76.95036,
+          "rate": 1,
+          "audioBytes": 62722
+        },
+        {
+          "at": 22751,
+          "ahead": 1.8233029999999957,
+          "latency": 2.0471180000000118,
+          "ready": 4,
+          "time": 77.200697,
+          "rate": 1,
+          "audioBytes": 62857
+        },
+        {
+          "at": 23001,
+          "ahead": 1.5739240000000052,
+          "latency": 2.0467510000000146,
+          "ready": 4,
+          "time": 77.450076,
+          "rate": 1,
+          "audioBytes": 63141
+        },
+        {
+          "at": 23250,
+          "ahead": 1.323592000000005,
+          "latency": 2.0466080000000204,
+          "ready": 4,
+          "time": 77.700408,
+          "rate": 1,
+          "audioBytes": 63388
+        },
+        {
+          "at": 23501,
+          "ahead": 1.073679999999996,
+          "latency": 2.04682200000002,
+          "ready": 4,
+          "time": 77.95032,
+          "rate": 1,
+          "audioBytes": 63631
+        },
+        {
+          "at": 23751,
+          "ahead": 1.8182280000000048,
+          "latency": 2.0371080000000177,
+          "ready": 4,
+          "time": 78.200772,
+          "rate": 1,
+          "audioBytes": 63882
+        },
+        {
+          "at": 24001,
+          "ahead": 1.5676559999999995,
+          "latency": 2.036637000000013,
+          "ready": 4,
+          "time": 78.451344,
+          "rate": 1,
+          "audioBytes": 64163
+        },
+        {
+          "at": 24251,
+          "ahead": 1.3189940000000036,
+          "latency": 2.037477000000024,
+          "ready": 4,
+          "time": 78.700006,
+          "rate": 1,
+          "audioBytes": 64450
+        },
+        {
+          "at": 24501,
+          "ahead": 1.972578999999996,
+          "latency": 2.033200000000022,
+          "ready": 4,
+          "time": 78.950421,
+          "rate": 1,
+          "audioBytes": 64735
+        },
+        {
+          "at": 24751,
+          "ahead": 1.7222330000000028,
+          "latency": 2.033477000000019,
+          "ready": 4,
+          "time": 79.200767,
+          "rate": 1,
+          "audioBytes": 65014
+        },
+        {
+          "at": 25001,
+          "ahead": 1.4721520000000083,
+          "latency": 2.032911000000013,
+          "ready": 4,
+          "time": 79.450848,
+          "rate": 1,
+          "audioBytes": 65282
+        },
+        {
+          "at": 25251,
+          "ahead": 1.2221860000000078,
+          "latency": 2.0326920000000115,
+          "ready": 4,
+          "time": 79.700814,
+          "rate": 1,
+          "audioBytes": 65525
+        },
+        {
+          "at": 25501,
+          "ahead": 1.8736669999999975,
+          "latency": 2.03806400000002,
+          "ready": 4,
+          "time": 79.949333,
+          "rate": 1,
+          "audioBytes": 65767
+        },
+        {
+          "at": 25752,
+          "ahead": 1.621126999999987,
+          "latency": 2.0396290000000192,
+          "ready": 4,
+          "time": 80.201873,
+          "rate": 1,
+          "audioBytes": 66012
+        },
+        {
+          "at": 26001,
+          "ahead": 1.3717129999999997,
+          "latency": 2.0380540000000167,
+          "ready": 4,
+          "time": 80.451287,
+          "rate": 1,
+          "audioBytes": 66288
+        },
+        {
+          "at": 26251,
+          "ahead": 1.122405999999998,
+          "latency": 2.042656000000008,
+          "ready": 4,
+          "time": 80.700594,
+          "rate": 1,
+          "audioBytes": 66579
+        },
+        {
+          "at": 26501,
+          "ahead": 1.7808349999999962,
+          "latency": 2.042244000000025,
+          "ready": 4,
+          "time": 80.951165,
+          "rate": 1,
+          "audioBytes": 66847
+        },
+        {
+          "at": 26751,
+          "ahead": 1.5310089999999974,
+          "latency": 2.042545000000004,
+          "ready": 4,
+          "time": 81.200991,
+          "rate": 1,
+          "audioBytes": 67106
+        },
+        {
+          "at": 27000,
+          "ahead": 1.2816040000000015,
+          "latency": 2.04288600000001,
+          "ready": 4,
+          "time": 81.450396,
+          "rate": 1,
+          "audioBytes": 67375
+        },
+        {
+          "at": 27251,
+          "ahead": 2.0226880000000023,
+          "latency": 2.034628000000012,
+          "ready": 4,
+          "time": 81.700312,
+          "rate": 1,
+          "audioBytes": 67659
+        },
+        {
+          "at": 27500,
+          "ahead": 1.772711000000001,
+          "latency": 2.034445000000005,
+          "ready": 4,
+          "time": 81.950289,
+          "rate": 1,
+          "audioBytes": 67943
+        },
+        {
+          "at": 27750,
+          "ahead": 1.9228900000000095,
+          "latency": 2.0452640000000173,
+          "ready": 4,
+          "time": 82.20011,
+          "rate": 1,
+          "audioBytes": 68090
+        },
+        {
+          "at": 28001,
+          "ahead": 1.6732250000000022,
+          "latency": 2.0456000000000216,
+          "ready": 4,
+          "time": 82.449775,
+          "rate": 1,
+          "audioBytes": 68363
+        },
+        {
+          "at": 28251,
+          "ahead": 1.422308000000001,
+          "latency": 2.045821000000018,
+          "ready": 4,
+          "time": 82.700692,
+          "rate": 1,
+          "audioBytes": 68644
+        },
+        {
+          "at": 28501,
+          "ahead": 1.172386000000003,
+          "latency": 2.0448260000000147,
+          "ready": 4,
+          "time": 82.950614,
+          "rate": 1,
+          "audioBytes": 68926
+        },
+        {
+          "at": 28751,
+          "ahead": 1.9277239999999978,
+          "latency": 2.043795000000003,
+          "ready": 4,
+          "time": 83.199276,
+          "rate": 1,
+          "audioBytes": 69213
+        },
+        {
+          "at": 29001,
+          "ahead": 1.676012,
+          "latency": 2.0430630000000036,
+          "ready": 4,
+          "time": 83.450988,
+          "rate": 1,
+          "audioBytes": 69464
+        },
+        {
+          "at": 29251,
+          "ahead": 1.4268569999999983,
+          "latency": 2.043317000000016,
+          "ready": 4,
+          "time": 83.700143,
+          "rate": 1,
+          "audioBytes": 69734
+        },
+        {
+          "at": 29501,
+          "ahead": 1.1763819999999896,
+          "latency": 2.042203999999998,
+          "ready": 4,
+          "time": 83.950618,
+          "rate": 1,
+          "audioBytes": 70015
+        },
+        {
+          "at": 29750,
+          "ahead": 1.8314610000000044,
+          "latency": 2.036545000000004,
+          "ready": 4,
+          "time": 84.199539,
+          "rate": 1,
+          "audioBytes": 70312
+        },
+        {
+          "at": 30001,
+          "ahead": 1.580514000000008,
+          "latency": 2.036545000000004,
+          "ready": 4,
+          "time": 84.450486,
+          "rate": 1,
+          "audioBytes": 70589
+        },
+        {
+          "at": 30251,
+          "ahead": 1.3301070000000124,
+          "latency": 2.0361580000000146,
+          "ready": 4,
+          "time": 84.700893,
+          "rate": 1,
+          "audioBytes": 70844
+        },
+        {
+          "at": 30501,
+          "ahead": 1.9971649999999954,
+          "latency": 2.0641100000000137,
+          "ready": 4,
+          "time": 84.950835,
+          "rate": 1,
+          "audioBytes": 71105
+        },
+        {
+          "at": 30750,
+          "ahead": 1.747945999999999,
+          "latency": 2.0625940000000043,
+          "ready": 4,
+          "time": 85.200054,
+          "rate": 1,
+          "audioBytes": 71379
+        },
+        {
+          "at": 31001,
+          "ahead": 1.4968079999999873,
+          "latency": 2.0630980000000108,
+          "ready": 4,
+          "time": 85.451192,
+          "rate": 1,
+          "audioBytes": 71661
+        },
+        {
+          "at": 31251,
+          "ahead": 1.2468459999999908,
+          "latency": 2.062471000000002,
+          "ready": 4,
+          "time": 85.701154,
+          "rate": 1,
+          "audioBytes": 71951
+        },
+        {
+          "at": 31500,
+          "ahead": 1.9817979999999977,
+          "latency": 2.040134000000009,
+          "ready": 4,
+          "time": 85.949202,
+          "rate": 1,
+          "audioBytes": 72219
+        },
+        {
+          "at": 31750,
+          "ahead": 1.7304949999999906,
+          "latency": 2.0390000000000157,
+          "ready": 4,
+          "time": 86.200505,
+          "rate": 1,
+          "audioBytes": 72492
+        },
+        {
+          "at": 32000,
+          "ahead": 1.4806569999999937,
+          "latency": 2.039927000000006,
+          "ready": 4,
+          "time": 86.450343,
+          "rate": 1,
+          "audioBytes": 72787
+        },
+        {
+          "at": 32251,
+          "ahead": 1.2294139999999913,
+          "latency": 2.0389100000000155,
+          "ready": 4,
+          "time": 86.701586,
+          "rate": 1,
+          "audioBytes": 73102
+        },
+        {
+          "at": 32500,
+          "ahead": 1.8807940000000087,
+          "latency": 2.033859000000021,
+          "ready": 4,
+          "time": 86.950206,
+          "rate": 1,
+          "audioBytes": 73389
+        },
+        {
+          "at": 32751,
+          "ahead": 1.6295489999999972,
+          "latency": 2.035104000000004,
+          "ready": 4,
+          "time": 87.201451,
+          "rate": 1,
+          "audioBytes": 73642
+        },
+        {
+          "at": 33001,
+          "ahead": 1.3810689999999965,
+          "latency": 2.0351120000000122,
+          "ready": 4,
+          "time": 87.449931,
+          "rate": 1,
+          "audioBytes": 73938
+        },
+        {
+          "at": 33250,
+          "ahead": 1.1310100000000034,
+          "latency": 2.0433160000000044,
+          "ready": 4,
+          "time": 87.69999,
+          "rate": 1,
+          "audioBytes": 74071
+        },
+        {
+          "at": 33500,
+          "ahead": 1.788636000000011,
+          "latency": 2.0435269999999974,
+          "ready": 4,
+          "time": 87.950364,
+          "rate": 1,
+          "audioBytes": 74360
+        },
+        {
+          "at": 33751,
+          "ahead": 1.9436060000000026,
+          "latency": 2.033358000000007,
+          "ready": 4,
+          "time": 88.200394,
+          "rate": 1,
+          "audioBytes": 74650
+        },
+        {
+          "at": 34000,
+          "ahead": 1.6943430000000035,
+          "latency": 2.033358000000007,
+          "ready": 4,
+          "time": 88.449657,
+          "rate": 1,
+          "audioBytes": 74940
+        },
+        {
+          "at": 34252,
+          "ahead": 1.4422360000000083,
+          "latency": 2.033304000000001,
+          "ready": 4,
+          "time": 88.701764,
+          "rate": 1,
+          "audioBytes": 75224
+        },
+        {
+          "at": 34501,
+          "ahead": 1.193201000000002,
+          "latency": 2.033818000000011,
+          "ready": 4,
+          "time": 88.950799,
+          "rate": 1,
+          "audioBytes": 75498
+        },
+        {
+          "at": 34751,
+          "ahead": 1.8383759999999967,
+          "latency": 2.040003999999996,
+          "ready": 4,
+          "time": 89.200624,
+          "rate": 1,
+          "audioBytes": 75763
+        },
+        {
+          "at": 35000,
+          "ahead": 1.5895110000000017,
+          "latency": 2.0409619999999933,
+          "ready": 4,
+          "time": 89.449489,
+          "rate": 1,
+          "audioBytes": 76041
+        },
+        {
+          "at": 35251,
+          "ahead": 1.3376109999999954,
+          "latency": 2.040862000000004,
+          "ready": 4,
+          "time": 89.701389,
+          "rate": 1,
+          "audioBytes": 76351
+        },
+        {
+          "at": 35502,
+          "ahead": 1.9880599999999902,
+          "latency": 2.03962700000001,
+          "ready": 4,
+          "time": 89.95094,
+          "rate": 1,
+          "audioBytes": 76643
+        },
+        {
+          "at": 35751,
+          "ahead": 1.7384639999999933,
+          "latency": 2.0400510000000196,
+          "ready": 4,
+          "time": 90.200536,
+          "rate": 1,
+          "audioBytes": 76929
+        },
+        {
+          "at": 36001,
+          "ahead": 1.4887329999999963,
+          "latency": 2.0401430000000005,
+          "ready": 4,
+          "time": 90.450267,
+          "rate": 1,
+          "audioBytes": 77210
+        },
+        {
+          "at": 36251,
+          "ahead": 1.2389169999999865,
+          "latency": 2.039639000000008,
+          "ready": 4,
+          "time": 90.700083,
+          "rate": 1,
+          "audioBytes": 77473
+        },
+        {
+          "at": 36502,
+          "ahead": 1.8881350000000054,
+          "latency": 2.042685000000006,
+          "ready": 4,
+          "time": 90.950865,
+          "rate": 1,
+          "audioBytes": 77751
+        },
+        {
+          "at": 36751,
+          "ahead": 1.638891000000001,
+          "latency": 2.0431930000000023,
+          "ready": 4,
+          "time": 91.200109,
+          "rate": 1,
+          "audioBytes": 78008
+        },
+        {
+          "at": 37000,
+          "ahead": 1.3895839999999993,
+          "latency": 2.0430749999999875,
+          "ready": 4,
+          "time": 91.449416,
+          "rate": 1,
+          "audioBytes": 78267
+        },
+        {
+          "at": 37250,
+          "ahead": 1.1388960000000026,
+          "latency": 2.043629999999993,
+          "ready": 4,
+          "time": 91.700104,
+          "rate": 1,
+          "audioBytes": 78522
+        },
+        {
+          "at": 37501,
+          "ahead": 1.7888970000000057,
+          "latency": 2.03716,
+          "ready": 4,
+          "time": 91.950103,
+          "rate": 1,
+          "audioBytes": 78783
+        },
+        {
+          "at": 37751,
+          "ahead": 1.5387580000000014,
+          "latency": 2.0364880000000056,
+          "ready": 4,
+          "time": 92.200242,
+          "rate": 1,
+          "audioBytes": 79033
+        },
+        {
+          "at": 38001,
+          "ahead": 1.2887190000000004,
+          "latency": 2.037495000000007,
+          "ready": 4,
+          "time": 92.450281,
+          "rate": 1,
+          "audioBytes": 79274
+        },
+        {
+          "at": 38250,
+          "ahead": 1.9524449999999973,
+          "latency": 2.0448909999999927,
+          "ready": 4,
+          "time": 92.699555,
+          "rate": 1,
+          "audioBytes": 79404
+        },
+        {
+          "at": 38501,
+          "ahead": 1.7015540000000016,
+          "latency": 2.0444109999999824,
+          "ready": 4,
+          "time": 92.950446,
+          "rate": 1,
+          "audioBytes": 79798
+        },
+        {
+          "at": 38750,
+          "ahead": 1.4516090000000048,
+          "latency": 2.0435699999999883,
+          "ready": 4,
+          "time": 93.200391,
+          "rate": 1,
+          "audioBytes": 79921
+        },
+        {
+          "at": 39001,
+          "ahead": 1.2023149999999987,
+          "latency": 2.044641999999982,
+          "ready": 4,
+          "time": 93.449685,
+          "rate": 1,
+          "audioBytes": 80189
+        },
+        {
+          "at": 39251,
+          "ahead": 1.9463790000000074,
+          "latency": 2.038917000000012,
+          "ready": 4,
+          "time": 93.700621,
+          "rate": 1,
+          "audioBytes": 80471
+        },
+        {
+          "at": 39501,
+          "ahead": 1.6963690000000042,
+          "latency": 2.038554000000005,
+          "ready": 4,
+          "time": 93.950631,
+          "rate": 1,
+          "audioBytes": 80756
+        },
+        {
+          "at": 39751,
+          "ahead": 1.942345000000003,
+          "latency": 2.0109859999999884,
+          "ready": 4,
+          "time": 94.200655,
+          "rate": 1,
+          "audioBytes": 81030
+        },
+        {
+          "at": 40001,
+          "ahead": 1.6930009999999953,
+          "latency": 2.0103639999999814,
+          "ready": 4,
+          "time": 94.449999,
+          "rate": 1,
+          "audioBytes": 81300
+        },
+        {
+          "at": 40251,
+          "ahead": 1.4418869999999941,
+          "latency": 2.010163999999989,
+          "ready": 4,
+          "time": 94.701113,
+          "rate": 1,
+          "audioBytes": 81565
+        },
+        {
+          "at": 40501,
+          "ahead": 1.193259999999995,
+          "latency": 2.0106959999999816,
+          "ready": 4,
+          "time": 94.94974,
+          "rate": 1,
+          "audioBytes": 81823
+        },
+        {
+          "at": 40751,
+          "ahead": 1.941906000000003,
+          "latency": 2.036484999999999,
+          "ready": 4,
+          "time": 95.201094,
+          "rate": 1,
+          "audioBytes": 82072
+        },
+        {
+          "at": 41001,
+          "ahead": 1.6927840000000032,
+          "latency": 2.035933,
+          "ready": 4,
+          "time": 95.450216,
+          "rate": 1,
+          "audioBytes": 82316
+        },
+        {
+          "at": 41251,
+          "ahead": 1.4428429999999963,
+          "latency": 2.0356060000000014,
+          "ready": 4,
+          "time": 95.700157,
+          "rate": 1,
+          "audioBytes": 82571
+        },
+        {
+          "at": 41501,
+          "ahead": 1.1926399999999973,
+          "latency": 2.037058000000002,
+          "ready": 4,
+          "time": 95.95036,
+          "rate": 1,
+          "audioBytes": 82836
+        },
+        {
+          "at": 41751,
+          "ahead": 1.8465049999999934,
+          "latency": 2.0500360000000057,
+          "ready": 4,
+          "time": 96.200495,
+          "rate": 1,
+          "audioBytes": 83102
+        },
+        {
+          "at": 42001,
+          "ahead": 1.5972489999999908,
+          "latency": 2.0497919999999965,
+          "ready": 4,
+          "time": 96.449751,
+          "rate": 1,
+          "audioBytes": 83365
+        },
+        {
+          "at": 42251,
+          "ahead": 1.3464809999999972,
+          "latency": 2.0500689999999935,
+          "ready": 4,
+          "time": 96.700519,
+          "rate": 1,
+          "audioBytes": 83636
+        },
+        {
+          "at": 42501,
+          "ahead": 1.9964709999999997,
+          "latency": 2.0361090000000246,
+          "ready": 4,
+          "time": 96.950529,
+          "rate": 1,
+          "audioBytes": 83897
+        },
+        {
+          "at": 42751,
+          "ahead": 1.7459220000000073,
+          "latency": 2.035433000000012,
+          "ready": 4,
+          "time": 97.201078,
+          "rate": 1,
+          "audioBytes": 84151
+        },
+        {
+          "at": 43001,
+          "ahead": 1.4966190000000097,
+          "latency": 2.0350600000000156,
+          "ready": 4,
+          "time": 97.450381,
+          "rate": 1,
+          "audioBytes": 84422
+        },
+        {
+          "at": 43251,
+          "ahead": 1.2458050000000043,
+          "latency": 2.0356060000000156,
+          "ready": 4,
+          "time": 97.701195,
+          "rate": 1,
+          "audioBytes": 84683
+        },
+        {
+          "at": 43501,
+          "ahead": 1.9455310000000026,
+          "latency": 2.068240000000003,
+          "ready": 4,
+          "time": 97.930469,
+          "rate": 1.05,
+          "audioBytes": 84813
+        },
+        {
+          "at": 43751,
+          "ahead": 1.6839640000000031,
+          "latency": 2.084704000000002,
+          "ready": 4,
+          "time": 98.192036,
+          "rate": 1.05,
+          "audioBytes": 85071
+        },
+        {
+          "at": 44001,
+          "ahead": 1.422335000000004,
+          "latency": 2.0717500000000086,
+          "ready": 4,
+          "time": 98.453665,
+          "rate": 1.05,
+          "audioBytes": 85457
+        },
+        {
+          "at": 44251,
+          "ahead": 1.1635449999999992,
+          "latency": 2.058893000000012,
+          "ready": 4,
+          "time": 98.712455,
+          "rate": 1,
+          "audioBytes": 85579
+        },
+        {
+          "at": 44501,
+          "ahead": 1.8894729999999953,
+          "latency": 2.0316299999999927,
+          "ready": 4,
+          "time": 98.961527,
+          "rate": 1,
+          "audioBytes": 85838
+        },
+        {
+          "at": 44750,
+          "ahead": 1.639673000000002,
+          "latency": 2.0320389999999975,
+          "ready": 4,
+          "time": 99.211327,
+          "rate": 1,
+          "audioBytes": 86107
+        },
+        {
+          "at": 45001,
+          "ahead": 1.3890349999999927,
+          "latency": 2.0319510000000065,
+          "ready": 4,
+          "time": 99.461965,
+          "rate": 1,
+          "audioBytes": 86403
+        }
+      ],
+      "errors": [],
+      "events": [
+        {
+          "event": "ratechange",
+          "at": 3095,
+          "time": 57.544529,
+          "rate": 1.05
+        },
+        {
+          "event": "ratechange",
+          "at": 3607,
+          "time": 58.052352,
+          "rate": 1
+        },
+        {
+          "event": "ratechange",
+          "at": 43361,
+          "time": 97.810614,
+          "rate": 1.05
+        },
+        {
+          "event": "ratechange",
+          "at": 44095,
+          "time": 98.553168,
+          "rate": 1
+        }
+      ],
+      "fragments": [
+        {
+          "audio": null,
+          "video": null,
+          "duration": 0.985,
+          "load_ms": 11.299999982118607
+        },
+        {
+          "audio": null,
+          "video": null,
+          "duration": 0.908,
+          "load_ms": 9.199999988079071
+        },
+        {
+          "audio": null,
+          "video": null,
+          "duration": 0.9,
+          "load_ms": 9.5
+        },
+        {
+          "audio": null,
+          "video": null,
+          "duration": 0.92,
+          "load_ms": 8.900000005960464
+        },
+        {
+          "audio": null,
+          "video": null,
+          "duration": 0.478,
+          "load_ms": 8.400000005960464
+        },
+        {
+          "audio": null,
+          "video": null,
+          "duration": 0.922,
+          "load_ms": 10
+        },
+        {
+          "audio": null,
+          "video": null,
+          "duration": 0.98,
+          "load_ms": 13.099999994039536
+        },
+        {
+          "audio": null,
+          "video": null,
+          "duration": 0.9,
+          "load_ms": 20.400000005960464
+        },
+        {
+          "audio": null,
+          "video": null,
+          "duration": 0.909,
+          "load_ms": 11
+        },
+        {
+          "audio": null,
+          "video": null,
+          "duration": 0.996,
+          "load_ms": 12.200000017881393
+        },
+        {
+          "audio": null,
+          "video": null,
+          "duration": 0.903,
+          "load_ms": 8.199999988079071
+        },
+        {
+          "audio": null,
+          "video": null,
+          "duration": 0.401,
+          "load_ms": 10.300000011920929
+        },
+        {
+          "audio": null,
+          "video": null,
+          "duration": 0.999,
+          "load_ms": 16.299999982118607
+        },
+        {
+          "audio": null,
+          "video": null,
+          "duration": 0.906,
+          "load_ms": 9.400000005960464
+        },
+        {
+          "audio": null,
+          "video": null,
+          "duration": 0.902,
+          "load_ms": 8.400000005960464
+        },
+        {
+          "audio": null,
+          "video": null,
+          "duration": 0.996,
+          "load_ms": 9.699999988079071
+        },
+        {
+          "audio": null,
+          "video": null,
+          "duration": 0.902,
+          "load_ms": 15.799999982118607
+        },
+        {
+          "audio": null,
+          "video": null,
+          "duration": 0.902,
+          "load_ms": 10.599999994039536
+        },
+        {
+          "audio": null,
+          "video": null,
+          "duration": 0.401,
+          "load_ms": 11.699999988079071
+        },
+        {
+          "audio": null,
+          "video": null,
+          "duration": 1,
+          "load_ms": 12.099999994039536
+        },
+        {
+          "audio": null,
+          "video": null,
+          "duration": 1,
+          "load_ms": 11.900000005960464
+        },
+        {
+          "audio": null,
+          "video": null,
+          "duration": 0.903,
+          "load_ms": 16.30000001192093
+        },
+        {
+          "audio": null,
+          "video": null,
+          "duration": 0.912,
+          "load_ms": 11.599999994039536
+        },
+        {
+          "audio": null,
+          "video": null,
+          "duration": 0.996,
+          "load_ms": 11
+        },
+        {
+          "audio": null,
+          "video": null,
+          "duration": 1,
+          "load_ms": 10.100000023841858
+        },
+        {
+          "audio": null,
+          "video": null,
+          "duration": 0.197,
+          "load_ms": 9.600000023841858
+        },
+        {
+          "audio": null,
+          "video": null,
+          "duration": 0.908,
+          "load_ms": 9.899999976158142
+        },
+        {
+          "audio": null,
+          "video": null,
+          "duration": 0.995,
+          "load_ms": 12.600000023841858
+        },
+        {
+          "audio": null,
+          "video": null,
+          "duration": 0.904,
+          "load_ms": 8.900000005960464
+        },
+        {
+          "audio": null,
+          "video": null,
+          "duration": 0.9,
+          "load_ms": 10
+        },
+        {
+          "audio": null,
+          "video": null,
+          "duration": 0.909,
+          "load_ms": 13.599999994039536
+        },
+        {
+          "audio": null,
+          "video": null,
+          "duration": 0.991,
+          "load_ms": 8.099999994039536
+        },
+        {
+          "audio": null,
+          "video": null,
+          "duration": 0.409,
+          "load_ms": 7.5999999940395355
+        },
+        {
+          "audio": null,
+          "video": null,
+          "duration": 0.995,
+          "load_ms": 9.699999988079071
+        },
+        {
+          "audio": null,
+          "video": null,
+          "duration": 0.904,
+          "load_ms": 11.400000005960464
+        },
+        {
+          "audio": null,
+          "video": null,
+          "duration": 0.917,
+          "load_ms": 8.300000011920929
+        },
+        {
+          "audio": null,
+          "video": null,
+          "duration": 0.983,
+          "load_ms": 10.599999994039536
+        },
+        {
+          "audio": null,
+          "video": null,
+          "duration": 0.9,
+          "load_ms": 12.299999982118607
+        },
+        {
+          "audio": null,
+          "video": null,
+          "duration": 0.908,
+          "load_ms": 11.300000011920929
+        },
+        {
+          "audio": null,
+          "video": null,
+          "duration": 0.397,
+          "load_ms": 10.300000011920929
+        },
+        {
+          "audio": null,
+          "video": null,
+          "duration": 0.903,
+          "load_ms": 14.700000017881393
+        },
+        {
+          "audio": null,
+          "video": null,
+          "duration": 0.9,
+          "load_ms": 9.100000023841858
+        },
+        {
+          "audio": null,
+          "video": null,
+          "duration": 0.9,
+          "load_ms": 8.900000005960464
+        },
+        {
+          "audio": null,
+          "video": null,
+          "duration": 0.9,
+          "load_ms": 13
+        },
+        {
+          "audio": null,
+          "video": null,
+          "duration": 0.913,
+          "load_ms": 10.099999994039536
+        },
+        {
+          "audio": null,
+          "video": null,
+          "duration": 0.995,
+          "load_ms": 10.900000005960464
+        },
+        {
+          "audio": null,
+          "video": null,
+          "duration": 0.497,
+          "load_ms": 7.800000011920929
+        },
+        {
+          "audio": null,
+          "video": null,
+          "duration": 0.999,
+          "load_ms": 14.400000005960464
+        },
+        {
+          "audio": null,
+          "video": null,
+          "duration": 0.904,
+          "load_ms": 12.099999994039536
+        },
+        {
+          "audio": null,
+          "video": null,
+          "duration": 0.9,
+          "load_ms": 10.700000017881393
+        },
+        {
+          "audio": null,
+          "video": null,
+          "duration": 0.929,
+          "load_ms": 15.099999994039536
+        },
+        {
+          "audio": null,
+          "video": null,
+          "duration": 0.975,
+          "load_ms": 12.300000011920929
+        }
+      ],
+      "audioStart": 38720,
+      "qualityStart": {},
+      "audioEnd": 86403,
+      "qualityEnd": {
+        "total": 801,
+        "dropped": 0
+      }
+    }
+  ]
+}

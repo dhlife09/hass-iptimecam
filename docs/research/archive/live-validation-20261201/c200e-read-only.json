@@ -1,0 +1,139 @@
+{
+  "scope": "authenticated reads and RTSP metadata only",
+  "operations": {
+    "login": {
+      "ok": true,
+      "duration_ms": 266
+    },
+    "base": {
+      "ok": true,
+      "duration_ms": 109,
+      "response": {
+        "sections": [
+          "",
+          "CAMINFO",
+          "LANGUAGE",
+          "SESSION"
+        ],
+        "CAMINFO": {
+          "Firmware": "1.092 (2025-09-05 14:18:46)",
+          "Model": "c200e"
+        }
+      }
+    },
+    "camera_info": {
+      "ok": true,
+      "duration_ms": 125,
+      "response": {
+        "sections": [
+          "",
+          "CAMINFO",
+          "DDNS",
+          "NETINFO"
+        ],
+        "CAMINFO": {
+          "Firmware": "1.092 (2025-09-05 14:18:46)",
+          "Model": "c200e"
+        }
+      }
+    },
+    "settings": {
+      "ok": true,
+      "duration_ms": 375,
+      "response": {
+        "sections": [
+          "",
+          "IR",
+          "OSD",
+          "PTZ",
+          "STREAM",
+          "VIDEOADVOPTS",
+          "VIDEOATTRIBUTE",
+          "VIDEOMODE",
+          "VOLUME"
+        ],
+        "STREAM": {
+          "MainBitrate": "512",
+          "MainFrame": "10",
+          "MainResolution": "3",
+          "SubBitrate": "128",
+          "SubFrame": "10",
+          "SubResolution": "11"
+        },
+        "OSD": {
+          "DateLoc": "tl",
+          "DateShow": "1",
+          "TitleLoc": "tl",
+          "TitleShow": "0"
+        },
+        "IR": {
+          "EHour": "0",
+          "EMin": "0",
+          "SHour": "0",
+          "SMin": "0",
+          "Sens": "normal",
+          "Vision": "auto"
+        },
+        "VOLUME": {
+          "involume": "0",
+          "outvolume": "85"
+        },
+        "VIDEOMODE": {
+          "mode": "normal"
+        },
+        "VIDEOATTRIBUTE": {
+          "brightness": "64",
+          "contrast": "50",
+          "dehaze": "0",
+          "saturation": "50",
+          "sharpness": "50"
+        }
+      }
+    },
+    "normalized_info": {
+      "ok": true,
+      "response": {
+        "model": "c200e",
+        "firmware": "1.092 (2025-09-05 14:18:46)"
+      }
+    },
+    "normalized_settings": {
+      "ok": true,
+      "response": {
+        "speaker_volume": 7,
+        "microphone_volume": 0,
+        "night_vision": "auto"
+      }
+    },
+    "ptz_capability": {
+      "ok": true,
+      "response": false
+    },
+    "rtsp_0": {
+      "ok": true,
+      "streams": [
+        {
+          "index": 0,
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1280,
+          "height": 720,
+          "r_frame_rate": "59/6"
+        }
+      ]
+    },
+    "rtsp_1": {
+      "ok": true,
+      "streams": [
+        {
+          "index": 0,
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 640,
+          "height": 400,
+          "r_frame_rate": "10/1"
+        }
+      ]
+    }
+  }
+}

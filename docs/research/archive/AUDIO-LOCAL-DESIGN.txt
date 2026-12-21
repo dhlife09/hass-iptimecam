@@ -1,0 +1,44 @@
+Local video and audio design follow-up, 2026-11-30
+
+New evidence: direct connected REA MCP worked in this chat. Saved full evidence
+in audio-local-mcp-evidence.json before resetting the investigation.
+
+PlayerFragment.SoundRecord starts VoiceRecordingThread and sets a countdown of
+10. The countdown callback was not inspected, so exact enforced maximum duration
+is not established here. VoiceRecordingThread.run records Android AudioRecord
+bytes to a temporary file. After recording ends it calls
+iptimeCamConnection.send_file(camera, path, true), with session renewal handling.
+
+send_file's true branch builds a direct camera HTTP URL (ipCamAddr/http_port)
+when external mode is false. It sends multipart POST /cgi/iux_set.cgi with
+Cookie efm_session_id and fields tmenu=app, smenu=apply,
+service_name=ApplyPlayVoice, and binary VoiceFile. It has a separate external
+DDNS branch; the local implementation can omit that branch. A DDNS hostname in
+the app does not itself prove that media traverses an ipTIME relay.
+
+The same function has an unrelated restore branch when false; that branch is
+not part of the proposed HA audio implementation and must not be exposed through
+an audio upload service. Decompiled upload code has warnings/awkward control
+flow; reconstruct framing from protocol fields and verify rather than copying
+decompiled Java literally. Audio format/rate/channel/size constraints still need
+confirmation, as does per-model firmware support.
+
+PlayerFragment.createPlayer uses libVLC, requesting RTSP over TCP for its RTSP
+mode. That supports the existing video transport design; actual audio tracks
+and their codec/browser compatibility require an observed stream.
+
+Proposed no-go2rtc option:
+- HA custom camera integration supplies RTSP stream_source to HA stream.
+- HA stream/PyAV-FFmpeg demuxes/packages browser-playable video/audio (HLS/LL-HLS).
+  Browser audio depends on the actual codec. Unsupported audio needs a local
+  conversion path; stream is not a universal audio transcoder.
+- A custom dashboard card captures a short microphone recording over HTTPS,
+  uploads it through an authenticated HA endpoint, and the integration converts
+  to the exact camera input format and calls ApplyPlayVoice locally.
+- Keep credentials and camera URL selection server-side; bind uploads to the
+  selected device, limit duration/size, clean up temporary audio.
+- A generic camera entity does not automatically provide microphone send UI.
+- Low-latency live conversation is a separate investigation. This observed
+  record-then-upload path is not evidence of continuous duplex talkback.
+
+Browser microphone capture needs a secure browser context. Test local playback and controls independently of camera cloud connectivity.

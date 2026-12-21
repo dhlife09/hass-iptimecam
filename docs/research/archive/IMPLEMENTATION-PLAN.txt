@@ -1,0 +1,78 @@
+ipTIME CAM 1.78 / C200 + C200E / Home Assistant
+Date: 2026-11-30
+
+Historical plan based on static analysis with REA 7.0.0. See the current integration documentation for implementation status.
+
+Artifact
+Artifact provenance is in the archive manifest.
+File: ipTIME+CAM_1.78_APKPure.xapk (57,538,672 bytes)
+XAPK SHA256: e3b26fd13052d0497036cea7d83d6f1a811807f7956302ff8476cfb450ab66d2
+Base APK SHA256: d49033f8dc365b5e9e07d0ad58297afe32726b23909d82334779c19d446f5507
+Package: kr.co.iptime.iptime_cam / version 1.78 / versionCode 43.
+REA/JADX found 3,558 classes. APK signatures were not verified. XAPK filename
+and manifest establish supplied artifact identity, not publisher authenticity.
+
+Confirmed static observations
+1. C200 and C200E names/constants both occur in the supplied APK.
+2. iptimeCamConnection.Login POSTs /login_handler.cgi, URL-encoding username
+   and passwd. Form fields include act=session_id and captcha_on. The optional
+   CAPTCHA branch takes captcha_file and captcha_code. No credentials were used.
+3. sendViaHttpURLConnection uses Cookie: efm_session_id=<session>, or a
+   separately marked Basic-auth branch. This is app behavior, not confirmation
+   that every firmware requires/supports both authentication mechanisms.
+4. getQuery detects //session_timeout, invokes sessionRefresh and retries after
+   a successful refresh. sessionRefresh checks SESSION.use_captcha and returns
+   need_captcha when unattended renewal is unavailable.
+5. get_iptimecam_info GETs
+   /cgi/iux_get.cgi?tmenu=app&smenu=apply&act=caminfo.
+6. REA PTZ method evidence is under model-ptz/. requestPTZControl uses
+   /cgi/iux_set.cgi; requestPTZ_position reads the PTZ current position.
+7. Raw DEX inventory contains motion configuration, event snapshot, RTSP
+   configuration, SD recording day/file lists and recording schedules. These
+   remain candidates until callers/response parsing and real devices are checked.
+
+Recommended architecture
+HA custom integration domain iptime_cam, with a small async Python CGI client.
+Configure each camera separately: unique identity, control base URL, credentials,
+video endpoint, firmware/model and observed capabilities. Do not assume control
+and RTSP use the same port, or blindly trust an advertised LAN address across
+the existing TCP proxy. Preserve user-configured reachable endpoint overrides.
+
+Use the configured local control and stream endpoints independently.
+
+Phase 1: read-only compatibility validation
+- Collect current firmware/model and read caminfo/settings via each camera's
+  normal account. Capture redacted response shapes for development fixtures.
+- Verify login, expiry behavior and CAPTCHA requirement per device.
+- Confirm reachable video URL and codec via current go2rtc configuration.
+- Establish capability flags and physical-model restrictions without guessing
+  from the product name. An APK string alone is not evidence of device support.
+
+Phase 2: first useful HA integration
+- UI config flow, per-device sessions, bounded timeouts and reauth handling.
+- Camera/video linkage, device information, available PTZ buttons/center.
+- Add night/video-mode controls and motion switches only after their exact
+  payloads, response semantics and capability flags are confirmed.
+- Poll at conservative intervals; coordinate reads, back off when unavailable,
+  redact credentials/cookies in diagnostics, avoid endless login retries.
+- PTZ start/stop semantics must be verified on each device before timed moves.
+- Test against captured fixtures first; then one bounded user-observed physical
+  movement test and a stop/failure-path test on each camera.
+
+Phase 3: additional app functions
+- Motion-event sensors/HA automations need event semantics and timing verified.
+- SD recording browser/playback fits a media_source integration plus optional
+  dashboard card; requires actual list responses, timestamps and file access.
+- Audio talkback is separate: capability, transport, codec and browser support
+  remain unknown. Existing RTSP video does not establish two-way audio support.
+- Settings such as Wi-Fi, firmware, format/reset are a separate deliberate scope.
+
+Unresolved / not performed
+No camera or HA connection was attempted. No APK was executed. No control,
+Wi-Fi change, firmware operation or HA deployment was performed. Native ARMv7
+library names were inventoried, not fully decompiled. Current firmware support,
+ONVIF support on these two models, full model parity, audio talkback and SD
+playback remain unverified. This is an evidence-based implementation plan and
+initial protocol analysis, not a completed HA integration.
+
+See the accompanying REA index for operation IDs and artifact lineage.

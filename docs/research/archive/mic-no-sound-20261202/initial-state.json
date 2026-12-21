@@ -1,0 +1,45 @@
+{
+  "volumes": [
+    {
+      "state": "10"
+    },
+    {
+      "state": "10"
+    },
+    {
+      "state": "10"
+    },
+    {
+      "state": "10"
+    }
+  ],
+  "masters": [
+    {
+      "status": 200,
+      "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1262314,CODECS=\"avc1.640029\"\nplaylist.m3u8\n"
+    },
+    {
+      "status": 200,
+      "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=895580,CODECS=\"avc1.640029\"\nplaylist.m3u8\n"
+    }
+  ],
+  "media": [
+    {
+      "tag": "VIDEO",
+      "muted": true,
+      "volume": 1,
+      "paused": false,
+      "readyState": 4,
+      "currentTime": 514.0566
+    },
+    {
+      "tag": "VIDEO",
+      "muted": true,
+      "volume": 1,
+      "paused": false,
+      "readyState": 4,
+      "currentTime": 516.8022
+    }
+  ],
+  "cards": []
+}

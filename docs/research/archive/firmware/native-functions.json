@@ -1,0 +1,44 @@
+[
+  {
+    "model": "c200",
+    "function": "QrCodeYuvToStr",
+    "va": "0x693338",
+    "bytes": 1752,
+    "sha256": "36ad0a08065b016b0939fd2c51a2cb2142f208d10fd592cc4d62b82c2916a2a5"
+  },
+  {
+    "model": "c200",
+    "function": "_ZN13CAudioManager11onPlayVoiceEPc",
+    "va": "0x55b0d0",
+    "bytes": 728,
+    "sha256": "68b505f42a1df435a60f9fb18e6acc00d95d7a92c1bf1f15efc1f9ee16460284"
+  },
+  {
+    "model": "c200",
+    "function": "_ZN13CAudioManager9PlayVoiceEPhiii",
+    "va": "0x55bcd4",
+    "bytes": 192,
+    "sha256": "4d210367a6c65bbd5a7189ae2f68d81b435b4a2fb56a03b1a3d3f88b59716b83"
+  },
+  {
+    "model": "c200e",
+    "function": "QrCodeYuvToStr",
+    "va": "0x693328",
+    "bytes": 1752,
+    "sha256": "cab90cbde4e8519a6c3b518298338b419c62cb40ed309a266d20ce7873674b93"
+  },
+  {
+    "model": "c200e",
+    "function": "_ZN13CAudioManager11onPlayVoiceEPc",
+    "va": "0x55b1b0",
+    "bytes": 728,
+    "sha256": "a8d375247831494c7e00bf84b9fe50d9c35217e43586264d56ae8566c8acc063"
+  },
+  {
+    "model": "c200e",
+    "function": "_ZN13CAudioManager9PlayVoiceEPhiii",
+    "va": "0x55bdb4",
+    "bytes": 192,
+    "sha256": "6c3fd4ca8f3bb15768c8e1b6effdef63d60a579b1a8878e7d0576f0319737be3"
+  }
+]

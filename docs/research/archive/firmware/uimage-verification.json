@@ -1,0 +1,22 @@
+[
+  {
+    "file": "c200e_1_094.bin",
+    "name": "linux_3.10",
+    "header_crc_ok": true,
+    "payload_crc_ok": true,
+    "kernel_bytes": 2023069,
+    "os": 5,
+    "arch": 5,
+    "compression": 0
+  },
+  {
+    "file": "c200_1_094.bin",
+    "name": "linux_3.10",
+    "header_crc_ok": true,
+    "payload_crc_ok": true,
+    "kernel_bytes": 2023069,
+    "os": 5,
+    "arch": 5,
+    "compression": 0
+  }
+]

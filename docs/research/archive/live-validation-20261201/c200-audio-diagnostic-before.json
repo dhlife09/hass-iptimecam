@@ -1,0 +1,16 @@
+{
+  "media_saved": false,
+  "enabled_volume": 1,
+  "current_arguments": {
+    "bytes": 0,
+    "first_bytes_ms": null,
+    "diagnostics": [
+      "Stream map",
+      "aac, 8000 Hz, mono, fltp"
+    ],
+    "exit_code": 1
+  },
+  "restored_volume": 0,
+  "all_settings_restored": true,
+  "duration_seconds": 16.875
+}

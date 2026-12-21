@@ -1,0 +1,29 @@
+{
+  "timing": {
+    "videos": [
+      {
+        "first_frame_ms": 450,
+        "width": 1920,
+        "height": 1080
+      },
+      {
+        "first_frame_ms": 469,
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "done": true
+  },
+  "players": [
+    {
+      "lowLatencyMode": true,
+      "latency": 2.113000999999997
+    },
+    {
+      "lowLatencyMode": true,
+      "latency": 2.123000000000001
+    }
+  ],
+  "controls": [],
+  "onlyExpectedDashboardChange": true
+}

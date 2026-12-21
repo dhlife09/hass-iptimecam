@@ -1,0 +1,43 @@
+{
+  "media_saved": false,
+  "events": [
+    {
+      "method": "OPTIONS",
+      "status": 200,
+      "elapsed_ms": 406
+    },
+    {
+      "method": "DESCRIBE",
+      "status": 401,
+      "elapsed_ms": 547
+    },
+    {
+      "method": "DESCRIBE",
+      "status": 200,
+      "elapsed_ms": 703
+    },
+    {
+      "method": "SETUP",
+      "status": 200,
+      "elapsed_ms": 828
+    },
+    {
+      "method": "PLAY",
+      "status": 200,
+      "elapsed_ms": 953
+    }
+  ],
+  "tracks": [
+    {
+      "media": "video",
+      "codec": "H264/90000",
+      "channel": 0,
+      "packets": 213,
+      "bytes": 262113,
+      "first_packet_ms": 1000,
+      "payload_type": 96,
+      "first_timestamp": 936931568,
+      "last_timestamp": 937110038
+    }
+  ]
+}

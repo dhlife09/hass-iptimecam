@@ -1,0 +1,21 @@
+{
+  "input": "synthetic Web Audio oscillator",
+  "physical_microphone": false,
+  "camera_upload": false,
+  "input_rate": 48000,
+  "capture_rate": 44100,
+  "pcm_bytes": 32044,
+  "seconds": 2.00275,
+  "nonzero_samples": 15864,
+  "peak": 13106,
+  "frequency_hz": 437,
+  "tracks_stopped": true,
+  "capture_context_released": true,
+  "mock_upload": {
+    "type": "iptime_cam/voice",
+    "entry_id": "synthetic-fixture",
+    "decoded_bytes": 32044
+  },
+  "buffer_cleared": true,
+  "get_user_media_restored": true
+}

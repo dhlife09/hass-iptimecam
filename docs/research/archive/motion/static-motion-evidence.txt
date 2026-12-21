@@ -1,0 +1,91 @@
+Static motion event evidence (read-only, 2026-12-07)
+
+Source root:
+firmware/
+Tools: existing pyelftools + Capstone, no target execution or camera requests.
+
+Preferred HTTP event-log route
+-----------------------------
+C200 usr/www/cgi/iux_get.cgi handler at 0x4064d4..0x406630 compares act with meventlog.
+It prints {"meventlog":[ ... {"mevent":"null"}]}.
+The parameter extraction function at 0x40cb80 explicitly refuses an empty value:
+0x40ccd4 loads byte after '=' and 0x40ccd8 branches away if zero.
+Consequently lastlog= (empty), missing lastlog, or missing log file produces sentinel only.
+To obtain a complete baseline use a nonempty low lexical cursor, e.g. 0000-00-00_00:00:00.
+
+Handler opens /etc/mevent.log in r mode, fgets 128-byte lines, strtok(line, ',').
+It compares first token (camera local timestamp) with lastlog using strcmp.
+Only strictly greater timestamps are emitted as {"mevent":"%s"}.
+No numeric epoch is included in the HTTP response. Source file order is preserved.
+It does not return a current motion-off indication. Null is a sentinel, not failure or off.
+Clock rollback can make a last-event high-water mark hide later physical events.
+Startup baseline/deduplication is needed to avoid replaying historical events.
+
+C200 Challenge CEventd::onAppEvent
+--------------------------------
+Symbol _ZN7CEventd10onAppEventE14app_event_codei16app_event_actionP16tagEVENT_HANDLERPv
+Address 0x627ed4, size 572 bytes.
+Accepts event code 5 and action 0 only (0x627f24, 0x627f38).
+Gets SystemGetCurrentTime plus time(NULL).
+snprintf format at 0x763620: %04d-%02d-%02d_%02d:%02d:%02d,%lu\n
+Locks /etc/mevent.log, opens a+, fputs line, closes.
+Only after the log append, invokes SnapshotMd(/tmp/event/mevent/meventshot.jpg)
+and CEventd::NotificationToNas. No cloud/notification config gate in this callback.
+CEventd::Start at 0x6277a4 unconditionally attaches callback and creates thread.
+CChallenger::Initialize calls instance()+Start() at 0x4a4280..0x4a42a8;
+the inspected surrounding initialization block has no notification-setting branch.
+This is a detection-occurrence log, not a continuous occupancy state.
+
+Retention
+---------
+CEventd::ThreadProc 0x628110, size 836 bytes.
+Initial /var/run/ntp.ok check waits at most approximately 61 seconds.
+Reads comma-separated numeric epoch using strchr + strtoul.
+Preserves entries whose current_epoch - entry_epoch is < 86400, or negative.
+Writes /etc/mevent.tmp, replaces /etc/mevent.log, sleeps 3600 seconds between GC.
+Thus normal history retention is approximately one day plus GC cadence;
+future-dated entries survive clock rollback.
+
+Alternative ONVIF route
+-----------------------
+The following files are byte-identical in C200/C200E rootfs:
+opt/app/onvif/GetCapabilities.xml
+opt/app/onvif/GetEventProperties.xml
+opt/app/onvif/Subscribe.xml
+opt/app/onvif/NotificationMessage.xml
+opt/app/onvif/MetaDataStream.xml
+etc/conf/onvif.json
+
+GetCapabilities.xml lines 96..99: /onvif/event_service,
+WSSubscriptionPolicySupport=true, WSPullPointSupport=false.
+GetEventProperties.xml lines 23..36: RuleEngine/CellMotionDetector/Motion,
+IsMotion boolean. Also VideoSource/MotionAlarm with State boolean.
+NotificationMessage.xml lines 22,32: Motion topic + IsMotion.
+Subscribe.xml line16: /onvif/Subscription?Idx=... response endpoint.
+MetaDataStream.xml lines17,26 contains the same motion event template;
+runtime RTSP metadata support has not been established.
+
+Port: generic onvif.json lists8080, but native manager code is stronger:
+COnvifServerManager::Init C2000x512090 / C200E0x512174 (276 bytes)
+loads a1=0x22c3 (8899) then calls TPTCPServer::Listen(unsigned short).
+Templates also use8899, but embedded sample host addresses are placeholders.
+
+Other C200 native symbols:
+COnvifServerManager::onAppEvent 0x5138a8/528
+COnvifServerManager::NotificationMessage 0x512448/2780
+COnvifSession::SubscribeResp 0x50355c/1780
+COnvifSession::onDealData 0x4f5548/36996
+Onvif onAppEvent action0 sets field+0x150=1 and sends all subscriptions;
+action1 clears field without immediate send. Timer was configured60000ms.
+Prompt reset delivery is therefore not established by the examined functions.
+
+Limits
+------
+These are static firmware1.094 facts, not current device runtime measurements.
+Parent separately found the same HTTP polling route in official APK.
+C200E comparison: CEventd::onAppEvent is0x627ec4/572 bytes and ThreadProc
+is0x628100/836 bytes. Instruction-by-instruction comparison differs only in
+relocated branch/GOT/string addresses; timestamp/file-mode/path strings match.
+C200E iux_get lastlog extraction call is0x40644c->0x40cab0; handler
+0x406404..0x406560 has the same strtok+strcmp>0+sentinel logic as C200.
+The complete CGI binaries differ, so this conclusion is scoped to the handler.

@@ -1,0 +1,24 @@
+{
+  "source": "synthetic PCMU 8000 Hz mono RTSP over TCP on loopback",
+  "methods": [
+    "OPTIONS",
+    "DESCRIBE",
+    "SETUP",
+    "PLAY"
+  ],
+  "production_argument_function": true,
+  "bytes": 24310,
+  "output": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "mp3",
+        "sample_rate": "44100",
+        "channels": 1
+      }
+    ]
+  },
+  "physical_camera": false,
+  "home_assistant_http": false
+}

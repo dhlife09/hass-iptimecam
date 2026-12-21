@@ -1,0 +1,35 @@
+[
+  {
+    "name": "current",
+    "first_4096_bytes_ms": 704,
+    "bytes": 4096,
+    "methods": [
+      "OPTIONS",
+      "DESCRIBE",
+      "SETUP",
+      "PLAY"
+    ]
+  },
+  {
+    "name": "audio_only",
+    "first_4096_bytes_ms": 688,
+    "bytes": 4096,
+    "methods": [
+      "OPTIONS",
+      "DESCRIBE",
+      "SETUP",
+      "PLAY"
+    ]
+  },
+  {
+    "name": "audio_only_one_second_probe",
+    "first_4096_bytes_ms": 672,
+    "bytes": 4096,
+    "methods": [
+      "OPTIONS",
+      "DESCRIBE",
+      "SETUP",
+      "PLAY"
+    ]
+  }
+]
