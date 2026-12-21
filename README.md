@@ -66,6 +66,8 @@ TCP 프록시는 멀티캐스트 검색을 전달하지 않습니다. 원격 LAN
 
 [카드와 오디오 상세](docs/card.md) · [프로토콜 근거](docs/protocol.md) · [검색과 QR](docs/discovery.md)
 
+[C200·C200E 연구 기록](docs/research/README.md)에서 펌웨어 비교 결과, 기능 판별 근거와 오디오 측정 데이터를 확인할 수 있습니다.
+
 [검증 범위와 실기기 점검 방법](docs/validation.md)에서 자동 테스트와 장비 확인 상태를 구분해 볼 수 있습니다.
 
 ## 개발 검증

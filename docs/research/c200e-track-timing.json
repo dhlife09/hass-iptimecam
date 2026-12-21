@@ -1,0 +1,242 @@
+{
+  "segments": 3,
+  "mediaSaved": false,
+  "tracks": [
+    {
+      "handler": "vide",
+      "timescale": 90000,
+      "samples": 180,
+      "span": 18.023000000000025,
+      "minSampleDuration": 0.068,
+      "maxSampleDuration": 0.128,
+      "maxGap": 0.0049999999999954525,
+      "maxOverlap": 0,
+      "gapsOver20ms": [],
+      "ranges": [
+        {
+          "start": 769.644,
+          "end": 770.639,
+          "count": 10
+        },
+        {
+          "start": 770.639,
+          "end": 771.559,
+          "count": 9
+        },
+        {
+          "start": 771.559,
+          "end": 772.539,
+          "count": 10
+        },
+        {
+          "start": 772.539,
+          "end": 773.439,
+          "count": 9
+        },
+        {
+          "start": 773.439,
+          "end": 774.343,
+          "count": 9
+        },
+        {
+          "start": 774.343,
+          "end": 775.243,
+          "count": 9
+        },
+        {
+          "start": 775.243,
+          "end": 775.643,
+          "count": 4
+        },
+        {
+          "start": 775.648,
+          "end": 776.551,
+          "count": 9
+        },
+        {
+          "start": 776.551,
+          "end": 777.459,
+          "count": 9
+        },
+        {
+          "start": 777.459,
+          "end": 778.447,
+          "count": 10
+        },
+        {
+          "start": 778.447,
+          "end": 779.353,
+          "count": 9
+        },
+        {
+          "start": 779.353,
+          "end": 780.258,
+          "count": 9
+        },
+        {
+          "start": 780.258,
+          "end": 781.161,
+          "count": 9
+        },
+        {
+          "start": 781.161,
+          "end": 781.651,
+          "count": 5
+        },
+        {
+          "start": 781.652,
+          "end": 782.555,
+          "count": 9
+        },
+        {
+          "start": 782.555,
+          "end": 783.459,
+          "count": 9
+        },
+        {
+          "start": 783.459,
+          "end": 784.367,
+          "count": 9
+        },
+        {
+          "start": 784.367,
+          "end": 785.272,
+          "count": 9
+        },
+        {
+          "start": 785.272,
+          "end": 786.188,
+          "count": 9
+        },
+        {
+          "start": 786.188,
+          "end": 787.163,
+          "count": 10
+        },
+        {
+          "start": 787.163,
+          "end": 787.667,
+          "count": 5
+        }
+      ]
+    },
+    {
+      "handler": "soun",
+      "timescale": 8000,
+      "samples": 141,
+      "span": 18.045999999999935,
+      "minSampleDuration": 0.098,
+      "maxSampleDuration": 0.158,
+      "maxGap": 0,
+      "maxOverlap": -0.010999999999967258,
+      "gapsOver20ms": [],
+      "ranges": [
+        {
+          "start": 769.797,
+          "end": 770.681,
+          "count": 7
+        },
+        {
+          "start": 770.681,
+          "end": 771.582,
+          "count": 7
+        },
+        {
+          "start": 771.582,
+          "end": 772.601,
+          "count": 8
+        },
+        {
+          "start": 772.601,
+          "end": 773.493,
+          "count": 7
+        },
+        {
+          "start": 773.493,
+          "end": 774.389,
+          "count": 7
+        },
+        {
+          "start": 774.389,
+          "end": 775.285,
+          "count": 7
+        },
+        {
+          "start": 775.285,
+          "end": 775.797,
+          "count": 4
+        },
+        {
+          "start": 775.797,
+          "end": 776.569,
+          "count": 6
+        },
+        {
+          "start": 776.569,
+          "end": 777.481,
+          "count": 7
+        },
+        {
+          "start": 777.481,
+          "end": 778.49,
+          "count": 8
+        },
+        {
+          "start": 778.49,
+          "end": 779.381,
+          "count": 7
+        },
+        {
+          "start": 779.381,
+          "end": 780.286,
+          "count": 7
+        },
+        {
+          "start": 780.286,
+          "end": 781.186,
+          "count": 7
+        },
+        {
+          "start": 781.186,
+          "end": 781.824,
+          "count": 5
+        },
+        {
+          "start": 781.813,
+          "end": 782.585,
+          "count": 6
+        },
+        {
+          "start": 782.585,
+          "end": 783.478,
+          "count": 7
+        },
+        {
+          "start": 783.478,
+          "end": 784.374,
+          "count": 7
+        },
+        {
+          "start": 784.374,
+          "end": 785.397,
+          "count": 8
+        },
+        {
+          "start": 785.397,
+          "end": 786.306,
+          "count": 7
+        },
+        {
+          "start": 786.306,
+          "end": 787.189,
+          "count": 7
+        },
+        {
+          "start": 787.189,
+          "end": 787.843,
+          "count": 5
+        }
+      ]
+    }
+  ]
+}
