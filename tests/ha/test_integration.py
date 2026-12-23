@@ -50,7 +50,7 @@ async def test_frontend_registers_a_versioned_loadable_card(hass, hass_client):
         script = await response.read()
         assert url == f"/iptime_cam/{name}.{hashlib.sha256(script).hexdigest()[:16]}.js"
         if name == "iptime-camera-card":
-            assert b'customElements.define("iptime-camera-card"' in script
+            assert b'registerElement("iptime-camera-card"' in script
             manual = await http.get(f"{CARD_URL}?retry=1")
             assert manual.status == 200
             assert await manual.read() == script
