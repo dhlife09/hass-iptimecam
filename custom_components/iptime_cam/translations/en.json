@@ -24,6 +24,13 @@
           "stream": "Stream (0 main, 1 sub)"
         }
       },
+      "captcha": {
+        "title": "Enter the camera CAPTCHA",
+        "description": "![Camera CAPTCHA]({captcha_url})\n\nThe camera requires a CAPTCHA after three failed logins in a row. Type the characters to log in once with the saved or just entered account. If they are hard to read, submit an empty field for a new image.",
+        "data": {
+          "code": "Characters in the image"
+        }
+      },
       "discover": {
         "title": "Search local network",
         "description": "Multicast search runs on the HA LAN. For a remote LAN use the discovery bridge or manual entry.",
@@ -63,8 +70,9 @@
     },
     "error": {
       "cannot_connect": "Cannot connect to camera. Check its address and proxy ports.",
-      "invalid_auth": "Camera login failed.",
-      "captcha_required": "Camera requires CAPTCHA. Complete it in the camera web page before trying again.",
+      "invalid_auth": "The camera rejected the username or password. Three failures in a row make it require a CAPTCHA.",
+      "captcha_required": "The camera requires a CAPTCHA, but its image could not be loaded. Open the camera web page using the host and HTTP port entered here, log in with the CAPTCHA, then submit this form again.",
+      "captcha_rejected": "The CAPTCHA text or the camera account is wrong; the camera does not say which. Check the account and submit to get a new image.",
       "invalid_host": "Enter a host or IP, without scheme, path or port.",
       "no_devices": "No ipTIME cameras found. Retry, or use manual entry.",
       "discovery_failed": "LAN discovery is unavailable.",
@@ -73,6 +81,8 @@
       "invalid_qr": "Check the SSID, credentials, permitted characters and payload length."
     },
     "abort": {
+      "reauth_successful": "The camera account was updated.",
+      "reconfigure_successful": "The camera connection was updated.",
       "already_configured": "This camera is already configured.",
       "wrong_device": "This is a different camera.",
       "qr_requires_ui": "Open setup as an authenticated HA administrator.",

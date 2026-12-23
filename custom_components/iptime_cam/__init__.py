@@ -2,8 +2,9 @@
 import hashlib
 from pathlib import Path
 
+from aiohttp import web
 import voluptuous as vol
-from homeassistant.components.http import StaticPathConfig
+from homeassistant.components.http import HomeAssistantView, StaticPathConfig
 from homeassistant.components.frontend import add_extra_js_url
 from homeassistant.exceptions import ConfigEntryAuthFailed, ConfigEntryNotReady, HomeAssistantError
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
@@ -13,10 +14,26 @@ from homeassistant.const import EVENT_HOMEASSISTANT_STOP
 
 from .client import CameraClient, CameraError, AuthenticationError, CaptchaRequired
 from .const import DOMAIN, PLATFORMS, CARD_URL
-from .coordinator import CameraCoordinator
+from .coordinator import CameraCoordinator, clear_login_request, request_captcha
 from .presets import delete_preset_options, get_presets, move_to_preset, preset_options
 from .preset_selectors import async_refresh_preset_selectors
 from .camera_action_selectors import async_apply_camera_power_target_filter, async_restore_camera_power_target_filter
+
+CARD_MODULES = ("iptime-camera-card", "iptime-camera-recovery")
+
+
+class PreviousCardView(HomeAssistantView):
+    """Serve current modules to pages cached by HA's service worker before an update."""
+
+    url = "/iptime_cam/{name}.{version:[0-9a-f]{16}}.js"
+    name = "iptime_cam:previous_card"
+    requires_auth = False
+
+    async def get(self, request, name, version):
+        if name not in CARD_MODULES:
+            raise web.HTTPNotFound()
+        return web.FileResponse(Path(__file__).parent / "frontend" / f"{name}.js",
+                                headers={"Cache-Control": "no-cache"})
 
 
 async def _async_register_cards(hass):
@@ -28,7 +45,7 @@ async def _async_register_cards(hass):
         StaticPathConfig("/iptime_cam/icon.png", str(frontend.parent / "brand" / "icon.png"), True),
     ]
     modules = []
-    for name in ("iptime-camera-card", "iptime-camera-recovery"):
+    for name in CARD_MODULES:
         path = frontend / f"{name}.js"
         content = await hass.async_add_executor_job(path.read_bytes)
         version = hashlib.sha256(content).hexdigest()[:16]
@@ -36,6 +53,7 @@ async def _async_register_cards(hass):
         paths.append(StaticPathConfig(url, str(path), True))
         modules.append(url)
     await hass.http.async_register_static_paths(paths)
+    hass.http.register_view(PreviousCardView)
     for url in modules:
         add_extra_js_url(hass, url)
 
@@ -114,11 +132,13 @@ async def async_setup_entry(hass, entry):
         await coordinator.async_config_entry_first_refresh()
         coordinator.has_ptz = await client.ptz_supported()
     except CaptchaRequired as err:
+        request_captcha(hass, entry)
         raise ConfigEntryNotReady("Camera CAPTCHA required") from err
     except AuthenticationError as err:
         raise ConfigEntryAuthFailed("Camera authentication failed") from err
     except (CameraError, OSError, TimeoutError) as err:
         raise ConfigEntryNotReady("Camera is unavailable") from err
+    clear_login_request(hass, entry)
     entry.runtime_data = coordinator
     hass.data[DOMAIN][entry.entry_id] = coordinator
     registry = er.async_get(hass)

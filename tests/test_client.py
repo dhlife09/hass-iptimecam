@@ -1,4 +1,5 @@
 """Protocol tests against a synthetic local HTTP server, not real cameras."""
+import asyncio
 import copy
 from email.parser import BytesParser
 from email.policy import default
@@ -37,6 +38,8 @@ async def camera_server():
     async def get(request):
         state["requests"].append((dict(request.query), request.headers.get("Cookie", "")))
         if request.query.get("tmenu") == "base":
+            if state.get("preflight") is not None:
+                return state["preflight"]()
             return web.json_response({"SESSION": {"use_captcha": int(state["captcha"])},
                                       "CAMINFO": {"Model": "c200", "Firmware": "1.094"}})
         if state["redirect"]:
@@ -106,6 +109,18 @@ async def camera_server():
     app = web.Application()
     app.router.add_get("/cgi/iux_get.cgi", get)
     app.router.add_post("/login_handler.cgi", login)
+
+    async def captcha_name(request):
+        assert request.query["act"] == "nameonly"
+        return web.Response(text=state.get("captcha_name", "a" * 32) + "\n")
+
+    async def captcha_gif(request):
+        # The camera serves GIF pixels as a generic binary response.
+        return web.Response(body=state.get("captcha_gif", b"GIF89a\xff\x00pixels"),
+                            content_type="application/octet-stream")
+
+    app.router.add_get("/captcha.cgi", captcha_name)
+    app.router.add_get("/captcha/{name}.gif", captcha_gif)
     app.router.add_post("/cgi/iux_set.cgi", post)
     runner = web.AppRunner(app)
     await runner.setup()
@@ -141,11 +156,53 @@ async def test_captcha_does_not_send_credentials(camera_server):
     assert state["logins"] == 0
 
 
+async def test_person_reads_captcha_and_it_is_sent_once(camera_server):
+    client, state, _ = camera_server
+    state["captcha"] = True
+    name, image = await client.captcha_image()
+    assert (name, image) == ("a" * 32, b"GIF89a\xff\x00pixels")
+    assert state["logins"] == 0
+    await client.authenticate((name, "typed"))
+    assert state["last_login"] == {
+        "act": "session_id", "captcha_on": "1", "captcha_file": name, "captcha_code": "typed",
+        "username": "admin+한글", "passwd": "p&?=word"}
+    assert state["logins"] == 1
+
+
+async def test_captcha_is_not_sent_after_the_camera_unlocks(camera_server):
+    client, state, _ = camera_server
+    await client.authenticate(("a" * 32, "typed"))
+    assert state["last_login"]["captcha_on"] == "0"
+    assert "captcha_code" not in state["last_login"]
+
+
+@pytest.mark.parametrize("change", [{"captcha_name": "../login"}, {"captcha_name": ""},
+                                    {"captcha_gif": b"<html>"}])
+async def test_unusable_captcha_is_a_connection_failure(camera_server, change):
+    client, state, _ = camera_server
+    state.update(change)
+    with pytest.raises(CameraError, match="CAPTCHA is unavailable"):
+        await client.captcha_image()
+
+
 async def test_rejected_login(camera_server):
     client, state, _ = camera_server
     state["bad_login"] = True
     with pytest.raises(AuthenticationError):
         await client.authenticate()
+
+
+@pytest.mark.parametrize("response", [
+    lambda: web.Response(status=503), lambda: web.json_response({}),
+    lambda: web.json_response({"SESSION": {"use_captcha": "?"}}),
+])
+async def test_unusable_preflight_is_retryable_and_sends_no_credentials(camera_server, response):
+    client, state, _ = camera_server
+    state["preflight"] = response
+    with pytest.raises(CameraError) as caught:
+        await client.authenticate()
+    assert not isinstance(caught.value, AuthenticationError)
+    assert state["logins"] == 0
 
 
 async def test_expired_session_refreshes_exactly_once(camera_server):
@@ -154,10 +211,39 @@ async def test_expired_session_refreshes_exactly_once(camera_server):
     state["expired"] = 1
     assert await client.ptz_supported()
     assert state["logins"] == 2
+    # The camera accepted this account, so a dropped session is not a bad password.
     state["expired"] = 2
-    with pytest.raises(AuthenticationError):
+    with pytest.raises(CameraError) as caught:
         await client.ptz_supported()
+    assert not isinstance(caught.value, AuthenticationError)
     assert state["logins"] == 3
+    assert await client.ptz_supported()
+
+
+async def test_rejected_account_is_not_resent_until_explicit_login(camera_server):
+    """Every resend counts toward the camera's three-failure CAPTCHA lockout."""
+    client, state, _ = camera_server
+    await client.authenticate()
+    state.update(token="ended", bad_login=True)
+    results = await asyncio.gather(client.info(), client.motion_events(), client.settings(),
+                                   return_exceptions=True)
+    assert all(isinstance(result, AuthenticationError) for result in results)
+    for _ in range(3):
+        with pytest.raises(AuthenticationError):
+            await client.ptz("left")
+    assert state["logins"] == 2
+    state["bad_login"] = False
+    await client.authenticate()
+    assert await client.ptz_supported()
+
+
+async def test_rejection_log_has_no_credentials_or_body(camera_server, caplog):
+    client, state, _ = camera_server
+    state["bad_login"] = True
+    with pytest.raises(AuthenticationError):
+        await client.authenticate()
+    assert "HTTP 200" in caplog.text and "4 characters" in caplog.text
+    assert "p&?=word" not in caplog.text and "admin" not in caplog.text
 
 
 @pytest.mark.parametrize("response_body", ["ok", "173:23:ok\n"])

@@ -57,6 +57,12 @@ async def test_frontend_registers_a_versioned_loadable_card(hass, hass_client):
             assert "max-age=" not in manual.headers.get("Cache-Control", "")
         else:
             assert b'./iptime-camera-card.js' in script
+        # HA's service worker can show a page from before an update once more.
+        previous = await http.get(f"/iptime_cam/{name}.{'0' * 16}.js")
+        assert previous.status == 200
+        assert await previous.read() == script
+        assert previous.headers["Cache-Control"] == "no-cache"
+    assert (await http.get(f"/iptime_cam/unknown.{'0' * 16}.js")).status == 404
     icon = await http.get("/iptime_cam/icon.png")
     assert icon.status == 200
     assert (await icon.read()).startswith(b"\x89PNG\r\n\x1a\n")

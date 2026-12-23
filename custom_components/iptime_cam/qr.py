@@ -1,4 +1,4 @@
-"""Short-lived, owner-bound provisioning QR images for native HA setup flows."""
+"""Short-lived, owner-bound QR and CAPTCHA images for native HA setup flows."""
 from dataclasses import dataclass
 from datetime import timedelta
 import secrets
@@ -23,9 +23,10 @@ MAX_ACTIVE_QR = 16
 
 @dataclass(frozen=True)
 class _Image:
-    svg: bytes
+    body: bytes
     owner_id: str
     expires: float
+    content_type: str = "image/svg+xml"
 
 
 class QRStore:
@@ -37,13 +38,16 @@ class QRStore:
         self._expiry = {}
 
     @callback
-    def create(self, svg: str, owner_id: str, refresh_token_id: str) -> tuple[str, str]:
+    def create(self, image: str | bytes, owner_id: str, refresh_token_id: str,
+               content_type: str = "image/svg+xml") -> tuple[str, str]:
         if len(self.images) >= MAX_ACTIVE_QR:
             raise ValueError("Too many active provisioning codes")
         token = secrets.token_urlsafe(32)
-        self.images[token] = _Image(svg.encode("utf-8"), owner_id, time.monotonic() + QR_LIFETIME)
+        self.images[token] = _Image(
+            image.encode("utf-8") if isinstance(image, str) else image,
+            owner_id, time.monotonic() + QR_LIFETIME, content_type)
         self._expiry[token] = self.hass.loop.call_later(QR_LIFETIME, self.revoke, token)
-        path = f"/api/iptime_cam/qr/{token}.svg"
+        path = f"/api/iptime_cam/qr/{token}{'.gif' if content_type == 'image/gif' else '.svg'}"
         try:
             signed = async_sign_path(self.hass, path, timedelta(seconds=QR_LIFETIME),
                                      refresh_token_id=refresh_token_id)
@@ -66,6 +70,7 @@ class QRStore:
 
 class QRImageView(HomeAssistantView):
     url = "/api/iptime_cam/qr/{token}.svg"
+    extra_urls = ["/api/iptime_cam/qr/{token}.gif"]
     name = "api:iptime_cam:qr"
     requires_auth = True
 
@@ -84,7 +89,7 @@ class QRImageView(HomeAssistantView):
             raise web.HTTPNotFound()
         if user.id != image.owner_id:
             raise web.HTTPForbidden()
-        return web.Response(body=image.svg, content_type="image/svg+xml", headers={
+        return web.Response(body=image.body, content_type=image.content_type, headers={
             "Cache-Control": "no-store, private, max-age=0",
             "Pragma": "no-cache",
             "X-Content-Type-Options": "nosniff",

@@ -2,6 +2,20 @@
 export const VOICE_RATE = 8000;
 export const MAX_VOICE_SECONDS = 10;
 
+// HA's app.js replaces window.customElements with a scoped-registry polyfill
+// before defining <home-assistant>. If this module runs first, its elements
+// stay in the native registry and HA reports "Custom element doesn't exist".
+// The polyfill also defines a native stand-in, so this promise settles as soon
+// as the replacement is in place. Register there again, without a new import.
+export function registerElement(tag, element) {
+  if (!globalThis.customElements) return;
+  const register = () => {
+    if (!customElements.get(tag)) customElements.define(tag, element);
+  };
+  register();
+  customElements.whenDefined("home-assistant").then(register);
+}
+
 // One live player per document; inactive previews never poll for images.
 export const previewPlayback = {
   cards: new Set(), controls: new Set(), active: null,
@@ -173,13 +187,11 @@ export class IptimeCameraPreview extends (globalThis.HTMLElement || class {}) {
     if (this._el('hint')) this._el('hint').textContent = this._imageUrl ? '정지 화면 · 자동 갱신 안 함' : '눌러서 실시간 보기';
   }
 }
-if (globalThis.customElements && !customElements.get('iptime-camera-preview')) {
-  customElements.define('iptime-camera-preview', IptimeCameraPreview);
-}
+registerElement('iptime-camera-preview', IptimeCameraPreview);
 
 export function cameraFailureMessage(entry) {
   if (entry?.reason === "Camera CAPTCHA required" || entry?.reason === "captcha_required") {
-    return "카메라 캡챠 인증이 필요합니다. 카메라 웹 관리 화면에서 직접 캡챠를 완료하세요. 요구가 해제되면 Home Assistant가 자동으로 연결을 다시 시도합니다.";
+    return "카메라 캡챠 인증이 필요합니다. 설정 → 기기 및 서비스의 재인증 알림을 열어 그림의 글자를 입력하세요. 카메라 웹 화면에서 로그인해 요구가 해제되면 Home Assistant가 자동으로 연결을 다시 시도합니다.";
   }
   if (entry?.state === "loaded") return "";
   if (entry?.reason === "Camera authentication failed" || entry?.reason === "invalid_auth") {
@@ -224,9 +236,7 @@ export class IptimeCameraStatus extends (globalThis.HTMLElement || class {}) {
   }
 }
 
-if (globalThis.customElements && !customElements.get('iptime-camera-status')) {
-  customElements.define('iptime-camera-status', IptimeCameraStatus);
-}
+registerElement('iptime-camera-status', IptimeCameraStatus);
 
 export function encodePcm16(samples) {
   const count = Math.min(samples.length, VOICE_RATE * MAX_VOICE_SECONDS);
@@ -618,8 +628,8 @@ export class IptimeCameraCard extends (globalThis.HTMLElement || class {}) {
 
 }
 
-if (globalThis.customElements && !customElements.get("iptime-camera-card")) {
-  customElements.define("iptime-camera-card", IptimeCameraCard);
+registerElement("iptime-camera-card", IptimeCameraCard);
+if (globalThis.customElements && !window.customCards?.some(card => card.type === "iptime-camera-card")) {
   window.customCards = window.customCards || [];
   window.customCards.push({ type: "iptime-camera-card", name: "ipTIME 카메라", description: "실시간 영상, 방향 조절과 음성 보내기" });
 }

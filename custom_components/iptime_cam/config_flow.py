@@ -107,6 +107,8 @@ class IpTimeConfigFlow(QRFlowMixin, config_entries.ConfigFlow, domain=DOMAIN):
         self._discovered = []
         self._editing = None
         self._bridge_url = ""
+        self._pending = None
+        self._captcha_name = None
 
     async def async_step_user(self, user_input=None):
         return self.async_show_menu(step_id="user", menu_options=["discover", "bridge", "manual", "qr"])
@@ -179,40 +181,106 @@ class IpTimeConfigFlow(QRFlowMixin, config_entries.ConfigFlow, domain=DOMAIN):
         return False
 
     async def async_step_manual(self, user_input=None):
-        errors = {}
-        if user_input is not None:
-            data = dict(user_input)
+        if user_input is None:
+            return self._show_manual()
+        data = dict(user_input)
+        try:
+            data["host"] = host_value(data["host"])
+            data["rtsp_host"] = host_value(data.get("rtsp_host") or data["host"])
+        except (ValueError, vol.Invalid):
+            return self._show_manual("invalid_host")
+        if self._endpoint_already_configured(data["host"], data.get("http_port", 80)):
+            return self.async_abort(reason="already_configured")
+        self._defaults = data
+        result, error = await self._async_connect(data)
+        if error == "captcha_required":
+            self._pending = data
+            return await self.async_step_captcha()
+        return result or self._show_manual(error)
+
+    @callback
+    def _show_manual(self, error=None):
+        return self.async_show_form(step_id="manual", data_schema=connection_schema(self._defaults),
+                                    errors={"base": error} if error else {})
+
+    async def _async_connect(self, data, captcha=None):
+        """Log in once and save the camera, returning a result or an error key."""
+        try:
+            client = CameraClient(async_get_clientsession(self.hass), **data)
+            await client.authenticate(*([captcha] if captcha else []))
+            info = await client.info()
+        except CaptchaRequired:
+            return None, "captcha_required"
+        except AuthenticationError:
+            return None, "invalid_auth"
+        except (CameraError, OSError, TimeoutError):
+            return None, "cannot_connect"
+        except ValueError:
+            return None, "invalid_host"
+        unique = str(info.get("mac") or f"{data['host']}:{data['http_port']}").lower()
+        if self._editing:
+            if self._editing.unique_id != unique and info.get("mac"):
+                return self.async_abort(reason="wrong_device"), None
+            return self._save_and_reload(data), None
+        await self.async_set_unique_id(unique)
+        self._abort_if_unique_id_configured()
+        return self.async_create_entry(
+            title=info.get("name") or info.get("model") or data["host"], data=data), None
+
+    @callback
+    def _save_and_reload(self, data):
+        entry = self._editing
+        changed = self.hass.config_entries.async_update_entry(entry, data={**entry.data, **data})
+        # A loaded entry's own update listener already reloads it after a change.
+        if not (changed and entry.update_listeners):
+            self.hass.config_entries.async_schedule_reload(entry.entry_id)
+        return self.async_abort(reason="reconfigure_successful"
+                                if self.source == config_entries.SOURCE_RECONFIGURE
+                                else "reauth_successful")
+
+    async def async_step_captcha(self, user_input=None):
+        """Show the camera's own CAPTCHA and submit what the person typed, once."""
+        if self._pending is None:
+            return self._show_manual()
+        code = (user_input or {}).get("code", "").strip()
+        if code and self._captcha_name:
+            name, self._captcha_name = self._captcha_name, None
+            self._clear_qr()
+            result, error = await self._async_connect(self._pending, (name, code))
+            if result:
+                return result
+            # The camera does not say whether the text or the account was wrong.
+            self._pending = None
+            return self._show_manual("captcha_rejected" if error in {
+                "invalid_auth", "captcha_required"} else error)
+        self._clear_qr()
+        self._captcha_name = None
+        url = ""
+        # HA opens login prompts in the background. Fetch the short-lived image
+        # only when an administrator actually views the form.
+        if (owner := qr_request_owner()) is not None:
             try:
-                data["host"] = host_value(data["host"])
-                data["rtsp_host"] = host_value(data.get("rtsp_host") or data["host"])
-                if self._endpoint_already_configured(data["host"], data.get("http_port", 80)):
-                    return self.async_abort(reason="already_configured")
-                client = CameraClient(async_get_clientsession(self.hass), **data)
-                await client.authenticate()
-                info = await client.info()
-            except CaptchaRequired:
-                errors["base"] = "captcha_required"
-            except AuthenticationError:
-                errors["base"] = "invalid_auth"
-            except (CameraError, OSError, TimeoutError):
-                errors["base"] = "cannot_connect"
-            except (ValueError, vol.Invalid):
-                errors["base"] = "invalid_host"
-            else:
-                unique = str(info.get("mac") or f"{data['host']}:{data['http_port']}").lower()
-                if self._editing:
-                    if self._editing.unique_id != unique and info.get("mac"):
-                        return self.async_abort(reason="wrong_device")
-                    return self.async_update_reload_and_abort(self._editing, data_updates=data)
-                await self.async_set_unique_id(unique)
-                self._abort_if_unique_id_configured()
-                return self.async_create_entry(title=info.get("name") or info.get("model") or data["host"], data=data)
-        return self.async_show_form(step_id="manual", data_schema=connection_schema(self._defaults), errors=errors)
+                client = CameraClient(async_get_clientsession(self.hass), **self._pending)
+                name, image = await client.captcha_image()
+                store = await async_setup_qr(self.hass)
+                self._qr_token, url = store.create(image, *owner, content_type="image/gif")
+            except (CameraError, ValueError, OSError, TimeoutError):
+                self._pending = None
+                return self._show_manual("captcha_required")
+            self._captcha_name = name
+        return self.async_show_form(
+            step_id="captcha", data_schema=vol.Schema({vol.Optional("code", default=""): str}),
+            description_placeholders={"captcha_url": url})
 
     async def async_step_reauth(self, entry_data):
         self._editing = self._get_reauth_entry()
-        self._defaults = dict(entry_data)
-        return await self.async_step_manual()
+        data = dict(entry_data)
+        captcha = data.pop("captcha", False)
+        self._defaults = data
+        if captcha:
+            self._pending = data
+            return await self.async_step_captcha()
+        return self._show_manual()
 
     async def async_step_reconfigure(self, user_input=None):
         self._editing = self._get_reconfigure_entry()

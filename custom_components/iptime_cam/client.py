@@ -8,12 +8,15 @@ import asyncio
 from datetime import datetime
 import ipaddress
 import json
+import logging
 import re
 from typing import Any
 from urllib.parse import quote
 
 import aiohttp
 from yarl import URL
+
+LOGGER = logging.getLogger(__name__)
 
 
 class CameraError(Exception):
@@ -90,13 +93,18 @@ class CameraClient:
         self.stream = stream
         self._username, self._password = username, password
         self._token: str | None = None
+        self._rejected = False
         self._auth_lock = asyncio.Lock()
         self._settings_lock = asyncio.Lock()
         self._ptz_lock = asyncio.Lock()
         self._base = URL.build(scheme="http", host=self.host, port=self.http_port)
 
-    async def _exchange(self, method: str, path: str, *, params=None, data=None,
-                        token: str | None = None, timeout: float = 15) -> tuple[int, str]:
+    async def _exchange(self, method: str, path: str, **kwargs) -> tuple[int, str]:
+        status, body = await self._exchange_bytes(method, path, **kwargs)
+        return status, body.decode("utf-8", errors="replace").strip()
+
+    async def _exchange_bytes(self, method: str, path: str, *, params=None, data=None,
+                              token: str | None = None, timeout: float = 15) -> tuple[int, bytes]:
         url = self._base.with_path(path)
         headers = {"Referer": str(url), "Cookie": f"efm_session_id={token}" if token else ""}
         try:
@@ -116,7 +124,7 @@ class CameraClient:
                         body.extend(chunk)
                         if len(body) > MAX_RESPONSE_BYTES:
                             raise CameraError("Camera response exceeds size limit")
-                    return response.status, body.decode("utf-8", errors="replace").strip()
+                    return response.status, bytes(body)
         except (aiohttp.ClientError, TimeoutError):
             raise CameraError("Camera connection failed") from None
 
@@ -130,33 +138,54 @@ class CameraClient:
             raise CameraError("Camera returned an unexpected JSON shape")
         return obj
 
-    async def authenticate(self) -> None:
-        """Log in once; never attempt to bypass a camera CAPTCHA requirement."""
-        async with self._auth_lock:
-            await self._login()
+    async def captcha_image(self) -> tuple[str, bytes]:
+        """Fetch a challenge for a person to read; it is never solved here."""
+        status, name = await self._exchange("GET", "/captcha.cgi", params={"act": "nameonly"})
+        if status != 200 or not re.fullmatch(r"[A-Za-z0-9]{32}", name):
+            raise CameraError("Camera CAPTCHA is unavailable")
+        status, image = await self._exchange_bytes("GET", f"/captcha/{name}.gif")
+        if status != 200 or not image.startswith((b"GIF87a", b"GIF89a")):
+            raise CameraError("Camera CAPTCHA is unavailable")
+        return name, image
 
-    async def _login(self) -> None:
+    async def authenticate(self, captcha: tuple[str, str] | None = None) -> None:
+        """Log in once, optionally with the image name and the text a person read."""
+        async with self._auth_lock:
+            self._rejected = False
+            await self._login(captcha)
+
+    async def _login(self, captcha: tuple[str, str] | None = None) -> None:
         self._token = None
+        if self._rejected:
+            # The camera locks login behind a CAPTCHA after three rejections.
+            # Polling and controls must not spend those attempts on one account.
+            raise AuthenticationError("Camera rejected the supplied credentials")
         status, body = await self._exchange("GET", "/cgi/iux_get.cgi",
                                            params={"tmenu": "base", "smenu": "main"})
         if status != 200:
-            raise AuthenticationError("Camera authentication check failed")
+            # No credentials were sent yet: a busy or rebooting camera is not a
+            # rejected account and must not stop HA from retrying.
+            raise CameraError("Camera authentication check failed")
         preflight = self._json(body)
         session = preflight.get("SESSION")
         if not isinstance(session, dict) or "use_captcha" not in session:
-            raise AuthenticationError("Camera authentication response is unsupported")
+            raise CameraError("Camera authentication response is unsupported")
+        form = {"act": "session_id", "captcha_on": "0",
+                "username": self._username, "passwd": self._password}
         if str(session["use_captcha"]) == "1":
-            raise CaptchaRequired("Camera requires CAPTCHA in its local interface")
-        if str(session["use_captcha"]) != "0":
-            raise AuthenticationError("Camera authentication response is unsupported")
-        status, token = await self._exchange("POST", "/login_handler.cgi", data={
-            "act": "session_id", "captcha_on": "0",
-            "username": self._username, "passwd": self._password,
-        })
+            if captcha is None:
+                raise CaptchaRequired("Camera requires CAPTCHA in its local interface")
+            form |= {"captcha_on": "1", "captcha_file": captcha[0], "captcha_code": captcha[1]}
+        elif str(session["use_captcha"]) != "0":
+            raise CameraError("Camera authentication response is unsupported")
+        status, token = await self._exchange("POST", "/login_handler.cgi", data=form)
         if "captcha" in token.lower():
             raise CaptchaRequired("Camera requires CAPTCHA in its local interface")
         if (status != 200 or token.lower() in {"fail", "error", "false", "none", "null"}
                 or not re.fullmatch(r"[A-Za-z0-9._~+/-]{1,512}={0,2}", token)):
+            self._rejected = True
+            # Enough to tell a refusal from a camera fault, without its content.
+            LOGGER.warning("Camera refused login: HTTP %s, %s characters", status, len(token))
             raise AuthenticationError("Camera rejected the supplied credentials")
         self._token = token
 
@@ -172,16 +201,17 @@ class CameraClient:
             expired = "//session_timeout" in body or status in (401, 403)
             if expired:
                 if attempt:
+                    # Login succeeded, so this is not a rejected account.
                     self._token = None
-                    raise AuthenticationError("Camera session could not be renewed")
+                    raise CameraError("Camera session could not be renewed")
                 async with self._auth_lock:
-                    if self._token == token:
+                    if self._token in (None, token):
                         await self._login()
                 continue
             if status != 200:
                 raise CameraError(f"Camera returned HTTP {status}")
             return body
-        raise AuthenticationError("Camera session could not be renewed")
+        raise CameraError("Camera session could not be renewed")
 
     async def _get(self, **params: str) -> dict[str, Any]:
         return self._json(await self._request("GET", "/cgi/iux_get.cgi", params=params))

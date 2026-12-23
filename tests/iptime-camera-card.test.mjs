@@ -4,7 +4,7 @@ import { readFile } from "node:fs/promises";
 
 // Load the browser module without requiring a repo-wide Node package configuration.
 const source = await readFile(new URL("../custom_components/iptime_cam/frontend/iptime-camera-card.js", import.meta.url), "utf8");
-const { encodePcm16, bytesToBase64, MAX_VOICE_SECONDS, VOICE_RATE, IptimeCameraCard, IptimeCameraPreview, previewPlayback, cameraFailureMessage } = await import(`data:text/javascript;base64,${Buffer.from(source).toString("base64")}`);
+const { encodePcm16, bytesToBase64, MAX_VOICE_SECONDS, VOICE_RATE, IptimeCameraCard, IptimeCameraPreview, previewPlayback, cameraFailureMessage, registerElement } = await import(`data:text/javascript;base64,${Buffer.from(source).toString("base64")}`);
 
 test("a missing card module recovers on reconnect and a late primary cannot register twice", async t => {
   t.mock.timers.enable({apis: ["setTimeout"]});
@@ -23,7 +23,7 @@ test("a missing card module recovers on reconnect and a late primary cannot regi
   const registered = new Map();
   globalThis.customElements = {
     get: tag => registered.get(tag),
-    whenDefined: tag => pending.get(tag).promise,
+    whenDefined: tag => pending.get(tag)?.promise ?? new Promise(() => {}),
     define(tag, ctor) {
       assert.ok(!registered.has(tag));
       registered.set(tag, ctor);
@@ -41,6 +41,34 @@ test("a missing card module recovers on reconnect and a late primary cannot regi
   await import("../custom_components/iptime_cam/frontend/iptime-camera-card.js");
   assert.deepEqual(registered, recovered);
   assert.equal(window.customCards.length, 1);
+});
+
+test("cards registered before HA swaps the element registry are registered again", async t => {
+  const old = Object.getOwnPropertyDescriptor(globalThis, "customElements");
+  t.after(() => {
+    if (old) Object.defineProperty(globalThis, "customElements", old);
+    else delete globalThis.customElements;
+  });
+  const homeAssistant = Promise.withResolvers();
+  const registry = () => {
+    const elements = new Map();
+    return {elements, get: tag => elements.get(tag), whenDefined: () => homeAssistant.promise,
+      define(tag, ctor) { assert.ok(!elements.has(tag)); elements.set(tag, ctor); }};
+  };
+  const native = registry(), scoped = registry();
+  class Card {}
+  globalThis.customElements = native;
+  registerElement("iptime-fixture", Card);
+  assert.equal(native.get("iptime-fixture"), Card);
+  globalThis.customElements = scoped;
+  assert.equal(scoped.get("iptime-fixture"), undefined);
+  homeAssistant.resolve();
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(scoped.get("iptime-fixture"), Card);
+  // Loaded after the swap: one registration, no duplicate define.
+  registerElement("iptime-fixture", class {});
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(scoped.get("iptime-fixture"), Card);
 });
 
 test("authentication failures are distinguished from offline and loaded entries", () => {

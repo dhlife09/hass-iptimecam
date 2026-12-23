@@ -7,7 +7,7 @@ from homeassistant.components.binary_sensor import BinarySensorEntity, BinarySen
 from homeassistant.helpers.entity import DeviceInfo
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, CoordinatorEntity, UpdateFailed
 
-from .client import CameraError, AuthenticationError
+from .client import CameraError, AuthenticationError, CaptchaRequired
 from .const import DOMAIN
 from .motion import MotionTracker
 
@@ -32,7 +32,7 @@ class MotionCoordinator(DataUpdateCoordinator):
             events = await self.camera.client.motion_events()
         except (CameraError, OSError, TimeoutError) as err:
             self.tracker.reset_baseline()
-            if isinstance(err, AuthenticationError):
+            if isinstance(err, AuthenticationError) and not isinstance(err, CaptchaRequired):
                 # Do not repeatedly attempt a bad password every ten seconds.
                 # Reconfiguration/reloading the entry starts a fresh coordinator.
                 self.auth_failed = True

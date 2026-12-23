@@ -2,6 +2,8 @@
 from datetime import timedelta
 import logging
 
+from homeassistant.config_entries import SOURCE_REAUTH
+from homeassistant.core import callback
 from homeassistant.exceptions import ConfigEntryAuthFailed
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 
@@ -9,6 +11,19 @@ from .client import AuthenticationError, CameraError, CaptchaRequired
 from .const import DOMAIN
 
 LOGGER = logging.getLogger(__name__)
+
+
+@callback
+def request_captcha(hass, entry):
+    """Ask in HA for the camera's CAPTCHA, reusing the saved account."""
+    entry.async_start_reauth(hass, data={"captcha": True})
+
+
+@callback
+def clear_login_request(hass, entry):
+    """Drop a prompt that is no longer needed, e.g. after a login elsewhere."""
+    for flow in list(entry.async_get_active_flows(hass, {SOURCE_REAUTH})):
+        hass.config_entries.flow.async_abort(flow["flow_id"])
 
 
 class CameraCoordinator(DataUpdateCoordinator):
@@ -35,10 +50,13 @@ class CameraCoordinator(DataUpdateCoordinator):
                 raise
             except (CameraError, ValueError):
                 motion = {}
+            if self.connection_error == "captcha_required":
+                clear_login_request(self.hass, self.entry)
             self.connection_error = None
             return {"info": info, "settings": settings, "motion": motion}
         except CaptchaRequired as err:
             self.connection_error = "captcha_required"
+            request_captcha(self.hass, self.entry)
             raise UpdateFailed("Camera CAPTCHA required") from err
         except AuthenticationError as err:
             self.connection_error = "invalid_auth"

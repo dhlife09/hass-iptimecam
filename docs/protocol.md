@@ -9,12 +9,33 @@ claim physical-camera acceptance. Neither the APK nor firmware is redistributed.
 `GET /cgi/iux_get.cgi?tmenu=base&smenu=main` supplies
 `SESSION.use_captcha`. If CAPTCHA is required, the client raises
 `CaptchaRequired`; it does not automate or bypass the challenge.
+HA then shows the camera's image from `GET /captcha.cgi?act=nameonly` and
+`GET /captcha/<name>.gif`. The text a person types is sent once with the login as
+`captcha_on=1`, `captcha_file` and `captcha_code`. Fetching an image was checked
+on a C200 1.092; submitting one was tested only against a synthetic server.
 
 `POST /login_handler.cgi` sends URL-encoded `act=session_id`, `captcha_on=0`,
 `username`, and `passwd`. The returned token is attached to subsequent requests
 as `Cookie: efm_session_id=<token>`. A response containing `//session_timeout`
 or HTTP 401/403 causes one reauthentication and one retry. Network failures and
 ambiguous operation failures are not automatically replayed.
+
+### CAPTCHA lockout
+
+Static analysis of `login_handler.cgi` in C200 firmware 1.094 shows a counter
+named `login_trial_count_<REMOTE_ADDR>`. A username, password or CAPTCHA mismatch
+increments it and a successful login removes it. With the default
+`max_login_trial_count` of 3, the third consecutive failure makes the preflight
+return `use_captcha=1` for that address. No time-based expiry was found in this
+binary. Clients behind one proxy share its address and therefore its counter; a
+login from another address does not clear it. This was not exercised on a device.
+
+A failed preflight (HTTP error or missing `SESSION`) happens before credentials
+are sent, so it is reported as a retryable connection failure, not a rejection.
+
+After a rejection the client does not send the same account again for polling,
+controls or automations; only setup, reload or submitting the account form does.
+A session that ends again right after a successful login is a retryable failure.
 
 Each camera keeps its own token. Request sessions use `DummyCookieJar` and share
 the supplied aiohttp session's connection pool without taking ownership of it.
