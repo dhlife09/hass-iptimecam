@@ -131,6 +131,24 @@ encoder was found in the shipped web settings. None of these paths require
 the vendor cloud or go2rtc. C200's current audio codec and end-to-end HA browser
 playback still need live checks.
 
+#### Audio over HA's go2rtc (WebRTC)
+
+On 2026-12-24, HA 2026.9.4 answered WebRTC offers for C200E with
+`a=inactive` audio although its HLS playlist listed `mp4a.40.2`. Either of two
+causes is sufficient; both were reproduced with go2rtc 1.9.14 and a synthetic
+camera:
+
+- The 1.094 firmware advertises `MP4A-LATM/8000/1`. go2rtc 1.9.14 republishes
+  that track as `m= 0` instead of `m=audio 0`, so HA's FFmpeg transcoder, which
+  reads the stream back from go2rtc, finds no audio.
+- HA names the stream after the unique ID and escapes `:` as `%3A`. go2rtc
+  unescapes the name when the transcoder asks for it and returns 404.
+
+The frontend switched from WebRTC to HLS once HLS was ready, because only HLS
+had audio, and then restarted WebRTC. `webrtc.py` therefore registers an
+FFmpeg source that reads audio directly from the camera. The LATM format of the
+running C200E firmware (1.092) was not captured.
+
 ## Settings updates
 
 Read: `tmenu=camera&smenu=camera_setup&act=config`. Public settings are:

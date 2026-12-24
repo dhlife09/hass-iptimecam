@@ -22,8 +22,9 @@ def test_audio_presence_change_reopens_existing_stream(initial, volumes, restart
     client.stream_url.return_value = source
     camera = object.__new__(IpTimeCamera)
     camera.coordinator = SimpleNamespace(client=client, data={"settings": {}})
-    camera._microphone_enabled = None if initial is None else initial > 0
+    camera.microphone_enabled = None if initial is None else initial > 0
     camera.stream = Mock()
+    camera._webrtc_audio = Mock()
     with patch.object(CoordinatorEntity, "_handle_coordinator_update") as update:
         for volume in volumes:
             camera.coordinator.data["settings"] = {} if volume is None else {"microphone_volume": volume}
@@ -37,8 +38,9 @@ def test_audio_presence_change_reopens_existing_stream(initial, volumes, restart
 def test_microphone_change_does_not_start_an_unused_camera_stream():
     camera = object.__new__(IpTimeCamera)
     camera.coordinator = SimpleNamespace(client=Mock(), data={"settings": {"microphone_volume": 10}})
-    camera._microphone_enabled = False
+    camera.microphone_enabled = False
     camera.stream = None
+    camera._webrtc_audio = Mock()
     with patch.object(CoordinatorEntity, "_handle_coordinator_update"):
         camera._handle_coordinator_update()
     assert camera.stream is None
